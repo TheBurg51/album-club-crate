@@ -132,6 +132,36 @@ h1{line-height:.95}h2{line-height:1.05}.twc a.ttl{letter-spacing:-.01em;font-var
 
 .wg{grid-template-columns:repeat(4,minmax(0,1fr))}.wf{padding-top:18px;border-top:1px solid rgba(245,237,224,.18)}
 @media (max-width:640px){.wg{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}.wf{grid-template-columns:1fr}}
+
+/* Club Wrapped: party mode */
+.wrapd{background:radial-gradient(60% 70% at 12% 8%,rgba(238,176,59,.55),transparent 60%),radial-gradient(55% 60% at 95% 100%,rgba(238,176,59,.45),transparent 60%),linear-gradient(140deg,#d9622f 0%,#b4461f 45%,#6e2512 100%);color:#fff8ec;padding:30px 26px 28px;border-radius:18px;box-shadow:0 18px 40px -18px rgba(110,37,18,.65),inset 0 0 0 1px rgba(255,255,255,.12)}
+.wrapd::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23fff8ec' opacity='.22'%3E%3Ccircle cx='12' cy='18' r='2'/%3E%3Ccircle cx='70' cy='40' r='1.5'/%3E%3Ccircle cx='100' cy='95' r='2.2'/%3E%3Ccircle cx='38' cy='88' r='1.3'/%3E%3Cpath d='M58 8l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'/%3E%3Cpath d='M18 58l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.wrapd::after{right:-120px;top:-120px;width:280px;height:280px;opacity:.9;background:radial-gradient(circle,#eeb03b 0 13%,#2b211a 13.5% 15%,transparent 15.5%),repeating-radial-gradient(circle,#140e0a 0 2px,#2e221a 2px 4px);box-shadow:0 10px 30px rgba(0,0,0,.35);animation:wrspin 14s linear infinite}
+@keyframes wrspin{to{transform:rotate(360deg)}}
+.wrapd .eyebrow{color:#fff1d6;letter-spacing:.02em}
+.wrapd h2{color:#fff;font-size:clamp(52px,11vw,104px);line-height:.9;text-shadow:0 4px 0 rgba(110,37,18,.35)}
+.wrapd h2 em{color:#ffd36b;display:inline-block;transform:rotate(-4deg);text-shadow:0 4px 0 rgba(110,37,18,.45)}
+.wrrk{position:absolute;right:26px;bottom:18px;height:170px;width:auto;z-index:2!important;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));transform-origin:50% 100%}
+.wrapd.in .wrrk{animation:rkup .8s cubic-bezier(.25,1.5,.5,1) both,rkwig 1.2s ease-in-out .9s 2}
+.wg:not(.wf){gap:14px}
+.wg:not(.wf)>div{background:#fff8ec;color:#2b211a;border-radius:14px;padding:16px 16px 14px;box-shadow:0 6px 0 rgba(110,37,18,.35);transform:rotate(-1.6deg);transition:transform .25s}
+.wg:not(.wf)>div:nth-child(2n){transform:rotate(1.4deg);background:#ffd36b}
+.wg:not(.wf)>div:nth-child(3){background:#ffe7c2}
+.wg:not(.wf)>div:hover{transform:rotate(0) scale(1.03)}
+.wg:not(.wf) b{color:#c4552a;font-size:clamp(40px,7vw,64px)}
+.wg:not(.wf)>div:nth-child(2n) b{color:#6e2512}
+.wg:not(.wf) span{color:#5a4535;font-weight:600}
+.wf{border-top:1px dashed rgba(255,248,236,.45)}
+.wf span{color:#ffe7c2;font-family:var(--fs);font-style:italic;font-size:15px}
+.wf strong{color:#fff;font-size:18px}
+.wrapd .wst{gap:0;padding-left:14px}
+.wrapd .wst .cv{width:72px;height:72px;border-radius:6px;margin-left:-14px;box-shadow:0 6px 14px rgba(0,0,0,.35);border:2px solid #fff8ec;transition:transform .2s}
+.wrapd .wst .cv:nth-child(odd){transform:rotate(-6deg)}.wrapd .wst .cv:nth-child(even){transform:rotate(5deg) translateY(4px)}
+.wrapd .wst .cv:hover{transform:translateY(-8px) rotate(0) scale(1.08);z-index:2}
+.wrapd .xb{background:#ffd36b;color:#2b211a;border:0;font-weight:700;padding:12px 22px;border-radius:999px;box-shadow:0 5px 0 rgba(110,37,18,.45)}
+.wrapd .xb:hover{transform:translateY(-2px)}
+@media (max-width:640px){.wrrk{height:100px;bottom:16px;right:12px}.wrapd{padding:24px 18px 22px}.wrapd::after{width:220px;height:220px;right:-80px;top:-80px}.wg:not(.wf)>div{padding:13px 13px 11px}.wrapd .wst{flex-wrap:nowrap}.wrapd .wst .cv{width:58px;height:58px;flex:none}}
+@media (prefers-reduced-motion:reduce){.wrapd::after,.wrapd.in .wrrk{animation:none}}
 </style>
 </head>
 <body>
@@ -334,7 +364,7 @@ const NEXT=[[31,"Blonde","Frank Ocean",2016,79,"1146195596"],[31,"Off the Wall",
 const BONUS=[].map(row).filter(x=>x.w===NEXT[0].w);
 const $=id=>document.getElementById(id);
 const NOTES=[
-{v:"2.2",d:"Nov 30, 2026",items:["Club Wrapped 2026 is live: our year in numbers, now with hours of music, at the top of the page through January.","New number: hours of music. It adds up every album\u2019s running time from Apple Music (and switches to the hours you\u2019ve listened when you\u2019re catching up). On computers the numbers sit four to a row.","When you\u2019re catching up, the weeks number shows the weeks you\u2019ve finished (every album heard) instead of the club\u2019s total."]},
+{v:"2.2",d:"Nov 30, 2026",items:["Club Wrapped 2026 is live at the top of the page through January: our year in numbers on party colors, with numbers that count up, a confetti burst, fanned Show & Tell covers and a party-hat Rocco.","New number: hours of music. It adds up every album\u2019s running time from Apple Music (and switches to the hours you\u2019ve listened when you\u2019re catching up). On computers the numbers sit four to a row.","When you\u2019re catching up, the weeks number shows the weeks you\u2019ve finished (every album heard) instead of the club\u2019s total."]},
 {v:"2.1",d:"Nov 26, 2026",items:["The Show & Tell rotation is now a month-by-month schedule of the next 12 months.","Holiday bonus albums get their own spot under This week\u2019s albums, and a holiday tag in the log.","Here since day one but missed a few? Your crate has a new “Missed some since you joined?” list: untick any club album you haven’t heard and it moves to your catch-up list, the grid and your numbers. Crate links carry these over to your other devices too."]},
 ];
 const picks={Nathan:"Yumeno Garden",Devo:"Coming Home",Neil:"Petals for Armor","George Price":"E. 1999 Eternal","Bryan Bland":"Peripheral Vision",Jerry:"Abandoned Luncheonette"};
@@ -391,7 +421,7 @@ function renderStats(){const left=new Set(missedAll().filter(x=>!caught.has(x.t)
 $("sv").hidden=!left.size;Q("#sv button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.v==="me")===me));
 $("stickerPct").textContent=(SL.length/5).toFixed(1)+"%";
 $("lede").textContent=me?`You've heard ${S.length} of the club's ${N} albums, ${SL.length} of them from the list. ${left.size} more and you're caught up with everyone.`:`${N} albums across ${weeks} logged weeks plus a warm-up, ${L.length} of them from the list. At this pace we'll reach the end of the 500 around the week of ${fD.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"})} (week ${FIN}).`;
-const hr=hrs(S);if(window.WRW&&$("wrHrs")){const h=hrs(WRW);$("wrHrs").textContent=h===null?"…":Math.round(h).toLocaleString("en-US")}H("nums",[[S.length,me?"albums you've heard":"albums heard"],[hr===null?"…":Math.round(hr).toLocaleString("en-US"),me?"hours you've listened":"hours of music"],(()=>{if(!me)return[weeks,"weeks logged"];const ws=new Set(A.filter(x=>x.w>0).map(x=>x.w)),hs=new Set(S);let d=0;ws.forEach(w=>{A.every(x=>x.w!==w||hs.has(x))&&d++});return[d+"/"+ws.size,"weeks you've finished"]})(),[500-SL.length,"list albums to go"],[t10+"/10","of the top 10 done"],[new Set(S.map(x=>x.a)).size,"different artists"],[Math.round(S.reduce((s,x)=>s+x.y,0)/S.length),"average release year"],[fD.toLocaleDateString("en-US",{month:"short",year:"numeric"}),`projected finish: week ${FIN}, the week of ${fD.toLocaleDateString("en-US",{month:"long",day:"numeric"})}`]].map(([b,s])=>`<div class="num"><b>${b}</b><span>${s}</span></div>`).join(""));
+const hr=hrs(S);if(window.WRW&&$("wrHrs")){const h=hrs(WRW);$("wrHrs").dataset.go||($("wrHrs").textContent=h===null?"…":Math.round(h).toLocaleString("en-US"))}H("nums",[[S.length,me?"albums you've heard":"albums heard"],[hr===null?"…":Math.round(hr).toLocaleString("en-US"),me?"hours you've listened":"hours of music"],(()=>{if(!me)return[weeks,"weeks logged"];const ws=new Set(A.filter(x=>x.w>0).map(x=>x.w)),hs=new Set(S);let d=0;ws.forEach(w=>{A.every(x=>x.w!==w||hs.has(x))&&d++});return[d+"/"+ws.size,"weeks you've finished"]})(),[500-SL.length,"list albums to go"],[t10+"/10","of the top 10 done"],[new Set(S.map(x=>x.a)).size,"different artists"],[Math.round(S.reduce((s,x)=>s+x.y,0)/S.length),"average release year"],[fD.toLocaleDateString("en-US",{month:"short",year:"numeric"}),`projected finish: week ${FIN}, the week of ${fD.toLocaleDateString("en-US",{month:"long",day:"numeric"})}`]].map(([b,s])=>`<div class="num"><b>${b}</b><span>${s}</span></div>`).join(""));
 let h="";for(let lo=1;lo<500;lo+=100){const c=SR.filter(x=>x.r>=lo&&x.r<lo+100).length;h+=`<div class="drow"><span>${lo}–${lo+99}</span><div class="track"><i style="width:${c}%"></i></div><b>${c}/100</b></div>`}H("bands",h);
 $("bandsSub").textContent=`How much of each hundred ${me?"you've":"we've"} covered.`;
 Q(".d[data-i]").forEach(d=>d.classList.toggle("miss",me&&left.has(A[d.dataset.i])));$("tlSub").textContent="One dot per album, 1960 to today. Hollow dots are off the list."+(me?" Faded dots are albums you haven\u2019t caught up on yet.":"")}
@@ -514,12 +544,15 @@ H("stg",snt.slice().reverse().map(x=>`<a class="tt" data-q="${esc(x.t+" "+x.a)}"
 (()=>{const now=new Date(),Y=now.getMonth()===0?now.getFullYear()-1:now.getFullYear(),on=now.getMonth()===11||now.getMonth()===0||(now.getMonth()===10&&now.getDate()>=30)||/[?&]wrapped\b|#wrapped/.test(location.search+location.hash);if(!on)return;
 const inY=x=>(x.w?new Date(2026,4,7*x.w-3):new Date(2026,3,15)).getFullYear()===Y,W=A.filter(inY);if(!W.length)return;
 const wl=W.filter(x=>!x.off),dec={};W.forEach(x=>{const d=Math.floor(x.y/10)*10;dec[d]=(dec[d]||0)+1});const topDec=Object.keys(dec).reduce((a,b)=>dec[b]>dec[a]?b:a),old=W.reduce((m,x)=>x.y<m.y?x:m),nw=W.reduce((m,x)=>x.y>m.y?x:m),hi=wl.filter(x=>x.r).reduce((m,x)=>x.r<m.r?x:m,{r:999}),ac={};W.forEach(x=>ac[x.a]=(ac[x.a]||0)+1);const rep=Object.keys(ac).filter(a=>ac[a]>1),st=W.filter(x=>x.st);
-const sec=$("wrapped");sec.hidden=false;window.WRW=W;sec.innerHTML=`<div class="eyebrow">Album of the Week Club</div><h2 id="wrH">Club Wrapped <em>${Y}</em></h2>
+const sec=$("wrapped");sec.hidden=false;window.WRW=W;sec.innerHTML=`<img class="wrrk" src="img/rocco-party.webp" alt="Rocco in a party hat"><div class="eyebrow">Album of the Week Club · Year in review</div><h2 id="wrH">Club Wrapped <em>${Y}</em></h2>
 <div class="wg"><div><b>${W.length}</b><span>albums heard</span></div><div><b id="wrHrs">…</b><span>hours of music</span></div><div><b>${new Set(W.filter(x=>x.w).map(x=>x.w)).size}</b><span>weeks logged</span></div><div><b>${wl.length}</b><span>from the Rolling Stone 500</span></div></div>
 <div class="wg wf"><div><span>Our decade</span><strong>The ${topDec}s, with ${dec[topDec]} albums</strong></div><div><span>Highest on the list</span><strong>${hi.t?`${esc(hi.t)} · #${hi.r}`:"-"}</strong></div><div><span>Oldest to newest</span><strong>${esc(old.t)} (${old.y}) to ${esc(nw.t)} (${nw.y})</strong></div><div><span>Came back for more</span><strong>${rep.length?esc(LF(rep)):"No repeats"}</strong></div></div>
 ${st.length?`<div><div class="eyebrow" style="margin-bottom:8px">Show &amp; Tell picks</div><div class="wst">${st.map(x=>`<i class="cv" data-k="${esc(key(x))}" title="${esc(x.t)} · ${esc(x.st)}"></i>`).join("")}</div></div>`:""}
 <button type="button" class="xb" id="wrShare">Share our Wrapped</button>`;
-{const h=hrs(W);h!==null&&($("wrHrs").textContent=Math.round(h).toLocaleString("en-US"))}$("wrShare").onclick=()=>{const u=location.origin+location.pathname+"#wrapped",t=`Album Club Wrapped ${Y}: ${W.length} albums heard`;navigator.share?navigator.share({title:t,url:u}).catch(()=>{}):navigator.clipboard?.writeText(u).then(()=>$("wrShare").textContent="Link copied")};
+{const h=hrs(W);h!==null&&($("wrHrs").textContent=Math.round(h).toLocaleString("en-US"))}(()=>{const nums=[...sec.querySelectorAll(".wg:not(.wf) b")],rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const run=()=>{nums.forEach(b=>{const m=b.textContent.match(/^(\d[\d,]*)(.*)$/);if(!m||rm)return;const end=+m[1].replace(/,/g,""),t0=performance.now();b.dataset.go=1;const f=t=>{const p=Math.min(1,(t-t0)/1400),v=Math.round(end*(1-Math.pow(1-p,3)));b.textContent=v.toLocaleString("en-US")+m[2];p<1?requestAnimationFrame(f):delete b.dataset.go};requestAnimationFrame(f)});sec.classList.add("in");let seen=false;try{seen=sessionStorage.getItem("ac.wrc")}catch(e){}if(!seen&&!rm){setTimeout(()=>confetti(120),300);try{sessionStorage.setItem("ac.wrc",1)}catch(e){}}};
+"IntersectionObserver"in window?new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();run()}},{threshold:.35}).observe(sec):run()})();
+$("wrShare").onclick=()=>{const u=location.origin+location.pathname+"#wrapped",t=`Album Club Wrapped ${Y}: ${W.length} albums heard`;navigator.share?navigator.share({title:t,url:u}).catch(()=>{}):navigator.clipboard?.writeText(u).then(()=>$("wrShare").textContent="Link copied")};
 if(location.hash==="#wrapped")setTimeout(()=>sec.scrollIntoView(),50)})();
 // home-screen tip: hide it once the page is opened from the home screen
 // home-screen bar: always shown at the bottom unless the page was opened from the home screen
