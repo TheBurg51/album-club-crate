@@ -4,6 +4,13 @@ Changes to how the Album Club Crate site works. Weekly album updates, correction
 
 The site's own Release notes section shows only the two most recent versions. This file keeps all of them.
 
+## v2.5 · Nov 30, 2026
+
+- **Battery:** the Wrapped record, holiday lights and menorah flames pause while off screen. The turntable keeps its music logic running but stops redrawing while it's out of view, and only rewrites the RPM readout when it changes (it was rewriting it every frame).
+- **Lighter update check:** the "New on the Crate" check asks GitHub whether the page changed (`cache: "no-cache"`, so an unchanged page answers with a tiny 304) instead of downloading it again every 10 minutes, and skips the check while the app is in the background.
+- **Reduce Motion:** with the setting on, every animation and transition on the page is cut, not just the main ones.
+- **Data Saver:** when a browser reports Data Saver (`navigator.connection.saveData`, Android Chrome), the Crate skips the track-length and genre lookups, confetti and snow. Hours of music shows "…" in that case. iPhone's Low Data Mode isn't visible to websites.
+
 ## v2.4 · Nov 30, 2026
 
 - In the home-screen app, the ↻ button sits at the start of the menu bar so it's always on screen. After a refresh, a message confirms it and points to the reset link at the bottom of the page; after a reset, a message with Rocco says the saved copy was cleared and your crate is safe.

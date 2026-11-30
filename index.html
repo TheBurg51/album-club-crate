@@ -312,6 +312,12 @@ body:has(.bkn) .toast{bottom:calc(250px + env(safe-area-inset-bottom))!important
 
 /* ↻ button: no text selection or callout on touch */
 .rfb{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+/* battery: decorations pause while off screen */
+.offs,.offs *,.offs::before,.offs::after,.offs *::before,.offs *::after{animation-play-state:paused!important}
+/* reduced motion and data saver: no decorative motion anywhere */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.lite *,.lite *::before,.lite *::after{animation-iteration-count:1!important}.lite .lights i{box-shadow:none}
 </style>
 </head>
 <body>
@@ -462,7 +468,7 @@ setTimeout(()=>{try{toast(msg,a==="reset"?"sit":undefined)}catch(e){const d=docu
 (()=>{const $=id=>document.getElementById(id),SA=matchMedia("(display-mode: standalone)").matches||navigator.standalone,me=[...document.scripts].find(x=>x.textContent.includes("const NEXT"+"=["))?.textContent||"";
 const reload=()=>{try{sessionStorage.setItem("ac.after","refresh")}catch(e){}$("ptr").classList.add("ready","go");$("ptr").style.transform="translate(-50%,72px)";fetch(location.pathname,{cache:"reload"}).catch(()=>{}).finally(()=>location.reload())};
 $("updGo").onclick=reload;$("rfb").onclick=reload;
-let last=Date.now();const check=async()=>{if(!me||!/^https?:/.test(location.protocol))return;try{const r=await fetch(location.pathname,{cache:"no-store"});if(r.ok&&!(await r.text()).includes(me))$("upd").hidden=false}catch(e){}};
+let last=Date.now();const check=async()=>{if(!me||!/^https?:/.test(location.protocol))return;if(document.hidden)return;try{const r=await fetch(location.pathname,{cache:"no-cache"});if(r.ok&&!(await r.text()).includes(me))$("upd").hidden=false}catch(e){}};
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-last>30000){last=Date.now();check()}});setInterval(check,600000);
 if(!SA)return;$("rfb").hidden=false;$("jump").prepend($("rfb"));check();
 let y0=null,d=0;const pi=$("ptr");
@@ -473,6 +479,8 @@ addEventListener("touchend",()=>{if(y0!=null&&d>90)reload();else{pi.style.transf
 <script>
 // safe(): runs one feature; if it breaks, it logs and the rest of the page carries on
 const safe=(n,f)=>{try{return f()}catch(e){console.error("[crate] "+n+" failed",e)}};
+// data saver on (Android Chrome): skip optional background lookups (track lengths, genres) and decorations
+const LITE=!!(navigator.connection&&navigator.connection.saveData);LITE&&document.documentElement.classList.add("lite");
 // album rows: [week,title,artist,year,rank (0 = rank unknown, -1 = off the list),appleMusicId,showTellPicker]
 // private likes and dislikes: kept in this browser only, never shown to anyone else
 let VOTE=(()=>{try{return JSON.parse(localStorage.getItem("ac.vote"))||{}}catch(e){return{}}})();
@@ -558,8 +566,8 @@ const LINER={"Blonde":"Frank Ocean released Blonde on Aug. 20, 2016, one day aft
 const BONUS=[].map(row).filter(x=>x.w===NEXT[0].w);
 const $=id=>document.getElementById(id);
 const NOTES=[
+{v:"2.5",d:"Nov 30, 2026",items:["Easier on your battery: animations pause when they\u2019re off screen, and the turntable stops redrawing while you scroll past it.","The update check now just asks whether anything changed instead of downloading the page again.","With Reduce Motion on, nothing on the page animates. With Data Saver on (Android), the Crate skips optional extras like hours of music and genre lookups."]},
 {v:"2.4",d:"Nov 30, 2026",items:["Search the log by album, artist, year or week, or show only the ones you liked.","A \u201cNew\u201d tag marks this week\u2019s albums and any log weeks added since your last visit.","Ticked something off by mistake? Every catch-up cheer has an Undo.","The Crate offers a backup link now and then, since your ticks and ratings only live in this browser.","Sturdier: if one part of the page ever breaks, the rest (including refresh) keeps working.","Faster: after your first visit the Crate keeps its fonts, pictures and album covers on your phone, so it opens almost instantly and even works offline."]},
-{v:"2.3",d:"Nov 30, 2026",items:["New here? First-time visitors get a quick welcome with how the club works, and \u201cHow it works\u201d in the footer brings it back.","Holiday mode for December: twinkling lights, snow and holly on the turntable, a Santa hat for Rocco, a daily holiday greeting, and a menorah with the right number of candles each night of Hanukkah.","Liner notes: a fun fact about each of this week\u2019s albums.","Badges in My crate (and your Wrapped) for things like hearing albums from six decades or a whole month of club weeks."]},
 ];
 const picks={Nathan:"Yumeno Garden",Devo:"Coming Home",Neil:"Petals for Armor","George Price":"E. 1999 Eternal","Bryan Bland":"Peripheral Vision",Jerry:"Abandoned Luncheonette"};
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;"),Q=s=>document.querySelectorAll(s),H=(i,h)=>$(i).innerHTML=h,LF=a=>new Intl.ListFormat("en").format(a),MY={month:"long",year:"numeric"},N=A.length;
@@ -625,7 +633,7 @@ Q("#sv button").forEach(b=>b.onclick=()=>{sv=b.dataset.v;store.set("ac.sv",sv);r
 // hours of music: each album's running time from Apple Music (songs only), cached in this browser.
 // Albums without a known length count as the average of the rest.
 function hrs(S){const k=S.filter(x=>x.am&&DUR[x.am]>0),t=k.reduce((s,x)=>s+DUR[x.am],0);return k.length?(t+t/k.length*(S.length-k.length))/60:null}
-setTimeout(async()=>{const todo=[...new Set(A.filter(x=>x.am&&!(x.am in DUR)).map(x=>x.am))];if(!todo.length)return;let n=0;const done=()=>{store.set("ac.dur",DUR);renderStats()};
+setTimeout(async()=>{if(LITE)return;const todo=[...new Set(A.filter(x=>x.am&&!(x.am in DUR)).map(x=>x.am))];if(!todo.length)return;let n=0;const done=()=>{store.set("ac.dur",DUR);renderStats()};
 await Promise.all([0,1].map(async()=>{while(todo.length){if(document.hidden)await new Promise(r=>document.addEventListener("visibilitychange",r,{once:true}));const id=todo.shift();try{const d=await jsonp(`https://itunes.apple.com/lookup?id=${id}&entity=song&limit=200`);DUR[id]=Math.round(d.results.filter(r=>r.wrapperType==="track"&&r.kind==="song").reduce((s,r)=>s+(r.trackTimeMillis||0),0)/60000)}catch(e){}if(++n%10===0)done()}}));done()},4500);
 const nope=t=>{const T=`<b>${esc(t)}</b>`,l=[`Rocco gives ${T} the side-eye too.`,`Not for you? Rocco\u2019s side-eye agrees.`,`Noted. Rocco wasn\u2019t feeling ${T} either.`];toast(l[Math.random()*l.length|0],"side")};
 
@@ -694,7 +702,7 @@ renderReview();paintArt();store.set("ac.art2",ART);store.set("ac.src",SRC)})();
 <script>
 // turntable: drag or flick the record, tap the arm to play a random album from the crate
 const rec=$("rec"),lab=$("lab"),arm=$("arm");let ang=0,vel=0,drg=null,play=false,spinN=0,live=false,rt=0,raf=0,lt=0;
-const tick=t=>{const dt=Math.min(.05,lt?(t-lt)/1000:0);lt=t;if(drg&&t-drg.t>45)vel*=.5;if(live){const r=Math.abs(vel)/200,q=Math.abs(r-1)<.15?1:Math.round(Math.min(2.5,Math.max(.5,r))*4)/4;if(r<.08){au.paused||au.pause()}else{if(q!==au.playbackRate&&t-rt>150){au.playbackRate=q;rt=t}au.paused&&au.play().catch(()=>{})}}if(!drg){vel=play?vel+(200-vel)*Math.min(1,dt*2.5):vel*Math.pow(.35,dt);ang+=vel*dt}rec.style.transform=`rotate(${ang}deg)`;$("rpm").innerHTML=Math.abs(vel)>5?`<b>${(Math.abs(vel)/6).toFixed(0)}</b> RPM`:"33⅓ RPM";raf=play||drg||Math.abs(vel)>1?requestAnimationFrame(tick):(lt=0,0)};
+const tick=t=>{const dt=Math.min(.05,lt?(t-lt)/1000:0);lt=t;if(drg&&t-drg.t>45)vel*=.5;if(live){const r=Math.abs(vel)/200,q=Math.abs(r-1)<.15?1:Math.round(Math.min(2.5,Math.max(.5,r))*4)/4;if(r<.08){au.paused||au.pause()}else{if(q!==au.playbackRate&&t-rt>150){au.playbackRate=q;rt=t}au.paused&&au.play().catch(()=>{})}}if(!drg){vel=play?vel+(200-vel)*Math.min(1,dt*2.5):vel*Math.pow(.35,dt);ang+=vel*dt}if(!window.deckOff){rec.style.transform=`rotate(${ang}deg)`;const rp=Math.abs(vel)>5?`<b>${(Math.abs(vel)/6).toFixed(0)}</b> RPM`:"33⅓ RPM";rp!==tick.rp&&($("rpm").innerHTML=tick.rp=rp)}raf=play||drg||Math.abs(vel)>1?requestAnimationFrame(tick):(lt=0,0)};
 const go=()=>raf||(raf=requestAnimationFrame(tick)),aAt=e=>{const r=rec.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI};
 rec.onpointerdown=e=>{play||unlock();rec.setPointerCapture(e.pointerId);drg={a:aAt(e),t:e.timeStamp,tot:0};vel=0;go()};
 rec.onpointermove=e=>{if(!drg)return;const a=aAt(e),d=(a-drg.a+540)%360-180,dt=Math.max(8,e.timeStamp-drg.t)/1000;ang+=d;drg.tot+=Math.abs(d);vel=Math.max(-2400,Math.min(2400,vel*.4+d/dt*.6));drg={a,t:e.timeStamp};play&&scratch(Math.abs(d))};
@@ -754,7 +762,7 @@ const done=[],fresh=[];let nxt=null;
 MS.forEach(([v,steps,lab],i)=>{const before=i===0?N-lastAdds.length:i===1?L.length-lastAdds.filter(x=>!x.off).length:top10-lastAdds.filter(x=>x.r&&x.r<=10).length;steps.forEach(m=>{if(v>=m){done.push(lab(m));if(before<m)fresh.push(lab(m))}else if(i===0&&!nxt)nxt=[m,lab(m)]})});
 H("ms",done.map(t=>`<span class="on">${esc(t)}</span>`).join("")+(nxt?`<span class="nx">Next: ${esc(nxt[1])}</span>`:""));
 if(nxt){const lo=[0,...MS[0][1]].filter(m=>m<nxt[0]).pop();$("msBar").style.width=(N-lo)/(nxt[0]-lo)*100+"%";$("msNext").textContent=`${nxt[0]-N} album${nxt[0]-N===1?"":"s"} to ${nxt[0]}`}
-function confetti(n=90){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=el("div");c.className="cf";const cols=document.documentElement.classList.contains("hol")?(document.documentElement.classList.contains("hnk")?["#c62f26","#2f8a4a","#eeb03b","#2f6fd6","#c9d4e3","#fff8ec"]:["#c62f26","#2f8a4a","#eeb03b","#fff8ec","#9e1f18"]):["#eeb03b","#c4552a","#ee8a55","#f2e7d8","#e07a3e"];
+function confetti(n=90){if(LITE||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=el("div");c.className="cf";const cols=document.documentElement.classList.contains("hol")?(document.documentElement.classList.contains("hnk")?["#c62f26","#2f8a4a","#eeb03b","#2f6fd6","#c9d4e3","#fff8ec"]:["#c62f26","#2f8a4a","#eeb03b","#fff8ec","#9e1f18"]):["#eeb03b","#c4552a","#ee8a55","#f2e7d8","#e07a3e"];
 for(let i=0;i<n;i++){const p=el("i");p.style.left=Math.random()*100+"%";p.style.background=cols[i%5];p.style.setProperty("--dx",(Math.random()*160-80)+"px");p.style.setProperty("--r",(Math.random()*900-450)+"deg");p.style.animationDuration=2.2+Math.random()*2+"s";p.style.animationDelay=Math.random()*.6+"s";c.append(p)}document.body.append(c);setTimeout(()=>c.remove(),5200)}
 if(fresh.length){const m=fresh[fresh.length-1];$("mscel").hidden=false;H("mscel",`<div class="bd" aria-hidden="true"><div>${m.match(/^[\d.]+%?/)?.[0]||"★"}<small>${/album/.test(m)?"ALBUMS":"CLUB"}</small></div></div><div><b>Milestone: ${esc(m)}!</b><p>Week ${lastWeek} got us there. Nice work, everybody.</p></div><img class="msrk" id="msRk" src="img/rocco-party.webp" alt="Rocco in a party hat"><button type="button" id="msAgain">Confetti!</button>`);
 $("msAgain").onclick=()=>{confetti();const r=$("msRk");r.classList.remove("wig");void r.offsetWidth;r.classList.add("wig")};if(store.get("ac.ms","")!==m){store.set("ac.ms",m);setTimeout(confetti,400)}}
@@ -892,7 +900,7 @@ if(fresh&&!/[?&](code|ahead|covers|wrapped)\b/.test(location.search)&&location.h
 <script>
 // holiday mode: all of December (or ?holiday): snow on the turntable and a Santa hat on Rocco
 (()=>{const n=new Date();if(!(n.getMonth()===11||/[?&]holiday\b/.test(location.search)))return;document.documentElement.classList.add("hol");
-if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const deck=document.querySelector(".deck"),c=el("canvas");c.className="snow";c.setAttribute("aria-hidden","true");deck.append(c);const g=c.getContext("2d");let W=0,H=0,on=false,fl=[];
+if(LITE||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const deck=document.querySelector(".deck"),c=el("canvas");c.className="snow";c.setAttribute("aria-hidden","true");deck.append(c);const g=c.getContext("2d");let W=0,H=0,on=false,fl=[];
 const size=()=>{const r=deck.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);fl=Array.from({length:Math.round(W/9)},()=>({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.2,s:.25+Math.random()*.6,w:Math.random()*6}))};
 const f=t=>{if(!on)return;g.clearRect(0,0,W,H);fl.forEach((p,i)=>{g.fillStyle=document.documentElement.classList.contains("hnk")&&i%4===0?"rgba(170,200,255,.9)":"rgba(255,250,243,.85)";p.y+=p.s;p.x+=Math.sin(t/1400+p.w)*.3;if(p.y>H+3){p.y=-3;p.x=Math.random()*W}g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()});requestAnimationFrame(f)};
 size();addEventListener("resize",size);new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=true;requestAnimationFrame(f)}on=v}).observe(deck)})();
@@ -934,7 +942,7 @@ const chip=(G,good)=>`<li class="${good?"tsy":"tsn"}" title="${good?`${G.pos} of
 const need=Math.max(0,6-t.n);$("tasteSub").textContent="";
 H("tasteBody",need?`<p class="tnone">Rate ${need} more album${need===1?"":"s"} to see your taste.</p>`:t.likes.length||t.dis.length?`<ul class="tlist">${t.likes.slice(0,3).map(G=>chip(G,true)).join("")}${t.dis.slice(0,1).map(G=>chip(G,false)).join("")}</ul>`:`<p class="tnone">A bit of everything so far.</p>`)}
 window.TB=()=>{tasteBuild();safe("wrapped",()=>window.WRB&&WRB(false));safe("swipe",()=>window.RB&&RB())};tasteBuild();safe("wrapped",()=>window.WRB&&WRB(false));safe("swipe",()=>window.RB&&RB());
-setTimeout(async()=>{const ids=[...new Set([...A,...NEXT,...BONUS].filter(x=>x.am&&!(x.am in GEN)).map(x=>x.am))];for(let i=0;i<ids.length;i+=50){try{const d=await jsonp("https://itunes.apple.com/lookup?id="+ids.slice(i,i+50).join(","));d.results.forEach(r=>r.primaryGenreName&&(GEN[r.collectionId]=r.primaryGenreName));ids.slice(i,i+50).forEach(id=>id in GEN||(GEN[id]=""))}catch(e){}}store.set("ac.gen",GEN);TB()},2200);
+setTimeout(async()=>{if(LITE)return;const ids=[...new Set([...A,...NEXT,...BONUS].filter(x=>x.am&&!(x.am in GEN)).map(x=>x.am))];for(let i=0;i<ids.length;i+=50){try{const d=await jsonp("https://itunes.apple.com/lookup?id="+ids.slice(i,i+50).join(","));d.results.forEach(r=>r.primaryGenreName&&(GEN[r.collectionId]=r.primaryGenreName));ids.slice(i,i+50).forEach(id=>id in GEN||(GEN[id]=""))}catch(e){}}store.set("ac.gen",GEN);TB()},2200);
 
 
 </script>
@@ -995,6 +1003,11 @@ Q("#log .lwk").forEach(a=>{const wn=+((a.querySelector(".lwh b").textContent.mat
 Q("#log .lm").forEach(h=>{let n=h.nextElementSibling,vis=false;while(n&&!n.classList.contains("lm")){if(!n.classList.contains("nomatch"))vis=true;n=n.nextElementSibling}h.classList.toggle("nomatch",on&&!vis)});
 $("logCount").textContent=on?(hits?`${hits} album${hits===1?"":"s"}`:"Nothing in the log matches that."):""};
 q.oninput=run;lk.onchange=run;window.LS=run;run()})();</script>
+<script>
+// battery: pause decorations that are off screen, and go easy on data savers
+(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle("offs",!e.isIntersecting);e.target.classList.contains("deck")&&(window.deckOff=!e.isIntersecting)}));
+["wrapped","lights","holbar"].forEach(id=>{const e=$(id);e&&io.observe(e)});const d=document.querySelector(".deck");d&&io.observe(d)})();
+</script>
 <script>
 // jump menu: highlight the section on screen
 (()=>{const links=[...Q(".jump a")],secs=links.map(a=>$(a.hash.slice(1)));const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.hash==="#"+e.target.id));const a=links.find(a=>a.classList.contains("on"));a&&a.scrollIntoView({inline:"nearest",block:"nearest"})}})},{rootMargin:"-70px 0px -60% 0px"});secs.forEach(x=>x&&io.observe(x))})();
