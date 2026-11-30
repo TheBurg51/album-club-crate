@@ -6,7 +6,7 @@ The site's own Release notes section shows only the two most recent versions. Th
 
 ## v2.4 · Nov 30, 2026
 
-- In the home-screen app, the ↻ button sits at the start of the menu bar so it's always on screen.
+- In the home-screen app, the ↻ button sits at the start of the menu bar so it's always on screen. Holding it no longer selects it or pops up the iPhone callout, and a ring fills around it as you hold.
 - **Fixed:** the welcome card popped up over Wrapped when a first-time visitor opened a shared `#wrapped` link.
 - **Sturdier page:** the code is split into separate script blocks, one per feature, so an error in one (say, Wrapped) can't stop the rest. Refresh (the ↻ button, pull-to-refresh and the "New on the Crate" check) runs in its own block before everything else. Calls between features go through `safe()`, which logs a failure and carries on. A broken swipe deck hides itself. `tools/check.cjs` syntax-checks every block.
 - **Log search:** a search box above the log matches album, artist, year or "week 12", with an "Only ones I liked" filter for anyone with a join week and a count of matches. Searching shows all weeks.
