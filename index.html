@@ -55,7 +55,7 @@ body,body.a2on{padding-bottom:calc(var(--jh,56px) + var(--a2h,0px) + 30px + env(
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:var(--pa);z-index:38}
 nav.jump{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;overflow:visible;padding-top:5px;padding-left:max(4px,env(safe-area-inset-left));padding-right:max(4px,env(safe-area-inset-right))}
 nav.jump{left:12px;right:12px;margin:0 auto;max-width:460px;padding:5px;border:1px solid color-mix(in srgb,var(--ru) 80%,transparent);border-radius:30px;background:color-mix(in srgb,var(--sh) 92%,transparent);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);box-shadow:0 10px 30px -6px rgba(0,0,0,.28),0 1px 0 rgba(255,255,255,.35) inset}
-body:not(.a2on) nav.jump{bottom:calc(10px + env(safe-area-inset-bottom))}body.a2on nav.jump{bottom:calc(var(--a2h,0px) + 10px)}
+body:not(.a2on) nav.jump{bottom:max(8px,calc(env(safe-area-inset-bottom) - 12px))}body.a2on nav.jump{bottom:calc(var(--a2h,0px) + 10px)}
 nav.jump a[href="#s-spin"]{display:none}
 nav.jump a,nav.jump .rfb{position:static;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;width:auto;height:auto;margin:0;padding:6px 0 5px;border:0;border-radius:24px;background:none;box-shadow:none;color:var(--mu);font:inherit;font-size:11px;font-weight:600;line-height:1.1;rotate:none}
 nav.jump a[hidden]{display:none}
@@ -1071,7 +1071,7 @@ q.oninput=run;lk.onchange=run;window.LS=run;run()})();</script>
 // jump menu: highlight the section on screen
 // keep the bottom menu's height and the home-screen bar's height in CSS variables so nothing hides behind them
 (()=>{const r=document.documentElement.style,j=$("jump"),b=$("a2b"),set=()=>{r.setProperty("--jh",j.offsetHeight+"px");r.setProperty("--a2h",(b&&!b.hidden?b.offsetHeight:0)+"px")};set();if(window.ResizeObserver){const o=new ResizeObserver(set);o.observe(j);b&&o.observe(b)}if(b)new MutationObserver(set).observe(b,{attributes:true,attributeFilter:["hidden"]});addEventListener("resize",set)})();
-(()=>{const links=[...Q(".jump a")],secs=links.map(a=>$(a.hash.slice(1)));const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.hash==="#"+e.target.id));const a=links.find(a=>a.classList.contains("on"));a&&a.scrollIntoView({inline:"nearest",block:"nearest"})}})},{rootMargin:"-70px 0px -60% 0px"});secs.forEach(x=>x&&io.observe(x))})();
+(()=>{const links=[...Q(".jump a")],secs=links.map(a=>$(a.hash.slice(1)));const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.hash==="#"+e.target.id));{const i=links.findIndex(a=>a.classList.contains("on"));if(i>=0&&!links[i].offsetParent){links[i].classList.remove("on");const v=links.slice(0,i).reverse().find(a=>a.offsetParent);v&&v.classList.add("on")}}const a=links.find(a=>a.classList.contains("on"));a&&a.scrollIntoView({inline:"nearest",block:"nearest"})}})},{rootMargin:"-70px 0px -60% 0px"});secs.forEach(x=>x&&io.observe(x))})();
 const lost=[];for(let w=1;w<lastWeek;w++)groups[w]||lost.push(w);
 $("lost").closest("p").hidden=!lost.length;
 if(lost.length)$("lost").textContent=lost.length>1?`Weeks ${lost.slice(0,-1).join(", ")} and ${lost.at(-1)} are`:`Week ${lost[0]} is`;
