@@ -491,9 +491,11 @@ const sel=$("joinSel"),NW=NEXT[0].w;
 sel.innerHTML='<option value="">Pick a week</option>'+Array.from({length:NW},(_,i)=>{i=NW-i;return`<option value="${i}">Week ${i} · ${new Date(2026,4,7*i-3).toLocaleDateString("en-US",{month:"short",day:"numeric"})}${i==NW?" (this week)":""}</option>`}).join("")+'<option value="0">Day one (I did the April warm-up)</option>';
 let DUR=store.get("ac.dur",{});
 let join=store.get("ac.join",null),caught=new Set(store.get("ac.caught",[])),skip=new Set(store.get("ac.skip",[]));
+// heard it after all: an album you unticked since joining and then ticked off goes back to plain "heard"
+const unskip=()=>caught.forEach(t=>{if(skip.has(t)){skip.delete(t);caught.delete(t)}});unskip();
 if(join!==null)sel.value=join;
 // catch-up list: everything from before you joined, plus club albums since then that you unticked (skip)
-const missedAll=()=>join===null?[]:A.filter(x=>x.w<join||skip.has(x.t)),save=()=>{store.set("ac.join",join);store.set("ac.caught",[...caught]);store.set("ac.skip",[...skip])},redo=()=>{buildList();paint()};
+const missedAll=()=>join===null?[]:A.filter(x=>x.w<join||skip.has(x.t)),save=()=>{unskip();store.set("ac.join",join);store.set("ac.caught",[...caught]);store.set("ac.skip",[...skip])},redo=()=>{buildList();paint()};
 // stats: personal numbers for someone catching up (club albums from their join week on, plus the ones they've ticked off)
 let sv=store.get("ac.sv","me");
 function renderStats(){const left=new Set(missedAll().filter(x=>!caught.has(x.t))),me=left.size>0&&sv!=="club",S=me?A.filter(x=>!left.has(x)):A,SL=S.filter(x=>!x.off),SR=SL.filter(x=>x.r),t10=SR.filter(x=>x.r<=10).length;
@@ -524,7 +526,7 @@ $("spin").onclick=()=>{const left=missedAll().filter(x=>!caught.has(x.t)),pool=l
 H("spOut",`<div class="spc"><i class="cv" data-k="${esc(key(x))}"></i><div class="ta"><span class="eyebrow">Your pick · ${x.w?"week "+x.w:"April warm-up"}</span><a class="tt" data-q="${esc(x.t+" "+x.a)}" data-am="${x.am||""}" target="_blank" rel="noopener">${esc(x.t)}</a><span class="ar">${esc(x.a)}${x.st||x.hol?tag(x):x.off?'<span class="ol">Off-list</span>':""}</span></div><button type="button" class="xb" id="spDone">Mark as heard</button></div>`);
 $("spin").textContent="🎲 Pick another";setSvc(store.get("ac.svc","spotify"));paintArt();
 $("spDone").onclick=()=>{caught.add(x.t);save();redo();cheer(x.t);lastPick=null;$("spin").textContent="🎲 Pick one for me";H("spOut",`<p class="sub">Nice, <b>${esc(x.t)}</b> is checked off.</p>`)}};
-$("catch").onchange=e=>{const t=e.target.dataset.t;if(t){e.target.checked?caught.add(t):caught.delete(t);save();paint();buildSince();e.target.checked&&cheer(t)}};
+$("catch").onchange=e=>{const t=e.target.dataset.t;if(t){e.target.checked?caught.add(t):caught.delete(t);save();redo();e.target.checked&&cheer(t)}};
 $("sinceList").onchange=e=>{const t=e.target.dataset.t;if(!t)return;if(e.target.checked){caught.add(t);save();redo();cheer(t)}else{skip.add(t);caught.delete(t);save();redo();toast(`<b>${esc(t)}</b> is on your catch-up list now. No rush.`,"peek")}};
 // motivation when someone ticks off a catch-up album
 let tT=0;const toast=(h,rk)=>{const e=$("toast");e.innerHTML=(rk?`<span>${h}</span>`:h)+(rk?`<img class="rk" src="img/rocco-${rk}.webp" alt="">`:"");e.classList.toggle("hasrk",!!rk);e.classList.remove("on");void e.offsetWidth;e.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>e.classList.remove("on"),rk?4300:3800)};

@@ -6,6 +6,7 @@ The site's own Release notes section shows only the two most recent versions. Th
 
 ## v2.2 · Nov 30, 2026
 
+- **Fixed:** an album you unticked under Missed some since you joined stayed on your catch-up list after you ticked it off. Once heard, it now leaves the catch-up list and counts as heard like any other club album.
 - **Fixed:** the Wrapped share picture was a tall 9:16 image that iMessage crops in the chat thumbnail. It's now a 1080×1350 (4:5) portrait with the four numbers in one row, the facts in a 2×2 grid, and the covers, Rocco and site address along the bottom, so it shows in full in chats.
 - Sharing the Wrapped picture now includes a line of text with a link back to Wrapped on the site.
 - **Favorites:** a third rating above a like. A star button sits next to the thumbs on every album row; in Swipe your crate there's a star button, double-tapping a card favorites it (the card floats up with a FAVORITE stamp), and the up arrow works on a keyboard. Favorites are private like the thumbs (stored as `2` in `ac.vote`), lead the Your favorites row in Wrapped with a gold ring, and are counted on the all-rated card.
