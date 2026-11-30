@@ -6,7 +6,7 @@ The site's own Release notes section shows only the two most recent versions. Th
 
 ## v2.4 · Nov 30, 2026
 
-- In the home-screen app, the ↻ button sits at the start of the menu bar so it's always on screen. Tapping it again within 15 seconds of a refresh does a full reset (the refresh evidently didn't help).
+- In the home-screen app, the ↻ button sits at the start of the menu bar so it's always on screen. Tapping it again within 15 seconds of a refresh does a full reset (the refresh evidently didn't help). After a refresh, a message confirms it and mentions tapping again to reset; after a reset, a message with Rocco says the saved copy was cleared and your crate is safe.
 - **Fixed:** the welcome card popped up over Wrapped when a first-time visitor opened a shared `#wrapped` link.
 - **Sturdier page:** the code is split into separate script blocks, one per feature, so an error in one (say, Wrapped) can't stop the rest. Refresh (the ↻ button, pull-to-refresh and the "New on the Crate" check) runs in its own block before everything else. Calls between features go through `safe()`, which logs a failure and carries on. A broken swipe deck hides itself. `tools/check.cjs` syntax-checks every block.
 - **Log search:** a search box above the log matches album, artist, year or "week 12", with an "Only ones I liked" filter for anyone with a join week and a count of matches. Searching shows all weeks.
