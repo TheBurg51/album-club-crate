@@ -20,6 +20,7 @@
 <meta name="apple-mobile-web-app-title" content="Crate">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5ede0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1b1511" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cstyle%3E.d%7Bfill:%232b211a%7D.g%7Bfill:none;stroke:%235a4a3c%7D@media (prefers-color-scheme:dark)%7B.d%7Bfill:%233a2c22%7D.g%7Bstroke:%23806a55%7D%7D%3C/style%3E%3Ccircle class='d' cx='16' cy='16' r='15'/%3E%3Ccircle class='g' cx='16' cy='16' r='11.5' stroke-width='1'/%3E%3Ccircle class='g' cx='16' cy='16' r='9' stroke-width='.8'/%3E%3Ccircle cx='16' cy='16' r='14.6' fill='none' stroke='%23eef0f4' stroke-width='1.4'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='%23eeb03b'/%3E%3Ccircle cx='16' cy='16' r='1.6' fill='%232b211a'/%3E%3C/svg%3E">
@@ -44,7 +45,7 @@
 .jump a{flex:none;font-size:13px;font-weight:600;color:var(--in);text-decoration:none;padding:6px 12px;}@media (max-width:420px){.jump{gap:4px}.jump a{font-size:12.5px;padding:6px 9px}}.jump a{border-radius:999px;border:1.5px solid var(--ru);background:var(--sh)}.jump a.on{background:var(--in);border-color:var(--in);color:var(--pa)}.jump a:focus-visible{outline:2px solid var(--co);outline-offset:2px}
 .jump .rfb{position:static;flex:none;width:32px;height:32px;font-size:16px;box-shadow:none}
 .jump a svg,.jump .js{display:none}.rfb svg{display:block;width:18px;height:18px;margin:auto}.rfb .js{display:none}
-[id^="s-"]{scroll-margin-top:64px}
+html{background:var(--pa)}[id^="s-"]{scroll-margin-top:64px}
 /* phones: the section menu sits at the bottom, within thumb reach, above the add-to-home-screen bar when that shows */
 @media (max-width:640px){.jump{position:fixed;top:auto;left:0;right:0;bottom:var(--a2h,0px);z-index:39;margin:0;padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));border-bottom:0;border-top:1px solid var(--ru);box-shadow:0 -6px 18px rgba(0,0,0,.08)}
 body.a2on .jump{padding-bottom:8px}
@@ -500,15 +501,19 @@ const msg=a==="reset"?"<b>Fresh start.</b> The saved copy was cleared and the Cr
 setTimeout(()=>{try{toast(msg,a==="reset"?"sit":undefined)}catch(e){const d=document.createElement("div");d.className="toast on";d.innerHTML=msg;document.body.append(d);setTimeout(()=>d.remove(),5000)}},400)});
 // fresh content: home-screen apps on iPhone have no reload button and can show a saved copy, so give them ways to refresh
 (()=>{const $=id=>document.getElementById(id),SA=matchMedia("(display-mode: standalone)").matches||navigator.standalone,me=[...document.scripts].find(x=>x.textContent.includes("const NEXT"+"=["))?.textContent||"";
-const reload=()=>{try{sessionStorage.setItem("ac.after","refresh")}catch(e){}$("ptr").classList.add("ready","go");$("ptr").style.transform="translate(-50%,72px)";fetch(location.pathname,{cache:"reload"}).catch(()=>{}).finally(()=>location.reload())};
+const reload=()=>{try{sessionStorage.setItem("ac.after","refresh")}catch(e){}$("ptr").classList.add("ready","go");$("ptr").style.transition="transform .3s cubic-bezier(.2,.9,.3,1),background .15s";$("ptr").style.transform="translate(-50%,66px)";fetch(location.pathname,{cache:"reload"}).catch(()=>{}).finally(()=>location.reload())};
 $("updGo").onclick=reload;$("rfb").onclick=reload;
 let last=Date.now();const check=async()=>{if(!me||!/^https?:/.test(location.protocol))return;if(document.hidden)return;try{const r=await fetch(location.pathname,{cache:"no-cache"});if(r.ok&&!(await r.text()).includes(me))$("upd").hidden=false}catch(e){}};
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-last>30000){last=Date.now();check()}});setInterval(check,600000);
 if(!SA)return;check();
-let y0=null,d=0;const pi=$("ptr");
-addEventListener("touchstart",e=>{y0=scrollY<=0&&e.touches.length===1&&!e.target.closest(".rec,.deck,input,select")?e.touches[0].clientY:null;d=0},{passive:true});
-addEventListener("touchmove",e=>{if(y0==null)return;d=Math.max(0,e.touches[0].clientY-y0);pi.style.transform=`translate(-50%,${Math.min(d,110)*.8}px) rotate(${d*2.5}deg)`;pi.classList.toggle("ready",d>90)},{passive:true});
-addEventListener("touchend",()=>{if(y0!=null&&d>90)reload();else{pi.style.transform="";pi.classList.remove("ready")}y0=null;d=0},{passive:true})})();
+// pull to refresh: only from the very top, only for a mostly-downward pull (not sideways drags on the tab bar or swipe deck).
+// The spinner moves at about the same rate as iOS's own rubber-band and eases back if you let go early.
+let y0=null,x0=0,d=0,live=false;const pi=$("ptr"),PULL=110,ease="transform .3s cubic-bezier(.2,.9,.3,1),background .15s";
+addEventListener("touchstart",e=>{live=false;d=0;y0=scrollY<=0&&e.touches.length===1&&!e.target.closest(".rec,.deck,.rdeck,input,select,textarea,#jump,.wel,.wrov")?e.touches[0].clientY:null;x0=e.touches[0].clientX},{passive:true});
+addEventListener("touchmove",e=>{if(y0==null)return;const t=e.touches[0],dy=t.clientY-y0,dx=t.clientX-x0;if(!live){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)||dy<-4||scrollY>0){y0=null;return}if(dy<8)return;live=true;pi.style.transition="background .15s"}
+d=Math.max(0,dy);const p=Math.min(d/PULL,1);pi.style.transform=`translate(-50%,${Math.min(d*.5,66)}px) rotate(${p*300}deg)`;pi.classList.toggle("ready",d>=PULL)},{passive:true});
+const back=()=>{pi.style.transition=ease;pi.style.transform="";pi.classList.remove("ready")};
+addEventListener("touchend",()=>{if(live&&d>=PULL)reload();else if(live)back();y0=null;d=0;live=false},{passive:true});addEventListener("touchcancel",()=>{live&&back();y0=null;d=0;live=false},{passive:true})})();
 </script>
 <script>
 // safe(): runs one feature; if it breaks, it logs and the rest of the page carries on
