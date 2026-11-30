@@ -48,18 +48,20 @@
 /* phones: the section menu sits at the bottom, within thumb reach, above the add-to-home-screen bar when that shows */
 @media (max-width:640px){.jump{position:fixed;top:auto;left:0;right:0;bottom:var(--a2h,0px);z-index:39;margin:0;padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));border-bottom:0;border-top:1px solid var(--ru);box-shadow:0 -6px 18px rgba(0,0,0,.08)}
 body.a2on .jump{padding-bottom:8px}
-body,body.a2on{padding-bottom:calc(var(--jh,56px) + var(--a2h,0px) + 8px)!important}
-.toast,body.a2on .toast,body:not(.a2on) .toast{bottom:calc(var(--jh,56px) + var(--a2h,0px) + 12px)!important}
-.bkn{bottom:calc(var(--jh,56px) + var(--a2h,0px) + 12px)}
+body,body.a2on{padding-bottom:calc(var(--jh,56px) + var(--a2h,0px) + 30px + env(safe-area-inset-bottom))!important}
+.toast,body.a2on .toast,body:not(.a2on) .toast{bottom:calc(var(--jh,56px) + var(--a2h,0px) + 24px + env(safe-area-inset-bottom))!important}
+.bkn{bottom:calc(var(--jh,56px) + var(--a2h,0px) + 24px + env(safe-area-inset-bottom))}
 [id^="s-"]{scroll-margin-top:calc(12px + env(safe-area-inset-top))}
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:var(--pa);z-index:38}
 nav.jump{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;overflow:visible;padding-top:5px;padding-left:max(4px,env(safe-area-inset-left));padding-right:max(4px,env(safe-area-inset-right))}
-body:not(.a2on) nav.jump{padding-bottom:max(6px,env(safe-area-inset-bottom))}body.a2on nav.jump{padding-bottom:5px}
-nav.jump a,nav.jump .rfb{position:static;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;width:auto;height:auto;margin:0;padding:4px 0 3px;border:0;border-radius:10px;background:none;box-shadow:none;color:var(--mu);font:inherit;font-size:11px;font-weight:600;line-height:1.1;rotate:none}
+nav.jump{left:12px;right:12px;margin:0 auto;max-width:460px;padding:5px;border:1px solid color-mix(in srgb,var(--ru) 80%,transparent);border-radius:30px;background:color-mix(in srgb,var(--sh) 92%,transparent);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);box-shadow:0 10px 30px -6px rgba(0,0,0,.28),0 1px 0 rgba(255,255,255,.35) inset}
+body:not(.a2on) nav.jump{bottom:calc(10px + env(safe-area-inset-bottom))}body.a2on nav.jump{bottom:calc(var(--a2h,0px) + 10px)}
+nav.jump a[href="#s-spin"]{display:none}
+nav.jump a,nav.jump .rfb{position:static;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;width:auto;height:auto;margin:0;padding:6px 0 5px;border:0;border-radius:24px;background:none;box-shadow:none;color:var(--mu);font:inherit;font-size:11px;font-weight:600;line-height:1.1;rotate:none}
 nav.jump a[hidden]{display:none}
 nav.jump svg{display:block;width:24px;height:24px;margin:0}
 nav.jump .jl{display:none}nav.jump .js{display:block;white-space:nowrap}
-nav.jump a.on{background:none;border:0;color:var(--cot)}nav.jump a.on svg{stroke-width:2.3}
+nav.jump a.on{background:color-mix(in srgb,var(--co) 15%,transparent);border:0;color:var(--cot)}nav.jump a.on svg{stroke-width:2.3}
 nav.jump a:active,nav.jump .rfb:active{background:color-mix(in srgb,var(--in) 8%,transparent)}}
 .more{justify-self:center;font:inherit;font-size:14px;font-weight:600;padding:9px 18px;border-radius:999px;border:1.5px solid var(--in);background:transparent;color:var(--in);cursor:pointer}.more:focus-visible{outline:2px solid var(--co);outline-offset:2px}
 .log:not(.all):not(.srch) .old{display:none}.log .nomatch{display:none!important}
@@ -597,7 +599,7 @@ const LINER={"Blonde":"Frank Ocean released Blonde on Aug. 20, 2016, one day aft
 const BONUS=[].map(row).filter(x=>x.w===NEXT[0].w);
 const $=id=>document.getElementById(id);
 const NOTES=[
-{v:"2.6",d:"Nov 30, 2026",items:["Missing album cover? Tap \u201cCover check\u201d at the bottom of the page to see which covers aren\u2019t loading and why, then copy the report for Nathan.","Covers that can\u2019t load now show the album\u2019s initials instead of a blank square.","If your phone can\u2019t save your progress (private browsing or a full phone), the Crate tells you and points you to your crate link.","If part of the page doesn\u2019t load, a note tells you how to fix it instead of the section just disappearing.","Reset now also looks up every album cover fresh.","Lost your ticks? The welcome card now offers to restore them from your crate link.","On iPhone, adding the Crate to your home screen keeps your progress: Safari clears a site\u2019s saved data after about a week away.","On phones, the section menu is now an app-style tab bar at the bottom of the screen, with icons and short labels."]},
+{v:"2.6",d:"Nov 30, 2026",items:["Missing album cover? Tap \u201cCover check\u201d at the bottom of the page to see which covers aren\u2019t loading and why, then copy the report for Nathan.","Covers that can\u2019t load now show the album\u2019s initials instead of a blank square.","If your phone can\u2019t save your progress (private browsing or a full phone), the Crate tells you and points you to your crate link.","If part of the page doesn\u2019t load, a note tells you how to fix it instead of the section just disappearing.","Reset now also looks up every album cover fresh.","Lost your ticks? The welcome card now offers to restore them from your crate link.","On iPhone, adding the Crate to your home screen keeps your progress: Safari clears a site\u2019s saved data after about a week away.","On phones, the section menu is now a floating tab bar near the bottom of the screen, with icons and short labels. The Turntable is still on the page, just not in the bar."]},
 {v:"2.5",d:"Nov 30, 2026",items:["Accessibility: stronger contrast on orange text, nothing smaller than 12px, bigger tap areas on the thumbs and star, keyboard-scrollable rows, and clearer structure for screen readers.","Easier on your battery: animations pause when they\u2019re off screen, and the turntable stops redrawing while you scroll past it.","The update check now just asks whether anything changed instead of downloading the page again.","With Reduce Motion on, nothing on the page animates. With Data Saver on (Android), the Crate skips optional extras like hours of music and genre lookups."]},
 ];
 const picks={Nathan:"Yumeno Garden",Devo:"Coming Home",Neil:"Petals for Armor","George Price":"E. 1999 Eternal","Bryan Bland":"Peripheral Vision",Jerry:"Abandoned Luncheonette"};
