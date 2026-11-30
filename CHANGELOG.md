@@ -6,6 +6,7 @@ The site's own Release notes section shows only the two most recent versions. Th
 
 ## v2.2 · Nov 30, 2026
 
+- **Club Wrapped** now appears from Nov 30 through January (it used to wait for December). It has a new layout: four big numbers (albums heard, hours of music, weeks logged, from the Rolling Stone 500) two to a row on phones, then four facts (our decade, highest on the list, oldest to newest, came back for more) under a divider.
 - **Hours of music:** a new headline number adding up the running time of every album heard. Each album's length comes from Apple Music (songs only, no videos) and is cached in the visitor's browser after the first visit. Albums without a known length count as the average of the rest. In Your numbers it shows the hours you've listened.
 - **Fixed:** in Your numbers, the weeks tile showed the club's total weeks. It now shows the weeks you've finished, meaning you've heard every album from that week, out of the total (e.g. 11/30).
 - The headline numbers sit four to a row on computers, so the eight tiles make two even rows.
