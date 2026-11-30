@@ -7,6 +7,7 @@ The site's own Release notes section shows only the two most recent versions. Th
 ## v2.2 · Nov 30, 2026
 
 - **Hours of music:** a new headline number adding up the running time of every album heard. Each album's length comes from Apple Music (songs only, no videos) and is cached in the visitor's browser after the first visit. Albums without a known length count as the average of the rest. In Your numbers it shows the hours you've listened.
+- **Fixed:** in Your numbers, the weeks tile showed the club's total weeks. It now shows the weeks you've finished, meaning you've heard every album from that week, out of the total (e.g. 11/30).
 - The headline numbers sit four to a row on computers, so the eight tiles make two even rows.
 
 ## v2.1 · Nov 26, 2026
