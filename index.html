@@ -61,7 +61,7 @@ nav.jump a,nav.jump .rfb{position:static;display:flex;flex-direction:column;alig
 nav.jump a[hidden]{display:none}
 nav.jump svg{display:block;width:24px;height:24px;margin:0}
 nav.jump .jl{display:none}nav.jump .js{display:block;white-space:nowrap}
-nav.jump a.on{background:color-mix(in srgb,var(--co) 15%,transparent);border:0;color:var(--cot)}nav.jump a.on svg{stroke-width:2.3}
+nav.jump a.on{background:color-mix(in srgb,var(--co) 11%,transparent);border:0;color:var(--cot)}nav.jump a.on svg{stroke-width:2.3}
 nav.jump a:active,nav.jump .rfb:active{background:color-mix(in srgb,var(--in) 8%,transparent)}}
 .more{justify-self:center;font:inherit;font-size:14px;font-weight:600;padding:9px 18px;border-radius:999px;border:1.5px solid var(--in);background:transparent;color:var(--in);cursor:pointer}.more:focus-visible{outline:2px solid var(--co);outline-offset:2px}
 .log:not(.all):not(.srch) .old{display:none}.log .nomatch{display:none!important}
@@ -258,7 +258,7 @@ h1{line-height:.95}h2{line-height:1.05}.twc a.ttl{letter-spacing:-.01em;font-var
 .alldone .rbtns{display:none}
 
 /* Your taste */
-.taste{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:-4px 0 16px}
+.taste{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:-4px 0 16px}#s-taste{margin:-22px 0 0}#s-taste.clubv{display:none}
 .tonly .taste>.eyebrow,.tonly .rhint,.tonly #rDeck,.tonly .rbtns,.tonly .rund,.tonly #rateSub{display:none}.tonly .taste{margin:0}
 .tlist{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .tlist li{font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--sh);border:1px solid var(--ru);color:var(--in)}
@@ -401,7 +401,6 @@ body:has(.bkn) .toast{bottom:calc(250px + env(safe-area-inset-bottom))!important
 </details>
 </section>
 <section class="section rate" id="s-rate" aria-labelledby="rateH"><div class="head"><h2 id="rateH">Swipe your crate</h2><span class="eyebrow" id="rateSub"></span></div>
-<div class="taste" id="s-taste" hidden><span class="eyebrow">Your taste</span><span id="tasteSub" hidden></span><div id="tasteBody"></div></div>
 <p class="rhint">Swipe right if you liked it, left if not, and double-tap for a real favorite. Only you see these.</p>
 <div class="rdeck" id="rDeck" tabindex="0" aria-label="Swipe deck. Use the left and right arrow keys to rate the top album, or the up arrow for a favorite."></div>
 <div class="rbtns"><button type="button" class="rb rno" id="rNo" aria-label="Not for me"></button><button type="button" class="rb rfav" id="rFav" aria-label="Favorite"></button><button type="button" class="rb ryes" id="rYes" aria-label="Liked it"></button></div><p class="rund"><button type="button" class="rundo" id="rUndo" disabled>Undo</button></p>
@@ -426,6 +425,7 @@ body:has(.bkn) .toast{bottom:calc(250px + env(safe-area-inset-bottom))!important
 <section class="panel section" id="review" hidden><div class="head"><h2>Cover check</h2><span class="eyebrow" id="rvSum"></span></div><p class="sub">This view only appears when the page link ends with <b>?covers</b>. Orange = matched by search, so check it. Red = no cover found. Send Claude the right Apple Music link for any that are wrong or missing.</p><div class="rv" id="rv"></div></section>
 <div class="sv" id="sv" role="group" aria-label="Whose numbers" hidden><span class="eyebrow">Stats</span><button type="button" data-v="me">Your numbers</button><button type="button" data-v="club">Club numbers</button></div>
 <section class="nums" id="nums" aria-label="Headline numbers"></section>
+<div class="taste" id="s-taste" hidden><span class="eyebrow">Your taste</span><span id="tasteSub" hidden></span><div id="tasteBody"></div></div>
 <section class="two">
 <div class="panel section">
 <h2>By list position</h2>
@@ -599,7 +599,7 @@ const LINER={"Blonde":"Frank Ocean released Blonde on Aug. 20, 2016, one day aft
 const BONUS=[].map(row).filter(x=>x.w===NEXT[0].w);
 const $=id=>document.getElementById(id);
 const NOTES=[
-{v:"2.6",d:"Nov 30, 2026",items:["Missing album cover? Tap \u201cCover check\u201d at the bottom of the page to see which covers aren\u2019t loading and why, then copy the report for Nathan.","Covers that can\u2019t load now show the album\u2019s initials instead of a blank square.","If your phone can\u2019t save your progress (private browsing or a full phone), the Crate tells you and points you to your crate link.","If part of the page doesn\u2019t load, a note tells you how to fix it instead of the section just disappearing.","Reset now also looks up every album cover fresh.","Lost your ticks? The welcome card now offers to restore them from your crate link.","On iPhone, adding the Crate to your home screen keeps your progress: Safari clears a site\u2019s saved data after about a week away.","On phones, the section menu is now a floating tab bar near the bottom of the screen, with icons and short labels. The Turntable is still on the page, just not in the bar."]},
+{v:"2.6",d:"Nov 30, 2026",items:["Missing album cover? Tap \u201cCover check\u201d at the bottom of the page to see which covers aren\u2019t loading and why, then copy the report for Nathan.","Covers that can\u2019t load now show the album\u2019s initials instead of a blank square.","If your phone can\u2019t save your progress (private browsing or a full phone), the Crate tells you and points you to your crate link.","If part of the page doesn\u2019t load, a note tells you how to fix it instead of the section just disappearing.","Reset now also looks up every album cover fresh.","Lost your ticks? The welcome card now offers to restore them from your crate link.","On iPhone, adding the Crate to your home screen keeps your progress: Safari clears a site\u2019s saved data after about a week away.","On phones, the section menu is now a floating tab bar near the bottom of the screen, with icons and short labels. The Turntable is still on the page, just not in the bar.","Your taste now lives in Stats, right under your numbers. Swipe only shows up when you have albums to rate."]},
 {v:"2.5",d:"Nov 30, 2026",items:["Accessibility: stronger contrast on orange text, nothing smaller than 12px, bigger tap areas on the thumbs and star, keyboard-scrollable rows, and clearer structure for screen readers.","Easier on your battery: animations pause when they\u2019re off screen, and the turntable stops redrawing while you scroll past it.","The update check now just asks whether anything changed instead of downloading the page again.","With Reduce Motion on, nothing on the page animates. With Data Saver on (Android), the Crate skips optional extras like hours of music and genre lookups."]},
 ];
 const picks={Nathan:"Yumeno Garden",Devo:"Coming Home",Neil:"Petals for Armor","George Price":"E. 1999 Eternal","Bryan Bland":"Peripheral Vision",Jerry:"Abandoned Luncheonette"};
@@ -655,7 +655,7 @@ const missedAll=()=>join===null?[]:A.filter(x=>x.w<join||skip.has(x.t)),save=()=
 // stats: personal numbers for someone catching up (club albums from their join week on, plus the ones they've ticked off)
 let sv=store.get("ac.sv","me");
 function renderStats(){const left=new Set(missedAll().filter(x=>!caught.has(x.t))),me=left.size>0&&sv!=="club",S=me?A.filter(x=>!left.has(x)):A,SL=S.filter(x=>!x.off),SR=SL.filter(x=>x.r),t10=SR.filter(x=>x.r<=10).length;
-$("sv").hidden=!left.size;Q("#sv button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.v==="me")===me));
+$("sv").hidden=!left.size;$("s-taste").classList.toggle("clubv",left.size>0&&!me);Q("#sv button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.v==="me")===me));
 $("stickerPct").textContent=(SL.length/5).toFixed(1)+"%";
 $("lede").textContent=me?`You've heard ${S.length} of the club's ${N} albums, ${SL.length} of them from the list. ${left.size} more and you're caught up with everyone.`:`${N} albums across ${weeks} logged weeks plus a warm-up, ${L.length} of them from the list. At this pace we'll reach the end of the 500 around the week of ${fD.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"})} (week ${FIN}).`;
 const hr=hrs(S);if(window.WRW&&$("wrHrs")){const h=hrs(WRW);$("wrHrs").dataset.go||($("wrHrs").textContent=h===null?"…":Math.round(h).toLocaleString("en-US"));safe("wrapped picture",()=>window.WRP&&WRP())}H("nums",[[S.length,me?"albums you've heard":"albums heard"],[hr===null?"…":Math.round(hr).toLocaleString("en-US"),me?"hours you've listened":"hours of music"],(()=>{if(!me)return[weeks,"weeks logged"];const ws=new Set(A.filter(x=>x.w>0).map(x=>x.w)),hs=new Set(S);let d=0;ws.forEach(w=>{A.every(x=>x.w!==w||hs.has(x))&&d++});return[d+"/"+ws.size,"weeks you've finished"]})(),[500-SL.length,"list albums to go"],[t10+"/10","of the top 10 done"],[new Set(S.map(x=>x.a)).size,"different artists"],[Math.round(S.reduce((s,x)=>s+x.y,0)/S.length),"average release year"],[fD.toLocaleDateString("en-US",{month:"short",year:"numeric"}),`projected finish: week ${FIN}, the week of ${fD.toLocaleDateString("en-US",{month:"long",day:"numeric"})}`]].map(([b,s])=>`<div class="num"><b>${b}</b><span>${s}</span></div>`).join(""));
@@ -909,7 +909,7 @@ buildWrapped(true);if(WR.on&&location.hash==="#wrapped")setTimeout(()=>$("wrappe
 const RT={hist:[],busy:false};
 function rateList(){if(join===null)return[];const left=new Set(missedAll().filter(x=>!caught.has(x.t))),newest=Math.max(...A.map(x=>x.w)),seen=new Set();return A.slice().reverse().filter(x=>!left.has(x)&&x.w!==newest&&!(x.t in VOTE)&&!seen.has(x.t)&&seen.add(x.t))}
 function rateCard(x,i){return`<div class="rc" data-t="${esc(x.t)}" style="--i:${i}"${i?' aria-hidden="true"':" data-top"}><i class="cv" data-k="${esc(key(x))}"></i><span class="rst ryes">Liked it</span><span class="rst rno">Nope</span><span class="rst rfv">Favorite</span><div class="rct"><b>${esc(x.t)}</b><span>${esc(x.a)}</span><small>${x.y}${x.r?` · #${x.r} on the list`:x.st?` · ${esc(x.st)}’s pick`:" · off the list"} · ${x.w?"week "+x.w:"April warm-up"}</small></div></div>`}
-function rateBuild(){if(RT.busy)return;const L=rateList(),d=$("rDeck"),liked=Object.values(VOTE).filter(v=>v===1).length,favs=Object.values(VOTE).filter(v=>v===2).length,nope=Object.values(VOTE).filter(v=>v===-1).length,hasTaste=(()=>{try{const t=tasteRead();return t.n>=6&&(t.likes.length+t.dis.length)>0}catch(e){return false}})(),tonly=!L.length&&!RT.hist.length&&join!==null&&hasTaste,show=join!==null&&(L.length>0||RT.hist.length>0||tonly);
+function rateBuild(){if(RT.busy)return;const L=rateList(),d=$("rDeck"),liked=Object.values(VOTE).filter(v=>v===1).length,favs=Object.values(VOTE).filter(v=>v===2).length,nope=Object.values(VOTE).filter(v=>v===-1).length,tonly=false,show=join!==null&&(L.length>0||RT.hist.length>0||tonly);
 $("s-rate").classList.toggle("tonly",tonly);$("rateH").textContent=tonly?"Your taste":"Swipe your crate";const jl0=document.querySelector('#jump a[href="#s-rate"]');jl0&&(jl0.querySelectorAll("span").forEach(x=>x.textContent=tonly?"Taste":"Swipe"),jl0.setAttribute("aria-label",tonly?"Taste":"Swipe"));
 $("s-rate").hidden=!show;$("s-rate").classList.toggle("alldone",!L.length);const jl=document.querySelector('#jump a[href="#s-rate"]');jl&&(jl.hidden=!show);if(!show)return;
 $("rateSub").textContent=L.length?`${L.length} to rate`:"All rated";
@@ -1071,7 +1071,10 @@ q.oninput=run;lk.onchange=run;window.LS=run;run()})();</script>
 // jump menu: highlight the section on screen
 // keep the bottom menu's height and the home-screen bar's height in CSS variables so nothing hides behind them
 (()=>{const r=document.documentElement.style,j=$("jump"),b=$("a2b"),set=()=>{r.setProperty("--jh",j.offsetHeight+"px");r.setProperty("--a2h",(b&&!b.hidden?b.offsetHeight:0)+"px")};set();if(window.ResizeObserver){const o=new ResizeObserver(set);o.observe(j);b&&o.observe(b)}if(b)new MutationObserver(set).observe(b,{attributes:true,attributeFilter:["hidden"]});addEventListener("resize",set)})();
-(()=>{const links=[...Q(".jump a")],secs=links.map(a=>$(a.hash.slice(1)));const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.hash==="#"+e.target.id));{const i=links.findIndex(a=>a.classList.contains("on"));if(i>=0&&!links[i].offsetParent){links[i].classList.remove("on");const v=links.slice(0,i).reverse().find(a=>a.offsetParent);v&&v.classList.add("on")}}const a=links.find(a=>a.classList.contains("on"));a&&a.scrollIntoView({inline:"nearest",block:"nearest"})}})},{rootMargin:"-70px 0px -60% 0px"});secs.forEach(x=>x&&io.observe(x))})();
+// highlight the tab for the section you're in: the last section whose top has passed about a third of the way down the screen.
+// A section whose tab is hidden (the turntable on phones) keeps the tab before it lit.
+(()=>{const links=[...Q(".jump a")],secs=links.map(a=>$(a.hash.slice(1)));let cur=null,raf=0;const pick=()=>{raf=0;const y=innerHeight*.35;let i=0;secs.forEach((x,k)=>{if(x&&x.offsetParent!==null&&x.getBoundingClientRect().top<y)i=k});while(i>0&&!links[i].offsetParent)i--;const a=links[i];if(!a||a===cur)return;cur&&cur.classList.remove("on");cur=a;a.classList.add("on");if(innerWidth>640)a.scrollIntoView({inline:"nearest",block:"nearest"})};
+addEventListener("scroll",()=>{raf||(raf=requestAnimationFrame(pick))},{passive:true});addEventListener("resize",pick);addEventListener("load",pick);pick()})();
 const lost=[];for(let w=1;w<lastWeek;w++)groups[w]||lost.push(w);
 $("lost").closest("p").hidden=!lost.length;
 if(lost.length)$("lost").textContent=lost.length>1?`Weeks ${lost.slice(0,-1).join(", ")} and ${lost.at(-1)} are`:`Week ${lost[0]} is`;
