@@ -48,7 +48,7 @@ A scheduled Claude task runs every Monday morning. It picks and sends the albums
 
 - `?covers`: check every album's cover and where it came from.
 - `?wrapped`: preview Club Wrapped outside December and January.
-- `?reset`: removes the saved offline copy on that device and reloads, if the page ever seems stuck.
+- `?reset`: removes the saved offline copy on that device and reloads, if the page ever seems stuck. In the home-screen app (no address bar), use "Page acting up? Reset it" at the bottom of the page, or press and hold ↻.
 - `?holiday`: preview December's holiday mode (snow and Rocco's Santa hat).
 - `?ahead`: the organizer's passphrase-locked look at upcoming weeks. Nothing shows without the passphrase.
 
