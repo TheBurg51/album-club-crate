@@ -61,7 +61,8 @@ nav.jump a,nav.jump .rfb{position:static;display:flex;flex-direction:column;alig
 nav.jump a[hidden]{display:none}
 nav.jump svg{display:block;width:24px;height:24px;margin:0}
 nav.jump .jl{display:none}nav.jump .js{display:block;white-space:nowrap}
-nav.jump a.on{background:color-mix(in srgb,var(--co) 11%,transparent);border:0;color:var(--cot)}nav.jump a.on svg{stroke-width:2.3}
+nav.jump a.on{background:none;border:0;color:var(--cot)}nav.jump a{position:relative;z-index:1;transition:color .25s}
+.jind{display:none}nav.jump .jind{display:block;position:absolute;left:0;top:5px;bottom:5px;width:0;border-radius:24px;background:color-mix(in srgb,var(--co) 11%,transparent);pointer-events:none;opacity:0}nav.jump .jind.ready{opacity:1;transition:transform .42s cubic-bezier(.3,1.35,.5,1),width .42s cubic-bezier(.3,1.35,.5,1),opacity .2s}nav.jump a.on svg{stroke-width:2.3}
 nav.jump a:active,nav.jump .rfb:active{background:color-mix(in srgb,var(--in) 8%,transparent)}}
 .more{justify-self:center;font:inherit;font-size:14px;font-weight:600;padding:9px 18px;border-radius:999px;border:1.5px solid var(--in);background:transparent;color:var(--in);cursor:pointer}.more:focus-visible{outline:2px solid var(--co);outline-offset:2px}
 .log:not(.all):not(.srch) .old{display:none}.log .nomatch{display:none!important}
@@ -308,7 +309,7 @@ h1{line-height:.95}h2{line-height:1.05}.twc a.ttl{letter-spacing:-.01em;font-var
 .welb{display:grid;gap:10px;justify-items:center}.welb .xb{width:100%;background:var(--co);color:#fff;border:0;padding:13px;border-radius:999px;font-weight:700;font-size:16px}
 .welb .wlink{color:var(--mu);font-size:14px}.welc>.welr{margin:-4px 0 16px 0;font-size:14px;color:var(--in)}.welr .wlink{display:inline;text-align:left;font:inherit;color:var(--cot);text-decoration:underline;text-underline-offset:3px}
 @media (min-width:700px){.wel{place-items:center}}
-@media (prefers-reduced-motion:reduce){.wel,.welc{animation:none}}
+@media (prefers-reduced-motion:reduce){.wel,.welc{animation:none}nav.jump .jind.ready{transition:opacity .2s}}
 
 /* nothing personal until you pick your join week */
 .nojoin .vt{display:none}
@@ -1073,7 +1074,8 @@ q.oninput=run;lk.onchange=run;window.LS=run;run()})();</script>
 (()=>{const r=document.documentElement.style,j=$("jump"),b=$("a2b"),set=()=>{r.setProperty("--jh",j.offsetHeight+"px");r.setProperty("--a2h",(b&&!b.hidden?b.offsetHeight:0)+"px")};set();if(window.ResizeObserver){const o=new ResizeObserver(set);o.observe(j);b&&o.observe(b)}if(b)new MutationObserver(set).observe(b,{attributes:true,attributeFilter:["hidden"]});addEventListener("resize",set)})();
 // highlight the tab for the section you're in: the last section whose top has passed about a third of the way down the screen.
 // A section whose tab is hidden (the turntable on phones) keeps the tab before it lit.
-(()=>{const links=[...Q(".jump a")],secs=links.map(a=>$(a.hash.slice(1)));let cur=null,raf=0;const pick=()=>{raf=0;const y=innerHeight*.35;let i=0;secs.forEach((x,k)=>{if(x&&x.offsetParent!==null&&x.getBoundingClientRect().top<y)i=k});while(i>0&&!links[i].offsetParent)i--;const a=links[i];if(!a||a===cur)return;cur&&cur.classList.remove("on");cur=a;a.classList.add("on");if(innerWidth>640)a.scrollIntoView({inline:"nearest",block:"nearest"})};
+(()=>{const links=[...Q(".jump a")],secs=links.map(a=>$(a.hash.slice(1)));let cur=null,raf=0;const pick=()=>{raf=0;const y=innerHeight*.35;let i=0;secs.forEach((x,k)=>{if(x&&x.offsetParent!==null&&x.getBoundingClientRect().top<y)i=k});while(i>0&&!links[i].offsetParent)i--;const a=links[i];if(!a)return;if(a!==cur){cur&&cur.classList.remove("on");cur=a;a.classList.add("on");if(innerWidth>640)a.scrollIntoView({inline:"nearest",block:"nearest"})}slide()};
+const ind=el("span");ind.className="jind";ind.setAttribute("aria-hidden","true");$("jump").prepend(ind);let lx=-1,lw=-1;const slide=()=>{if(!cur||innerWidth>640)return;const x=cur.offsetLeft,w=cur.offsetWidth;if(x===lx&&w===lw)return;lx=x;lw=w;ind.style.transform=`translateX(${x}px)`;ind.style.width=w+"px";if(!ind.classList.contains("ready"))requestAnimationFrame(()=>requestAnimationFrame(()=>ind.classList.add("ready")))};if(window.ResizeObserver){const ro=new ResizeObserver(slide);links.forEach(l=>ro.observe(l))}new MutationObserver(()=>requestAnimationFrame(slide)).observe($("jump"),{subtree:true,attributes:true,attributeFilter:["hidden"]});
 addEventListener("scroll",()=>{raf||(raf=requestAnimationFrame(pick))},{passive:true});addEventListener("resize",pick);addEventListener("load",pick);pick()})();
 const lost=[];for(let w=1;w<lastWeek;w++)groups[w]||lost.push(w);
 $("lost").closest("p").hidden=!lost.length;
