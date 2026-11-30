@@ -6,6 +6,7 @@ The site's own Release notes section shows only the two most recent versions. Th
 
 ## v2.2 · Nov 30, 2026
 
+- **Side-eye Rocco:** a new sticker (`img/rocco-side.webp`). Rating an album "not for me" (thumbs-down or a left swipe) gets a side-eye from Rocco, and he shows up now and then in the catch-up cheers.
 - **Cleanup:**
   - This week's albums is first again, with Wrapped right below it.
   - The catch-up lists are back to plain checkboxes (rate albums in the log or the swipe deck).

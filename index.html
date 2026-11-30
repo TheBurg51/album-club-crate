@@ -239,6 +239,8 @@ h1{line-height:.95}h2{line-height:1.05}.twc a.ttl{letter-spacing:-.01em;font-var
 .tlist li{font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--sh);border:1px solid var(--ru);color:var(--in)}
 .tlist li.tsy{border-color:color-mix(in srgb,var(--co) 45%,var(--ru))}.tlist li.tsn{color:var(--mu)}
 .tnone{margin:0;color:var(--mu);font-size:13px}
+.toast.rkw{padding-left:128px}.toast.rkw .rk{height:64px;bottom:8px}
+@media (max-width:520px){.toast.rkw{padding-left:112px}.toast.rkw .rk{height:56px}}
 </style>
 </head>
 <body>
@@ -521,8 +523,9 @@ Q("#sv button").forEach(b=>b.onclick=()=>{sv=b.dataset.v;store.set("ac.sv",sv);r
 function hrs(S){const k=S.filter(x=>x.am&&DUR[x.am]>0),t=k.reduce((s,x)=>s+DUR[x.am],0);return k.length?(t+t/k.length*(S.length-k.length))/60:null}
 setTimeout(async()=>{const todo=[...new Set(A.filter(x=>x.am&&!(x.am in DUR)).map(x=>x.am))];if(!todo.length)return;let n=0;const done=()=>{store.set("ac.dur",DUR);renderStats()};
 await Promise.all([0,1,2,3].map(async()=>{while(todo.length){const id=todo.shift();try{const d=await jsonp(`https://itunes.apple.com/lookup?id=${id}&entity=song&limit=200`);DUR[id]=Math.round(d.results.filter(r=>r.wrapperType==="track"&&r.kind==="song").reduce((s,r)=>s+(r.trackTimeMillis||0),0)/60000)}catch(e){}if(++n%10===0)done()}}));done()},1500);
+const nope=t=>{const T=`<b>${esc(t)}</b>`,l=[`Rocco gives ${T} the side-eye too.`,`Not for you? Rocco\u2019s side-eye agrees.`,`Noted. Rocco wasn\u2019t feeling ${T} either.`];toast(l[Math.random()*l.length|0],"side")};
 function syncVotes(){Q(".vt").forEach(s=>{const v=VOTE[s.dataset.t]|0;s.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",v===+b.dataset.v))})}
-document.addEventListener("click",e=>{const b=e.target.closest(".vt button");if(!b)return;e.preventDefault();e.stopPropagation();const t=b.parentElement.dataset.t,v=+b.dataset.v;VOTE[t]===v?delete VOTE[t]:VOTE[t]=v;store.set("ac.vote",VOTE);syncVotes();window.TB&&TB();b.classList.remove("pop");void b.offsetWidth;VOTE[t]&&b.classList.add("pop");
+document.addEventListener("click",e=>{const b=e.target.closest(".vt button");if(!b)return;e.preventDefault();e.stopPropagation();const t=b.parentElement.dataset.t,v=+b.dataset.v;VOTE[t]===v?delete VOTE[t]:VOTE[t]=v;store.set("ac.vote",VOTE);VOTE[t]===-1&&nope(t);syncVotes();window.TB&&TB();b.classList.remove("pop");void b.offsetWidth;VOTE[t]&&b.classList.add("pop");
 const x=A.find(a=>a.t===t);if(VOTE[t]&&x&&join!==null&&missedAll().includes(x)&&!caught.has(t)){caught.add(t);save();redo();cheer(t)}else window.WRB&&WRB(false);window.RB&&RB()},true);
 function paint(){const m=missedAll(),left=m.filter(x=>!caught.has(x.t)),done=m.length-left.length;
 cellOf.forEach(b=>b.classList.remove("missed"));left.forEach(x=>cellOf.get(x.t)?.classList.add("missed"));
@@ -538,16 +541,16 @@ $("spDone").onclick=()=>{caught.add(x.t);save();redo();cheer(x.t);lastPick=null;
 $("catch").onchange=e=>{const t=e.target.dataset.t;if(t){e.target.checked?caught.add(t):caught.delete(t);save();redo();e.target.checked&&cheer(t)}};
 $("sinceList").onchange=e=>{const t=e.target.dataset.t;if(!t)return;if(e.target.checked){caught.add(t);save();redo();cheer(t)}else{skip.add(t);caught.delete(t);save();redo();toast(`<b>${esc(t)}</b> is on your catch-up list now. No rush.`,"peek")}};
 // motivation when someone ticks off a catch-up album
-let tT=0;const toast=(h,rk)=>{const e=$("toast");e.innerHTML=(rk?`<span>${h}</span>`:h)+(rk?`<img class="rk" src="img/rocco-${rk}.webp" alt="">`:"");e.classList.toggle("hasrk",!!rk);e.classList.remove("on");void e.offsetWidth;e.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>e.classList.remove("on"),rk?4300:3800)};
+let tT=0;const toast=(h,rk)=>{const e=$("toast");e.innerHTML=(rk?`<span>${h}</span>`:h)+(rk?`<img class="rk" src="img/rocco-${rk}.webp" alt="">`:"");e.classList.toggle("hasrk",!!rk);e.classList.toggle("rkw",rk==="side");e.classList.remove("on");void e.offsetWidth;e.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>e.classList.remove("on"),rk?4300:3800)};
 // Rocco stickers: load them early so the first cheer shows him straight away
-setTimeout(()=>["sit","peek","sleep","party"].forEach(n=>{new Image().src=`img/rocco-${n}.webp`}),2500);
+setTimeout(()=>["sit","peek","sleep","party","side"].forEach(n=>{new Image().src=`img/rocco-${n}.webp`}),2500);
 function cheer(t){const m=missedAll(),left=m.filter(x=>!caught.has(x.t)).length,done=m.length-left,pick=a=>a[Math.random()*a.length|0],T=`<b>${esc(t)}</b>`;
 if(!left){toast(`\ud83c\udf89 <b>You're all caught up!</b> All ${m.length} albums heard. Rocco put on his party hat for this one.`,"party");confetti(140);return}
 if(done===Math.ceil(m.length/2)){toast(`Halfway there! <b>${done} of ${m.length}</b> down. Rocco's celebrating. Keep that needle moving.`,"party");confetti(80);return}
 if(left<=3){toast(`So close: just <b>${left}</b> album${left===1?"":"s"} until you're caught up with everyone!`,"party");confetti(50);return}
 if(done%10===0){toast(`<b>${done} albums</b> caught up. That's a whole crate's worth. Party hat on.`,"party");confetti(60);return}
 const [h,rk]=pick([[`${T} is in the crate. ${left} to go!`],[`Needle drop! ${T} \u2713. ${left} left.`],[`You're on a roll. ${done} down, ${left} to go.`],[`Another one for the crate: ${T}.`],[`${T}, checked. Now you can weigh in with the group.`],[`Spin, listen, tick. ${left} more and you're caught up.`],[`Look at you go! ${done} caught up so far.`],
-[`Rocco napped through ${T}. You didn't. ${left} to go.`,"sleep"],[`Rocco's keeping an eye on your progress: ${done} down, ${left} to go.`,"peek"],[`Rocco gives ${T} a nod from the couch. ${left} left.`,"sit"]]);
+[`Rocco napped through ${T}. You didn't. ${left} to go.`,"sleep"],[`Rocco's keeping an eye on your progress: ${done} down, ${left} to go.`,"peek"],[`Rocco gives ${T} a nod from the couch. ${left} left.`,"sit"],[`Rocco is side-eyeing the ${left} albums still on your list.`,"side"]]);
 toast(h,rk||pick(["sit","peek","sit","peek","sleep"]));confetti(24)}
 sel.onchange=()=>{join=sel.value===""?null:+sel.value;save();redo();H("spOut","");lastPick=null;$("spin").textContent="🎲 Pick one for me"};
 redo();
@@ -716,7 +719,7 @@ const anyHeard=A.some(x=>!missedAll().includes(x)||caught.has(x.t));
 d.classList.toggle("done",!L.length);
 d.innerHTML=L.length?L.slice(0,3).reverse().map((x,j,a)=>rateCard(x,a.length-1-j)).join(""):`<div class="rdone"><img src="img/rocco-sit.webp" alt="Rocco sitting pretty"><b>${anyHeard?"Every album you’ve heard is rated.":"Nothing to rate yet."}</b><span>${anyHeard?`${favs?`${favs} favorite${favs===1?"":"s"} · `:""}${liked} liked · ${nope} not for you. New ones show up here as you listen.`:"Tick off albums you’ve heard in My crate and they’ll show up here."}</span></div>`;
 $("rNo").disabled=$("rYes").disabled=$("rFav").disabled=!L.length;$("rUndo").disabled=!RT.hist.length;paintArt();const top=d.querySelector(".rc[data-top]");top&&rateDrag(top)}
-function rateVote(t,v,el){if(RT.busy)return;RT.busy=true;VOTE[t]=v;store.set("ac.vote",VOTE);RT.hist.push(t);syncVotes();navigator.vibrate?.(12);
+function rateVote(t,v,el){if(RT.busy)return;RT.busy=true;VOTE[t]=v;v===-1&&nope(t);store.set("ac.vote",VOTE);RT.hist.push(t);syncVotes();navigator.vibrate?.(12);
 $("rLive").textContent=`${v===2?"Favorite":v>0?"Liked":"Not for you"}: ${t}`;const c=el||$("rDeck").querySelector(".rc[data-top]");
 const done=()=>{RT.busy=false;rateBuild();window.TB&&TB();window.WRB&&WRB(false)};if(!c||matchMedia("(prefers-reduced-motion: reduce)").matches)return done();
 c.style.transition="transform .35s ease-in,opacity .35s";c.style.transform=v===2?"translateY(-120%) scale(1.05) rotate(-4deg)":`translate(${v*130}vw,${(c._dy||0)-40}px) rotate(${v*30}deg)`;c.style.opacity=0;c.classList.add(v===2?"fv":v>0?"yes":"no");setTimeout(done,v===2?420:320)}
