@@ -13,6 +13,9 @@ The site's own Release notes section shows only the two most recent versions. Th
 - **Backup nudge:** after 5 changes to your crate (ticks, unticks, ratings), a card offers to copy a backup link. "Later" snoozes it for a week, and copying a backup, here or with Copy my crate link, resets the count.
 - **Faster first visit:** the Apple Music track-length lookups for hours of music start later (4.5 s), run two at a time and pause while the page is in the background, so covers and the turntable load first. Measured on slow 4G with a 4× slower CPU: first content in about 0.5 s, fully loaded in about 2 s.
 
+- **Saved on your phone:** a service worker (`sw.js`) keeps the page, fonts, Rocco stickers, the wood texture, icons and up to 400 album covers on the device. The page itself is always fetched fresh first; the saved copy is only used if the network takes over 1.5 seconds or is down, so the site opens offline. Fonts, pictures and icons load from the device and refresh in the background. Apple Music lookups, `ahead.json` and the update check always go to the network. `?reset` removes the service worker and everything it saved, then reloads. Measured on slow 4G with a 4× slower CPU: a repeat visit loads in about 0.4 s (was about 2.9 s).
+- **Fonts on the site:** Fraunces (regular and italic) and Instrument Sans are served from `fonts/` instead of Google Fonts, trimmed to the characters and weights the page uses (277 KB in all) and preloaded.
+
 ## v2.3 · Nov 30, 2026
 
 - **Personal features wait for a join week:** until a visitor picks the week they joined, the thumbs and stars and the Swipe your crate section (and its menu link) stay hidden, and My crate explains what picking a week unlocks. The club parts of the page (this week, Wrapped, stats, turntable, log) show for everyone.

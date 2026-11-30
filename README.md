@@ -14,6 +14,8 @@ The Album of the Week Club's progress through Rolling Stone's 500 Greatest Album
 | File | What it is |
 | --- | --- |
 | `index.html` | The whole site in one page: data, styles and script. The script is split into one block per feature so a bug in one can't break the rest; the data (`R`, `NEXT`, `LINER`, `BONUS`, `picks`, `NOTES`) is in the first big block. |
+| `sw.js` | Service worker: saves the page and its files on the visitor's device for instant repeat visits and offline use. Network first for the page itself. Bump `V` in it if you ever need everyone to drop their saved files. |
+| `fonts/` | The page's fonts (Fraunces, Instrument Sans), trimmed woff2 files. |
 | `tools/check.cjs` | Syntax-checks every script block in `index.html`: `node tools/check.cjs`. Run it after any edit. |
 | `preview.png` | The image shown when the link is shared in a chat. |
 | `tools/preview.cjs` | Rebuilds `preview.png` and the preview text from the page's data. Run `node tools/preview.cjs` from the repo root (needs Playwright). |
@@ -46,6 +48,7 @@ A scheduled Claude task runs every Monday morning. It picks and sends the albums
 
 - `?covers`: check every album's cover and where it came from.
 - `?wrapped`: preview Club Wrapped outside December and January.
+- `?reset`: removes the saved offline copy on that device and reloads, if the page ever seems stuck.
 - `?holiday`: preview December's holiday mode (snow and Rocco's Santa hat).
 - `?ahead`: the organizer's passphrase-locked look at upcoming weeks. Nothing shows without the passphrase.
 
