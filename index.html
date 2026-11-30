@@ -269,6 +269,21 @@ h1{line-height:.95}h2{line-height:1.05}.twc a.ttl{letter-spacing:-.01em;font-var
 @keyframes fl{to{transform:scaleY(.82) scaleX(1.12)}}
 .holly{display:none}.hol .holly{display:block;position:absolute;left:10px;top:8px;width:58px;height:auto;z-index:5;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4));transform:rotate(-12deg)}
 @media (prefers-reduced-motion:reduce){.lights i,.men .fl{animation:none}}
+
+/* welcome card for first-time visitors */
+.wlink{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.wel{position:fixed;inset:0;z-index:90;background:rgba(27,21,17,.6);display:grid;place-items:end center;padding:16px;animation:welin .25s ease-out}
+@keyframes welin{from{opacity:0}}
+.welc{position:relative;width:min(520px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--sh);color:var(--in);border-radius:22px;padding:26px 22px 20px;box-shadow:0 24px 60px -20px rgba(0,0,0,.6);animation:welup .4s cubic-bezier(.2,1.2,.4,1)}
+@keyframes welup{from{transform:translateY(40px)}}
+.welc img{position:absolute;right:12px;top:12px;height:84px;width:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.welc h2{margin:0 100px 6px 0;font-family:var(--fd);font-size:30px;line-height:1.05}
+.welc>p{margin:0 86px 14px 0;color:var(--mu)}
+.welc ol{margin:0 0 18px;padding-left:22px;display:grid;gap:10px;font-size:15px;line-height:1.45}.welc li::marker{font-family:var(--fd);font-weight:700;color:var(--co)}
+.welb{display:grid;gap:10px;justify-items:center}.welb .xb{width:100%;background:var(--co);color:#fff;border:0;padding:13px;border-radius:999px;font-weight:700;font-size:16px}
+.welb .wlink{color:var(--mu);font-size:14px}
+@media (min-width:700px){.wel{place-items:center}}
+@media (prefers-reduced-motion:reduce){.wel,.welc{animation:none}}
 </style>
 </head>
 <body>
@@ -393,7 +408,7 @@ h1{line-height:.95}h2{line-height:1.05}.twc a.ttl{letter-spacing:-.01em;font-var
 <div class="head"><h2 id="relH">Release notes</h2><span class="eyebrow">What's changed on this page</span></div>
 <div class="notes" id="notes"></div>
 </section>
-<footer class="cred">Brought to you by <b>Nathan Schomburg</b></footer>
+<footer class="cred">Brought to you by <b>Nathan Schomburg</b> · <button type="button" class="wlink" id="howBtn">New here? How it works</button></footer>
 </div>
 <div class="upd" id="upd" role="status" hidden><span>New on the Crate</span><button type="button" id="updGo">Refresh</button></div>
 <div class="ptr" id="ptr" aria-hidden="true">↻</div>
@@ -487,7 +502,7 @@ const LINER={"Blonde":"Frank Ocean released Blonde on Aug. 20, 2016, one day aft
 const BONUS=[].map(row).filter(x=>x.w===NEXT[0].w);
 const $=id=>document.getElementById(id);
 const NOTES=[
-{v:"2.3",d:"Nov 30, 2026",items:["Holiday mode for December: twinkling lights, snow and holly on the turntable, a Santa hat for Rocco, a daily holiday greeting, and a menorah with the right number of candles each night of Hanukkah.","Liner notes: a fun fact about each of this week\u2019s albums.","Badges in My crate (and your Wrapped) for things like hearing albums from six decades or a whole month of club weeks."]},
+{v:"2.3",d:"Nov 30, 2026",items:["New here? First-time visitors get a quick welcome with how the club works, and \u201cHow it works\u201d in the footer brings it back.","Holiday mode for December: twinkling lights, snow and holly on the turntable, a Santa hat for Rocco, a daily holiday greeting, and a menorah with the right number of candles each night of Hanukkah.","Liner notes: a fun fact about each of this week\u2019s albums.","Badges in My crate (and your Wrapped) for things like hearing albums from six decades or a whole month of club weeks."]},
 {v:"2.2",d:"Nov 30, 2026",items:["Club Wrapped 2026 is up, and you can make it yours: switch to Yours, add your name and share it as a picture.","Rate albums with a thumbs up, thumbs down or a \u2605 for real favorites, in the log or by swiping through Swipe your crate. Only you see your ratings.","Your taste: once you\u2019ve rated a few albums, a row of tags sums up what you like.","New number: hours of music. When you\u2019re catching up, the numbers (including weeks finished) count only what you\u2019ve heard.","Cleanups: This week\u2019s albums sit at the top, the catch-up list is back to simple checkboxes, and Show & Tell albums are labeled with whose pick they were."]},
 ];
 const picks={Nathan:"Yumeno Garden",Devo:"Coming Home",Neil:"Petals for Armor","George Price":"E. 1999 Eternal","Bryan Bland":"Peripheral Vision",Jerry:"Abandoned Luncheonette"};
@@ -784,6 +799,23 @@ $("rNo").onclick=()=>{const c=$("rDeck").querySelector(".rc[data-top]");c&&rateV
 $("rUndo").onclick=()=>{const t=RT.hist.pop();if(t===undefined)return;delete VOTE[t];store.set("ac.vote",VOTE);syncVotes();window.TB&&TB();$("rLive").textContent=`Undid: ${t}`;rateBuild();window.WRB&&WRB(false)};
 $("rDeck").onkeydown=e=>{const k={ArrowRight:"rYes",ArrowLeft:"rNo",ArrowUp:"rFav"}[e.key];if(k){e.preventDefault();$(k).click()}};
 window.RB=rateBuild;rateBuild();
+// first visit on this device (nothing saved yet): a short welcome with what to do first. "How it works" in the footer brings it back.
+(()=>{const welcome=()=>{if(document.querySelector(".wel"))return;const o=el("div");o.className="wel";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-labelledby","welH");
+o.innerHTML=`<div class="welc"><img src="img/rocco-sit.webp" alt="Rocco sitting pretty"><h2 id="welH">Welcome to the Crate!</h2><p>We’re listening our way through Rolling Stone’s 500 Greatest Albums, together.</p>
+<ol><li><b>Two albums every Monday.</b> They’re up top under This week’s albums, with links to listen. The first week of each month is Show &amp; Tell: one member picks an album that’s not on the list.</li>
+<li><b>Tell the Crate when you joined.</b> Pick your first week in My crate, and you get your own list of earlier albums to catch up on, at your own pace.</li>
+<li><b>Tick, rate, swipe.</b> Tick off albums as you hear them and give them a thumbs up, down or a ★. Only you see your ratings.</li>
+<li><b>Add it to your home screen</b> so it’s one tap away, like an app.</li></ol>
+<div class="welb"><button type="button" class="xb" data-go="join">Pick my first week</button><button type="button" class="wlink" data-go="move">I’ve already got a crate on another device</button><button type="button" class="wlink" data-go="x">Just looking around</button></div></div>`;
+const close=()=>{o.remove();store.set("ac.welcomed",1);document.removeEventListener("keydown",esc_)},esc_=e=>{e.key==="Escape"&&close()};
+o.onclick=e=>{const b=e.target.closest("[data-go]");if(e.target===o)return close();if(!b)return;close();const g=b.dataset.go;
+if(g==="join"){$("s-crate").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{$("joinSel").focus();try{$("joinSel").showPicker()}catch(e){}},500)}
+if(g==="move"){const x=$("xfer");x.open=true;x.scrollIntoView({behavior:"smooth",block:"center"})}};
+document.addEventListener("keydown",esc_);document.body.append(o);setTimeout(()=>o.querySelector(".xb").focus(),50)};
+$("howBtn").onclick=welcome;
+let fresh=true;try{fresh=!["ac.join","ac.caught","ac.vote","ac.welcomed","ac.skip"].some(k=>localStorage.getItem(k)!==null)}catch(e){fresh=false}
+if(fresh&&!/[?&](code|ahead|covers|wrapped)\b/.test(location.search))setTimeout(welcome,900)})();
+
 // holiday mode: all of December (or ?holiday): snow on the turntable and a Santa hat on Rocco
 (()=>{const n=new Date();if(!(n.getMonth()===11||/[?&]holiday\b/.test(location.search)))return;document.documentElement.classList.add("hol");
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const deck=document.querySelector(".deck"),c=el("canvas");c.className="snow";c.setAttribute("aria-hidden","true");deck.append(c);const g=c.getContext("2d");let W=0,H=0,on=false,fl=[];
