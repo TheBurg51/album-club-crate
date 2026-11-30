@@ -1,11 +1,11 @@
 // The Crate's service worker: keeps a copy of the page and its files on the phone so repeat visits are instant
 // and it opens offline. The page always tries the network first, so people get the newest version; the saved
 // copy is only used when the network is slow or down. Open the site with ?reset to wipe everything this saves.
-const V = 'crate-v1';
+const V = 'crate-v2';
 const SHELL = ['./', 'manifest.webmanifest', 'fonts/fraunces.woff2', 'fonts/fraunces-italic.woff2', 'fonts/instrument-sans.woff2',
   'img/wood.jpg', 'img/rocco.png', 'img/rocco-sit.webp', 'img/rocco-peek.webp', 'img/rocco-sleep.webp', 'img/rocco-party.webp', 'img/rocco-side.webp',
   'icons/icon-192.png', 'icons/apple-touch-icon-v5.png'];
-const ART = 'crate-art', ART_MAX = 400;
+const ART = 'crate-art2', ART_MAX = 400; // v2: the old cover cache could hold failed images, so it's dropped
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -48,15 +48,17 @@ self.addEventListener('fetch', e => {
   // album covers from Apple: saved once, kept (up to 400)
   if (/(^|\.)mzstatic\.com$/.test(u.hostname)) {
     e.respondWith(caches.open(ART).then(async c => {
-      const hit = await c.match(r);
-      // the vinyl colors read covers in CORS mode, which can't use a copy saved from a plain image load
-      if (hit && !(r.mode === 'cors' && hit.type === 'opaque')) return hit;
-      const res = await fetch(r);
-      if (res.ok || res.type === 'opaque') {
-        c.put(r, res.clone());
+      const hit = await c.match(r.url);
+      if (hit && hit.ok) return hit;
+      // fetch in CORS mode so we can tell a good image from a failed one, and only keep the good ones
+      let res;
+      try { res = await fetch(r.url, { mode: 'cors', credentials: 'omit' }); } catch (err) { res = null; }
+      if (res && res.ok) {
+        c.put(r.url, res.clone());
         c.keys().then(ks => ks.length > ART_MAX && Promise.all(ks.slice(0, ks.length - ART_MAX).map(k => c.delete(k))));
+        return res;
       }
-      return res;
+      return fetch(r);
     }));
   }
   // everything else (Apple Music lookups, ahead.json, the update check) goes straight to the network

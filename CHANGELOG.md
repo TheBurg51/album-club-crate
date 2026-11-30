@@ -6,6 +6,7 @@ The site's own Release notes section shows only the two most recent versions. Th
 
 ## v2.5 · Nov 30, 2026
 
+- **Fixed: covers going missing.** The offline copy could save a cover that had failed to load and keep showing nothing. It now fetches covers in a way that shows whether they loaded, keeps only good ones, and starts with a fresh cover cache (`crate-art2`; the old one is deleted). Covers also heal themselves: if a saved cover address stops working (Apple moves images now and then), the page looks the album up again by its Apple Music ID.
 - **Accessibility** (checked with axe in light and dark, new visitor and member: no violations left):
   - Orange text uses a slightly darker shade in light mode (`--cot`, #ad4821, 4.9–5.4:1 on the cream backgrounds, was 4.3:1). Buttons and fills keep #c4552a.
   - Nothing on the page is smaller than 12px (21 sizes raised).
