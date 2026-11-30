@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Album Club Crate</title>
-<meta name="description" content="66 albums heard · 11.4% of the Rolling Stone 500 · Up next: The Idler Wheel... and DAMN., plus Harvest for Thanksgiving">
+<meta name="description" content="69 albums heard · 12.0% of the Rolling Stone 500 · Up next: Blonde and Off the Wall">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Album Club Crate">
 <meta property="og:title" content="The Crate So Far · Album of the Week Club">
-<meta property="og:description" content="66 albums heard · 11.4% of the Rolling Stone 500 · Up next: The Idler Wheel... and DAMN., plus Harvest for Thanksgiving">
+<meta property="og:description" content="69 albums heard · 12.0% of the Rolling Stone 500 · Up next: Blonde and Off the Wall">
 <meta property="og:url" content="https://theburg51.github.io/album-club-crate/">
-<meta property="og:image" content="https://theburg51.github.io/album-club-crate/preview.png?v=30">
+<meta property="og:image" content="https://theburg51.github.io/album-club-crate/preview.png?v=31">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Album Club progress: the Rolling Stone 500 grid with the albums we've heard lit up">
@@ -320,12 +320,15 @@ const R=[
 [28,"Curtis","Curtis Mayfield",1970,275,"29168201"],
 [28,"Dig Me Out","Sleater-Kinney",1997,189,"906136610"],
 [29,"Still Bill","Bill Withers",1972,333,"989376986"],
-[29,"Dirty Mind","Prince",1980,326,"1544296643"]
+[29,"Dirty Mind","Prince",1980,326,"1544296643"],
+[30,"The Idler Wheel...","Fiona Apple",2012,213,"1462213924"],
+[30,"DAMN.","Kendrick Lamar",2017,175,"1440881047"],
+[30,"Harvest","Neil Young",1972,72,"1015739190","","Thanksgiving"]
 ];
 const row=([w,t,a,y,r,am,st,hol])=>({w,t,a,y,r:r>0?r:undefined,off:r<0,am,st:st||undefined,hol}), A=R.map(row);
-const NEXT=[[30,"The Idler Wheel...","Fiona Apple",2012,213,"1462213924"],[30,"DAMN.","Kendrick Lamar",2017,175,"1440881047"]].map(row);
+const NEXT=[[31,"Blonde","Frank Ocean",2016,79,"1146195596"],[31,"Off the Wall","Michael Jackson",1979,36,"186166282"]].map(row);
 // holiday bonus albums for this week, on top of the regular two: same format as R plus the holiday as the 8th item
-const BONUS=[[30,"Harvest","Neil Young",1972,72,"1015739190","","Thanksgiving"]].map(row).filter(x=>x.w===NEXT[0].w);
+const BONUS=[].map(row).filter(x=>x.w===NEXT[0].w);
 const $=id=>document.getElementById(id);
 const NOTES=[
 {v:"2.2",d:"Nov 30, 2026",items:["New number: hours of music. It adds up every album\u2019s running time from Apple Music (and switches to the hours you\u2019ve listened when you\u2019re catching up). On computers the numbers sit four to a row."]},
