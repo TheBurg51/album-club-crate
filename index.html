@@ -282,7 +282,7 @@ h1{line-height:.95}h2{line-height:1.05}.twc a.ttl{letter-spacing:-.01em;font-var
 </details>
 </section>
 <section class="section rate" id="s-rate" aria-labelledby="rateH"><div class="head"><h2 id="rateH">Swipe your crate</h2><span class="eyebrow" id="rateSub"></span></div>
-<p class="rhint">Albums you've heard but haven't rated. Swipe right if you liked it, left if it wasn't for you, and double-tap (or hit the star) for a real favorite. Only you see your swipes.</p>
+<p class="rhint">Albums you've heard but haven't rated. Last week's albums join the deck once a new week starts. Swipe right if you liked it, left if it wasn't for you, and double-tap (or hit the star) for a real favorite. Only you see your swipes.</p>
 <div class="rdeck" id="rDeck" tabindex="0" aria-label="Swipe deck. Use the left and right arrow keys to rate the top album, or the up arrow for a favorite."></div>
 <div class="rbtns"><button type="button" class="rb rno" id="rNo" aria-label="Not for me"></button><button type="button" class="rb rfav" id="rFav" aria-label="Favorite"></button><button type="button" class="rb ryes" id="rYes" aria-label="Liked it"></button></div><p class="rund"><button type="button" class="rundo" id="rUndo" disabled>Undo</button></p>
 <p class="rlive" id="rLive" aria-live="polite"></p></section>
@@ -697,12 +697,13 @@ function wrShow(f){const u=URL.createObjectURL(f),o=el("div");o.className="wrov"
 buildWrapped(true);if(WR.on&&location.hash==="#wrapped")setTimeout(()=>$("wrapped").scrollIntoView(),50);
 // Swipe your crate: a Tinder-style deck of heard-but-unrated albums. Right = like, left = not for me.
 const RT={hist:[],busy:false};
-function rateList(){const left=new Set(missedAll().filter(x=>!caught.has(x.t))),seen=new Set();return A.slice().reverse().filter(x=>!left.has(x)&&!(x.t in VOTE)&&!seen.has(x.t)&&seen.add(x.t))}
+function rateList(){if(join===null)return[];const left=new Set(missedAll().filter(x=>!caught.has(x.t))),newest=Math.max(...A.map(x=>x.w)),seen=new Set();return A.slice().reverse().filter(x=>!left.has(x)&&x.w!==newest&&!(x.t in VOTE)&&!seen.has(x.t)&&seen.add(x.t))}
 function rateCard(x,i){return`<div class="rc" data-t="${esc(x.t)}" style="--i:${i}"${i?' aria-hidden="true"':" data-top"}><i class="cv" data-k="${esc(key(x))}"></i><span class="rst ryes">Liked it</span><span class="rst rno">Nope</span><span class="rst rfv">Favorite</span><div class="rct"><b>${esc(x.t)}</b><span>${esc(x.a)}</span><small>${x.y}${x.r?` · #${x.r} on the list`:x.st?` · ${esc(x.st)}’s pick`:" · off the list"} · ${x.w?"week "+x.w:"April warm-up"}</small></div></div>`}
-function rateBuild(){if(RT.busy)return;const L=rateList(),d=$("rDeck"),liked=Object.values(VOTE).filter(v=>v===1).length,favs=Object.values(VOTE).filter(v=>v===2).length,nope=Object.values(VOTE).filter(v=>v===-1).length,show=L.length>0||RT.hist.length>0;
+function rateBuild(){if(RT.busy)return;const L=rateList(),d=$("rDeck"),liked=Object.values(VOTE).filter(v=>v===1).length,favs=Object.values(VOTE).filter(v=>v===2).length,nope=Object.values(VOTE).filter(v=>v===-1).length,show=L.length>0||RT.hist.length>0||join===null;
 $("s-rate").hidden=!show;$("s-rate").classList.toggle("alldone",!L.length);const jl=document.querySelector('#jump a[href="#s-rate"]');jl&&(jl.hidden=!show);if(!show)return;
 $("rateSub").textContent=L.length?`${L.length} to rate`:"All rated";
-const anyHeard=join===null||A.some(x=>!missedAll().includes(x)||caught.has(x.t));
+if(join===null){$("rateSub").textContent="";d.classList.add("done");d.innerHTML=`<div class="rdone"><img src="img/rocco-peek.webp" alt="Rocco peeking over a pillow"><b>Which albums have you heard?</b><span>Pick the week you joined in My crate (and untick anything you missed), then the albums you\u2019ve heard show up here to swipe.</span><a class="xb" href="#s-crate">Go to My crate</a></div>`;$("s-rate").classList.add("alldone");$("rUndo").disabled=true;return}
+const anyHeard=A.some(x=>!missedAll().includes(x)||caught.has(x.t));
 d.classList.toggle("done",!L.length);
 d.innerHTML=L.length?L.slice(0,3).reverse().map((x,j,a)=>rateCard(x,a.length-1-j)).join(""):`<div class="rdone"><img src="img/rocco-sit.webp" alt="Rocco sitting pretty"><b>${anyHeard?"Every album you’ve heard is rated.":"Nothing to rate yet."}</b><span>${anyHeard?`${favs?`${favs} favorite${favs===1?"":"s"} · `:""}${liked} liked · ${nope} not for you. New ones show up here as you listen.`:"Tick off albums you’ve heard in My crate and they’ll show up here."}</span></div>`;
 $("rNo").disabled=$("rYes").disabled=$("rFav").disabled=!L.length;$("rUndo").disabled=!RT.hist.length;paintArt();const top=d.querySelector(".rc[data-top]");top&&rateDrag(top)}

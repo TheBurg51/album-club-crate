@@ -6,6 +6,7 @@ The site's own Release notes section shows only the two most recent versions. Th
 
 ## v2.2 · Nov 30, 2026
 
+- **Fixed:** Swipe your crate showed albums people hadn't heard. It now needs a join week (without one it points to My crate instead), leaves out albums still on your catch-up list, and holds back the newest logged week until the next week starts, since people are often still listening.
 - **Fixed:** an album you unticked under Missed some since you joined stayed on your catch-up list after you ticked it off. Once heard, it now leaves the catch-up list and counts as heard like any other club album.
 - **Fixed:** the Wrapped share picture was a tall 9:16 image that iMessage crops in the chat thumbnail. It's now a 1080×1350 (4:5) portrait with the four numbers in one row, the facts in a 2×2 grid, and the covers, Rocco and site address along the bottom, so it shows in full in chats.
 - Sharing the Wrapped picture now includes a line of text with a link back to Wrapped on the site.
