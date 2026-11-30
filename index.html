@@ -310,11 +310,8 @@ h1{line-height:.95}h2{line-height:1.05}.twc a.ttl{letter-spacing:-.01em;font-var
 body:has(.bkn) .toast{bottom:calc(250px + env(safe-area-inset-bottom))!important}
 .cred .rsetl{font-size:12px;opacity:.75;margin-top:6px}
 
-/* ↻: long press resets, so no text selection or callout, and a ring fills while you hold */
-.rfb{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:relative}
-.rfb.hold::after{content:"";position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(var(--co) var(--p,0%),transparent 0);-webkit-mask:radial-gradient(circle,transparent 58%,#000 60%);mask:radial-gradient(circle,transparent 58%,#000 60%);animation:rfbring .8s linear forwards}
-@property --p{syntax:"<percentage>";inherits:false;initial-value:0%}
-@keyframes rfbring{to{--p:100%}}
+/* ↻ button: no text selection or callout on touch */
+.rfb{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 </style>
 </head>
 <body>
@@ -454,12 +451,13 @@ body:has(.bkn) .toast{bottom:calc(250px + env(safe-area-inset-bottom))!important
 // reset: drop the saved copy and reload fresh. Your crate (join week, ticks, ratings) is kept.
 const reset=()=>{const b=document.getElementById("resetBtn");b&&(b.textContent="Resetting…");Promise.all([navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.map(r=>r.unregister()))),caches.keys().then(ks=>Promise.all(ks.map(k=>caches.delete(k))))]).catch(()=>{}).finally(()=>location.replace(location.pathname))};
 document.getElementById("resetBtn").onclick=reset;
-{const r=document.getElementById("rfb");let t;r.addEventListener("pointerdown",()=>{r.classList.add("hold");t=setTimeout(()=>{t="done";reset()},800)});["pointerup","pointerleave","pointercancel"].forEach(ev=>r.addEventListener(ev,()=>{t!=="done"&&clearTimeout(t);t!=="done"&&r.classList.remove("hold")}));r.addEventListener("contextmenu",e=>e.preventDefault())}
+// tapping ↻ again within 15 seconds of a refresh means the refresh didn't help, so do a full reset instead
+window.crateReset=reset;window.crateRefreshAgain=()=>{try{const t=+sessionStorage.getItem("ac.rf")||0;if(Date.now()-t<15000){sessionStorage.removeItem("ac.rf");reset();return true}sessionStorage.setItem("ac.rf",Date.now())}catch(e){}return false};
 if(/[?&]reset\b/.test(location.search))return reset();
 addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))})();
 // fresh content: home-screen apps on iPhone have no reload button and can show a saved copy, so give them ways to refresh
 (()=>{const $=id=>document.getElementById(id),SA=matchMedia("(display-mode: standalone)").matches||navigator.standalone,me=[...document.scripts].find(x=>x.textContent.includes("const NEXT"+"=["))?.textContent||"";
-const reload=()=>{$("ptr").classList.add("ready","go");$("ptr").style.transform="translate(-50%,72px)";fetch(location.pathname,{cache:"reload"}).catch(()=>{}).finally(()=>location.reload())};
+const reload=()=>{if(window.crateRefreshAgain&&crateRefreshAgain())return;$("ptr").classList.add("ready","go");$("ptr").style.transform="translate(-50%,72px)";fetch(location.pathname,{cache:"reload"}).catch(()=>{}).finally(()=>location.reload())};
 $("updGo").onclick=reload;$("rfb").onclick=reload;
 let last=Date.now();const check=async()=>{if(!me||!/^https?:/.test(location.protocol))return;try{const r=await fetch(location.pathname,{cache:"no-store"});if(r.ok&&!(await r.text()).includes(me))$("upd").hidden=false}catch(e){}};
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-last>30000){last=Date.now();check()}});setInterval(check,600000);
