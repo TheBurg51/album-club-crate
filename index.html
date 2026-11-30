@@ -466,7 +466,7 @@ body:has(.bkn) .toast{bottom:calc(250px + env(safe-area-inset-bottom))!important
 // offline copy: a service worker saves the page and its files on this device (see sw.js). ?reset removes it and everything it saved.
 (()=>{if(!("serviceWorker"in navigator)||!/^https:|^http:\/\/localhost/.test(location.href))return;
 // reset: drop the saved copy and reload fresh. Your crate (join week, ticks, ratings) is kept.
-const reset=()=>{try{sessionStorage.setItem("ac.after","reset")}catch(e){}const b=document.getElementById("resetBtn");b&&(b.textContent="Resetting…");Promise.all([navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.map(r=>r.unregister()))),caches.keys().then(ks=>Promise.all(ks.map(k=>caches.delete(k))))]).catch(()=>{}).finally(()=>location.replace(location.pathname))};
+const reset=()=>{try{sessionStorage.setItem("ac.after","reset");localStorage.removeItem("ac.art2");localStorage.removeItem("ac.src")}catch(e){}const b=document.getElementById("resetBtn");b&&(b.textContent="Resetting…");Promise.all([navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.map(r=>r.unregister()))),caches.keys().then(ks=>Promise.all(ks.map(k=>caches.delete(k))))]).catch(()=>{}).finally(()=>location.replace(location.pathname))};
 document.getElementById("resetBtn").onclick=reset;
 
 if(/[?&]reset\b/.test(location.search))return reset();
