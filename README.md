@@ -32,6 +32,7 @@ Everything is near the bottom of `index.html`:
   - `rank` is the 2023 list rank, or `-1` for an album that's not on the list.
   - `appleMusicId` must be a **US store** ID. It drives the cover, the Apple Music link and the turntable preview.
 - `NEXT`: this week's albums, shown big at the top of the page.
+- `LINER`: one fun fact per album for this week's cards, keyed by title. Facts only, no opinions. Replaced every Monday.
 - `BONUS`: holiday bonus albums for this week, same format as `R` plus the holiday as an 8th item (e.g. `"Thanksgiving"`). When the week ends they move into `R` with the holiday kept.
 - `picks`: each person's Show & Tell album.
 - `NOTES`: the release notes shown on the page, the two most recent versions only.
@@ -44,6 +45,7 @@ A scheduled Claude task runs every Monday morning. It picks and sends the albums
 
 - `?covers`: check every album's cover and where it came from.
 - `?wrapped`: preview Club Wrapped outside December and January.
+- `?holiday`: preview December's holiday mode (snow and Rocco's Santa hat).
 - `?ahead`: the organizer's passphrase-locked look at upcoming weeks. Nothing shows without the passphrase.
 
 ## Rules for changes
