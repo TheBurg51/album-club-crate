@@ -503,7 +503,7 @@ const reload=()=>{try{sessionStorage.setItem("ac.after","refresh")}catch(e){}$("
 $("updGo").onclick=reload;$("rfb").onclick=reload;
 let last=Date.now();const check=async()=>{if(!me||!/^https?:/.test(location.protocol))return;if(document.hidden)return;try{const r=await fetch(location.pathname,{cache:"no-cache"});if(r.ok&&!(await r.text()).includes(me))$("upd").hidden=false}catch(e){}};
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-last>30000){last=Date.now();check()}});setInterval(check,600000);
-if(!SA)return;$("rfb").hidden=false;$("jump").append($("rfb"));check();
+if(!SA)return;check();
 let y0=null,d=0;const pi=$("ptr");
 addEventListener("touchstart",e=>{y0=scrollY<=0&&e.touches.length===1&&!e.target.closest(".rec,.deck,input,select")?e.touches[0].clientY:null;d=0},{passive:true});
 addEventListener("touchmove",e=>{if(y0==null)return;d=Math.max(0,e.touches[0].clientY-y0);pi.style.transform=`translate(-50%,${Math.min(d,110)*.8}px) rotate(${d*2.5}deg)`;pi.classList.toggle("ready",d>90)},{passive:true});
