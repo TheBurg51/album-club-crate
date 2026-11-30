@@ -4,6 +4,11 @@ Changes to how the Album Club Crate site works. Weekly album updates, correction
 
 The site's own Release notes section shows only the two most recent versions. This file keeps all of them.
 
+## v2.2 · Nov 30, 2026
+
+- **Hours of music:** a new headline number adding up the running time of every album heard. Each album's length comes from Apple Music (songs only, no videos) and is cached in the visitor's browser after the first visit. Albums without a known length count as the average of the rest. In Your numbers it shows the hours you've listened.
+- The headline numbers sit four to a row on computers, so the eight tiles make two even rows.
+
 ## v2.1 · Nov 26, 2026
 
 - **Holiday bonus albums:** a `BONUS` list in the page data holds extra holiday picks for the current week. They show under This week's albums with a holiday tag (🦃 Thanksgiving, 🎄 Christmas, 🎁 otherwise), count as this week's squares on the grid and in the link preview, and keep the tag in the log once they move there (holiday as the 8th item of an `R` row).
