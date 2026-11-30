@@ -6,6 +6,7 @@ The site's own Release notes section shows only the two most recent versions. Th
 
 ## v2.2 · Nov 30, 2026
 
+- **Fixed:** for anyone with a join week, Your Wrapped tried to read Your taste before it was ready, which stopped the rest of the page from loading (including the refresh buttons).
 - **Your Wrapped:** the Came back for more fact is replaced by Your taste (up to two likes and one dislike, e.g. "♥ '70s R&B, ♥ hip-hop · ✕ '90s alternative"), on the page and in the share picture. The club Wrapped keeps Came back for more.
 - **Your taste:** a new section built from your private thumbs and stars once you've rated 6 albums. It groups your ratings by decade, genre (from Apple Music, cached in your browser) and artist, and calls out what you clearly like ("You really like '70s R&B", "You can't get enough of Kendrick Lamar") and what you don't ("'90s alternative isn't your thing"). It shows as a small row of tags (up to three likes and one dislike, with the counts on hover) and updates as you rate. Only you see it.
 - **Fixed:** Wrapped called liked albums favorites. Your favorites now holds only starred albums, with liked albums in their own Albums you liked row. The share picture uses your favorites, or your liked albums if you haven't starred any, labeled to match.
