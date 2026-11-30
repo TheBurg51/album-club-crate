@@ -689,7 +689,7 @@ g.fillStyle="rgba(255,248,236,.85)";g.font=`600 26px ${S}`;g.fillText("theburg51
 return new Promise((ok,no)=>C.toBlob(b=>b?ok(b):no(),"image/png"))}
 async function wrShare(){const b=$("wrShare");let bl=WR.blob;if(!bl){b.textContent="Making your picture…";try{bl=await wrCard()}catch(e){b.textContent="Share as a picture";return}b.textContent="Share as a picture"}
 const f=new File([bl],`album-club-wrapped-${WR.Y}.png`,{type:"image/png"});
-if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:`${wrData().who} Wrapped ${WR.Y}`}).catch(e=>{e&&e.name==="AbortError"||wrShow(f)});else wrShow(f)}
+if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:`${wrData().who} Wrapped ${WR.Y}`,text:`${wrData().who} Wrapped ${WR.Y} \u2192 ${location.origin+location.pathname}#wrapped`}).catch(e=>{e&&e.name==="AbortError"||wrShow(f)});else wrShow(f)}
 // fallback: show the picture big, with a download button (and press-and-hold to save on phones)
 function wrShow(f){const u=URL.createObjectURL(f),o=el("div");o.className="wrov";o.innerHTML=`<figure><img src="${u}" alt="Your Wrapped picture"><figcaption>Press and hold the picture to save it, or download it.</figcaption><div><a class="xb" href="${u}" download="${f.name}">Download</a><button type="button" class="wrln">Close</button></div></figure>`;o.onclick=e=>{if(e.target===o||e.target.tagName==="BUTTON"){o.remove();URL.revokeObjectURL(u)}};document.body.append(o)}
 buildWrapped(true);if(WR.on&&location.hash==="#wrapped")setTimeout(()=>$("wrapped").scrollIntoView(),50);
