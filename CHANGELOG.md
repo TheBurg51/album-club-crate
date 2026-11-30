@@ -8,7 +8,7 @@ The site's own Release notes section shows only the two most recent versions. Th
 
 - **Holiday mode:** all of December (or `?holiday` to preview), snow falls over the turntable and Rocco wears a Santa hat on the record label. No snow for visitors who turn off animations. Holiday bonus albums already get a 🎄 tag through `BONUS`.
 - **Liner notes:** This week's album cards show one fun fact per album, from the `LINER` map (title → fact). The Monday task writes new ones each week. Facts only, never opinions.
-- **Badges:** for anyone with a join week, My crate shows six badges, earned ones in mustard and the rest dimmed with how to earn them on hover: Decade hopper (albums from 6 decades), Top 10 club, Deep cut (#400 or lower), Perfect month (every album in a month of club weeks), Show & Tell regular (5 picks heard) and Tastemaker (25 ratings). Earning a new one gets a party-Rocco toast and confetti. Earned badges also show in Your Wrapped on the page.
+- **Badges:** for anyone with a join week, My crate shows six badges, earned ones in mustard and the rest dimmed with how to earn them on hover: Decade hopper (albums from 6 decades), Top 10 club, Deep cut (#400 or lower), Perfect month (every album in a month of club weeks), Show & Tell regular (5 picks heard) and Tastemaker (25 ratings). Earning a new one gets a party-Rocco toast and confetti. Earned badges also show in Your Wrapped, on the page and in the share picture.
 
 ## v2.2 · Nov 30, 2026
 
