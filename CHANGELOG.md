@@ -6,6 +6,7 @@ The site's own Release notes section shows only the two most recent versions. Th
 
 ## v2.2 · Nov 30, 2026
 
+- **Fixed:** the Wrapped share picture was a tall 9:16 image that iMessage crops in the chat thumbnail. It's now a 1080×1350 (4:5) portrait with the four numbers in one row, the facts in a 2×2 grid, and the covers, Rocco and site address along the bottom, so it shows in full in chats.
 - **Favorites:** a third rating above a like. A star button sits next to the thumbs on every album row; in Swipe your crate there's a star button, double-tapping a card favorites it (the card floats up with a FAVORITE stamp), and the up arrow works on a keyboard. Favorites are private like the thumbs (stored as `2` in `ac.vote`), lead the Your favorites row in Wrapped with a gold ring, and are counted on the all-rated card.
 - **Swipe your crate** (and its menu link) only appears when there are albums to rate. If you finish the deck, the all-rated card stays until you leave the page.
 - **Swipe your crate:** a new section (and Swipe in the jump menu) with a Tinder-style deck of the albums you've heard but haven't rated, newest first. Drag right to like or left for not for me, with LIKED IT / NOPE stamps that fade in as you drag. A short drag snaps back. There are also thumb buttons, Undo, and left/right arrow keys. Swipes are the same private likes as the thumbs everywhere else, so the log, catch-up list and Your favorites in Wrapped stay in step. When everything is rated, Rocco shows your liked/not-for-you totals.
