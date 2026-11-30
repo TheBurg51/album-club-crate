@@ -6,7 +6,7 @@ The site's own Release notes section shows only the two most recent versions. Th
 
 ## v2.3 · Nov 30, 2026
 
-- **Holiday mode:** all of December (or `?holiday` to preview), snow falls over the turntable and Rocco wears a Santa hat on the record label. No snow for visitors who turn off animations. Holiday bonus albums already get a 🎄 tag through `BONUS`.
+- **Holiday mode:** all of December (or `?holiday` to preview), snow falls over the turntable and Rocco wears a Santa hat on the record label. No snow for visitors who turn off animations. Also: a string of twinkling lights over the masthead, holly on the deck, red-green-gold confetti, and a greeting strip above This week that changes through the month (countdown to Christmas Eve, Merry Christmas on the 24th and 25th, New Year's Eve). During Hanukkah (Dec 4–12, 2026; Dec 24–30, 2027) the strip turns blue with a menorah lighting the right number of candles for the night, blue flakes join the snow and the confetti adds blue and silver. Preview any day with `?holiday=2026-12-06`. Holiday bonus albums already get a 🎄 tag through `BONUS`.
 - **Liner notes:** This week's album cards show one fun fact per album, from the `LINER` map (title → fact). The Monday task writes new ones each week. Facts only, never opinions.
 - **Badges:** for anyone with a join week, My crate shows six badges, earned ones in mustard and the rest dimmed with how to earn them on hover: Decade hopper (albums from 6 decades), Top 10 club, Deep cut (#400 or lower), Perfect month (every album in a month of club weeks), Show & Tell regular (5 picks heard) and Tastemaker (25 ratings). Earning a new one gets a party-Rocco toast and confetti. Earned badges also show in Your Wrapped, on the page and in the share picture.
 
