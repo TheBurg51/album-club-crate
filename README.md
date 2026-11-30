@@ -14,7 +14,7 @@ The Album of the Week Club's progress through Rolling Stone's 500 Greatest Album
 | File | What it is |
 | --- | --- |
 | `index.html` | The whole site in one page: data, styles and script. The script is split into one block per feature so a bug in one can't break the rest; the data (`R`, `NEXT`, `LINER`, `BONUS`, `picks`, `NOTES`) is in the first big block. |
-| `sw.js` | Service worker: saves the page and its files on the visitor's device for instant repeat visits and offline use. Network first for the page itself. Bump `V` in it if you ever need everyone to drop their saved files. |
+| `sw.js` | Service worker: saves the page and its files on the visitor's device for instant repeat visits and offline use. Network first for the page itself. Album covers are left to the browser's own cache (routing them through the worker left a cover blank in the iPhone home-screen app). Bump `V` in it if you ever need everyone to drop their saved files. |
 | `fonts/` | The page's fonts (Fraunces, Instrument Sans), trimmed woff2 files. |
 | `tools/check.cjs` | Syntax-checks every script block in `index.html`: `node tools/check.cjs`. Run it after any edit. |
 | `preview.png` | The image shown when the link is shared in a chat. |

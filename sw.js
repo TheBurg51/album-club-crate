@@ -5,13 +5,12 @@ const V = 'crate-v2';
 const SHELL = ['./', 'manifest.webmanifest', 'fonts/fraunces.woff2', 'fonts/fraunces-italic.woff2', 'fonts/instrument-sans.woff2',
   'img/wood.jpg', 'img/rocco.png', 'img/rocco-sit.webp', 'img/rocco-peek.webp', 'img/rocco-sleep.webp', 'img/rocco-party.webp', 'img/rocco-side.webp',
   'icons/icon-192.png', 'icons/apple-touch-icon-v5.png'];
-const ART = 'crate-art2', ART_MAX = 400; // v2: the old cover cache could hold failed images, so it's dropped
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== ART).map(k => caches.delete(k))))
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
@@ -45,21 +44,7 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // album covers from Apple: saved once, kept (up to 400)
-  if (/(^|\.)mzstatic\.com$/.test(u.hostname)) {
-    e.respondWith(caches.open(ART).then(async c => {
-      const hit = await c.match(r.url);
-      if (hit && hit.ok) return hit;
-      // fetch in CORS mode so we can tell a good image from a failed one, and only keep the good ones
-      let res;
-      try { res = await fetch(r.url, { mode: 'cors', credentials: 'omit' }); } catch (err) { res = null; }
-      if (res && res.ok) {
-        c.put(r.url, res.clone());
-        c.keys().then(ks => ks.length > ART_MAX && Promise.all(ks.slice(0, ks.length - ART_MAX).map(k => c.delete(k))));
-        return res;
-      }
-      return fetch(r);
-    }));
-  }
-  // everything else (Apple Music lookups, ahead.json, the update check) goes straight to the network
+  // album covers from Apple aren't touched here: the browser's own cache keeps them. (Routing them through
+  // this worker left at least one cover blank in the iPhone home-screen app, so the old cover cache is deleted.)
+  // everything else (album covers, Apple Music lookups, ahead.json, the update check) goes straight to the network
 });
