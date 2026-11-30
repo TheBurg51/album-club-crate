@@ -4,6 +4,17 @@ Changes to how the Album Club Crate site works. Weekly album updates, correction
 
 The site's own Release notes section shows only the two most recent versions. This file keeps all of them.
 
+## v2.6 · Nov 30, 2026
+
+- **Cover check, in the page.** A footer link ("Cover missing? Check covers") opens the cover check without `?covers`, so it works in the home-screen app. It tests every cover on that device, lists problem covers first in red, runs Apple's lookup, search and picture load live for each problem cover, and gives a copyable report. The report ends with a `PIN {...}` line of working cover addresses.
+- **Pinned covers (`PIN`).** Cover addresses saved in the page by Apple Music ID are used before any lookup. Added because Apple's lookup returned nothing for Songs in the Key of Life (1440788438) in the iPhone home-screen app while the browser showed it.
+- **Covers no longer go through the service worker.** The browser's own cache keeps them; the old `crate-art2` cache is deleted.
+- **Not-found covers are retried** every 12 hours instead of never. **Apple searches are paced** (about 3 s apart, at most 12 per visit) to stay under Apple's rate limit.
+- **Reset also clears saved cover addresses** (`ac.art2`, `ac.src`); the crate itself is kept.
+- **Readable placeholders:** a cover that can't load shows the album's initials.
+- **Can't-save warning:** if localStorage can't be written (private browsing, full storage), a one-time note points to the crate link. The iPhone add-to-home-screen steps mention that Safari clears site data after about a week without a visit.
+- **Break notice:** if a section throws, a one-time toast says to pull to refresh or use Reset (`crateOops`, called from `safe()` and a page-error listener that ignores other sites' scripts).
+
 ## v2.5 · Nov 30, 2026
 
 - **Fixed: covers going missing.** The offline copy could save a cover that had failed to load and keep showing nothing. It now fetches covers in a way that shows whether they loaded, keeps only good ones, and starts with a fresh cover cache (`crate-art2`; the old one is deleted). Covers also heal themselves: if a saved cover address stops working (Apple moves images now and then), the page looks the album up again by its Apple Music ID.
