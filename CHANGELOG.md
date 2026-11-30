@@ -6,6 +6,15 @@ The site's own Release notes section shows only the two most recent versions. Th
 
 ## v2.5 · Nov 30, 2026
 
+- **Accessibility** (checked with axe in light and dark, new visitor and member: no violations left):
+  - Orange text uses a slightly darker shade in light mode (`--cot`, #ad4821, 4.9–5.4:1 on the cream backgrounds, was 4.3:1). Buttons and fills keep #c4552a.
+  - Nothing on the page is smaller than 12px (21 sizes raised).
+  - The page content sits in a `<main>` landmark, so screen readers can jump straight to it.
+  - The Fun facts and Show & Tell rows can be focused and scrolled with the keyboard, with labels.
+  - The 500 grid is a labeled group, so its name is read out.
+  - The thumbs and star buttons have a taller invisible tap area (about 44px) without looking bigger.
+  - Show & Tell name tags in dark mode use light text on a dark mustard tint (they were dark on muddy mustard, 2.7:1).
+
 - **Battery:** the Wrapped record, holiday lights and menorah flames pause while off screen. The turntable keeps its music logic running but stops redrawing while it's out of view, and only rewrites the RPM readout when it changes (it was rewriting it every frame).
 - **Lighter update check:** the "New on the Crate" check asks GitHub whether the page changed (`cache: "no-cache"`, so an unchanged page answers with a tiny 304) instead of downloading it again every 10 minutes, and skips the check while the app is in the background.
 - **Reduce Motion:** with the setting on, every animation and transition on the page is cut, not just the main ones.
