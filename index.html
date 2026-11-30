@@ -231,6 +231,16 @@ h1{line-height:.95}h2{line-height:1.05}.twc a.ttl{letter-spacing:-.01em;font-var
 @media (max-width:520px){.vt{gap:4px}.vt button{width:29px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .rb.rfav,:root:not([data-theme=light]) .rst.rfv{color:#f0bd52}}
 .alldone .rbtns{display:none}
+
+/* Your taste */
+.tlist{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.tlist li{background:var(--sh);border:1px solid var(--ru);border-left:6px solid var(--co);border-radius:12px;padding:14px 16px;display:grid;gap:4px}
+.tlist li.tsn{border-left-color:var(--mu)}
+.tlist b{font-family:var(--fd);font-size:22px;line-height:1.15}
+.tlist li.tsy b::before{content:"\2665 ";color:var(--co)}.tlist li.tsn b::before{content:"\2715 ";color:var(--mu);font-size:.8em}
+.tlist span{color:var(--mu);font-size:14px}
+.tcv{display:flex;gap:6px;margin-top:6px}.tcv .cv{width:34px;height:34px;border-radius:4px}
+.tnone{margin:0;color:var(--mu);font-size:16px;max-width:52ch}.tfoot{margin:12px 0 0;color:var(--mu);font-size:13px;font-style:italic;font-family:var(--fs)}
 </style>
 </head>
 <body>
@@ -281,6 +291,7 @@ h1{line-height:.95}h2{line-height:1.05}.twc a.ttl{letter-spacing:-.01em;font-var
 <p class="xm" id="xmsg" aria-live="polite"></p>
 </details>
 </section>
+<section class="section taste" id="s-taste" aria-labelledby="tasteH" hidden><div class="head"><h2 id="tasteH">Your taste</h2><span class="eyebrow" id="tasteSub"></span></div><div id="tasteBody"></div></section>
 <section class="section rate" id="s-rate" aria-labelledby="rateH"><div class="head"><h2 id="rateH">Swipe your crate</h2><span class="eyebrow" id="rateSub"></span></div>
 <p class="rhint">Albums you've heard but haven't rated. Last week's albums join the deck once a new week starts. Swipe right if you liked it, left if it wasn't for you, and double-tap (or hit the star) for a real favorite. Only you see your swipes.</p>
 <div class="rdeck" id="rDeck" tabindex="0" aria-label="Swipe deck. Use the left and right arrow keys to rate the top album, or the up arrow for a favorite."></div>
@@ -443,7 +454,7 @@ const NEXT=[[31,"Blonde","Frank Ocean",2016,79,"1146195596"],[31,"Off the Wall",
 const BONUS=[].map(row).filter(x=>x.w===NEXT[0].w);
 const $=id=>document.getElementById(id);
 const NOTES=[
-{v:"2.2",d:"Nov 30, 2026",items:["Wrapped\u2019s share picture is now a 4:5 portrait, so it shows in full in iMessage and other chats.","Favorites: a star next to the thumbs (or double-tap a card in Swipe your crate) for albums you really love. They lead Your favorites in Wrapped. Swipe your crate only shows up when you have albums to rate.","New Swipe your crate section: a deck of the albums you\u2019ve heard but not rated. Swipe right if you liked it, left if it wasn\u2019t for you, or use the buttons, with Undo for oops swipes.","Thumbs up or down on any album: in the log, This week\u2019s albums and your catch-up list. Your thumbs stay private on your device, rating an album marks it heard, and the ones you liked become Your favorites in your Wrapped.","Wrapped can be yours: once you\u2019ve picked your join week in My crate, switch between Yours and The club, add your name, and Share as a picture sends a phone-sized image of it.","Club Wrapped 2026 is live at the top of the page through January: our year in numbers on party colors, with numbers that count up, a confetti burst, fanned Show & Tell covers and a party-hat Rocco.","New number: hours of music. It adds up every album\u2019s running time from Apple Music (and switches to the hours you\u2019ve listened when you\u2019re catching up). On computers the numbers sit four to a row.","When you\u2019re catching up, the weeks number shows the weeks you\u2019ve finished (every album heard) instead of the club\u2019s total."]},
+{v:"2.2",d:"Nov 30, 2026",items:["New Your taste section: once you\u2019ve rated 6 albums, it reads your thumbs and stars by decade, genre and artist and tells you what you love (\u201cYou really like \u201970s R&B\u201d) and what isn\u2019t your thing. Only you see it.","Wrapped\u2019s share picture is now a 4:5 portrait, so it shows in full in iMessage and other chats.","Favorites: a star next to the thumbs (or double-tap a card in Swipe your crate) for albums you really love. They lead Your favorites in Wrapped. Swipe your crate only shows up when you have albums to rate.","New Swipe your crate section: a deck of the albums you\u2019ve heard but not rated. Swipe right if you liked it, left if it wasn\u2019t for you, or use the buttons, with Undo for oops swipes.","Thumbs up or down on any album: in the log, This week\u2019s albums and your catch-up list. Your thumbs stay private on your device, rating an album marks it heard, and the ones you liked become Your favorites in your Wrapped.","Wrapped can be yours: once you\u2019ve picked your join week in My crate, switch between Yours and The club, add your name, and Share as a picture sends a phone-sized image of it.","Club Wrapped 2026 is live at the top of the page through January: our year in numbers on party colors, with numbers that count up, a confetti burst, fanned Show & Tell covers and a party-hat Rocco.","New number: hours of music. It adds up every album\u2019s running time from Apple Music (and switches to the hours you\u2019ve listened when you\u2019re catching up). On computers the numbers sit four to a row.","When you\u2019re catching up, the weeks number shows the weeks you\u2019ve finished (every album heard) instead of the club\u2019s total."]},
 {v:"2.1",d:"Nov 26, 2026",items:["The Show & Tell rotation is now a month-by-month schedule of the next 12 months.","Holiday bonus albums get their own spot under This week\u2019s albums, and a holiday tag in the log.","Here since day one but missed a few? Your crate has a new “Missed some since you joined?” list: untick any club album you haven’t heard and it moves to your catch-up list, the grid and your numbers. Crate links carry these over to your other devices too."]},
 ];
 const picks={Nathan:"Yumeno Garden",Devo:"Coming Home",Neil:"Petals for Armor","George Price":"E. 1999 Eternal","Bryan Bland":"Peripheral Vision",Jerry:"Abandoned Luncheonette"};
@@ -513,7 +524,7 @@ function hrs(S){const k=S.filter(x=>x.am&&DUR[x.am]>0),t=k.reduce((s,x)=>s+DUR[x
 setTimeout(async()=>{const todo=[...new Set(A.filter(x=>x.am&&!(x.am in DUR)).map(x=>x.am))];if(!todo.length)return;let n=0;const done=()=>{store.set("ac.dur",DUR);renderStats()};
 await Promise.all([0,1,2,3].map(async()=>{while(todo.length){const id=todo.shift();try{const d=await jsonp(`https://itunes.apple.com/lookup?id=${id}&entity=song&limit=200`);DUR[id]=Math.round(d.results.filter(r=>r.wrapperType==="track"&&r.kind==="song").reduce((s,r)=>s+(r.trackTimeMillis||0),0)/60000)}catch(e){}if(++n%10===0)done()}}));done()},1500);
 function syncVotes(){Q(".vt").forEach(s=>{const v=VOTE[s.dataset.t]|0;s.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",v===+b.dataset.v))})}
-document.addEventListener("click",e=>{const b=e.target.closest(".vt button");if(!b)return;e.preventDefault();e.stopPropagation();const t=b.parentElement.dataset.t,v=+b.dataset.v;VOTE[t]===v?delete VOTE[t]:VOTE[t]=v;store.set("ac.vote",VOTE);syncVotes();b.classList.remove("pop");void b.offsetWidth;VOTE[t]&&b.classList.add("pop");
+document.addEventListener("click",e=>{const b=e.target.closest(".vt button");if(!b)return;e.preventDefault();e.stopPropagation();const t=b.parentElement.dataset.t,v=+b.dataset.v;VOTE[t]===v?delete VOTE[t]:VOTE[t]=v;store.set("ac.vote",VOTE);syncVotes();window.TB&&TB();b.classList.remove("pop");void b.offsetWidth;VOTE[t]&&b.classList.add("pop");
 const x=A.find(a=>a.t===t);if(VOTE[t]&&x&&join!==null&&missedAll().includes(x)&&!caught.has(t)){caught.add(t);save();redo();cheer(t)}else window.WRB&&WRB(false);window.RB&&RB()},true);
 function paint(){const m=missedAll(),left=m.filter(x=>!caught.has(x.t)),done=m.length-left.length;
 cellOf.forEach(b=>b.classList.remove("missed"));left.forEach(x=>cellOf.get(x.t)?.classList.add("missed"));
@@ -711,7 +722,7 @@ d.innerHTML=L.length?L.slice(0,3).reverse().map((x,j,a)=>rateCard(x,a.length-1-j
 $("rNo").disabled=$("rYes").disabled=$("rFav").disabled=!L.length;$("rUndo").disabled=!RT.hist.length;paintArt();const top=d.querySelector(".rc[data-top]");top&&rateDrag(top)}
 function rateVote(t,v,el){if(RT.busy)return;RT.busy=true;VOTE[t]=v;store.set("ac.vote",VOTE);RT.hist.push(t);syncVotes();navigator.vibrate?.(12);
 $("rLive").textContent=`${v===2?"Favorite":v>0?"Liked":"Not for you"}: ${t}`;const c=el||$("rDeck").querySelector(".rc[data-top]");
-const done=()=>{RT.busy=false;rateBuild();window.WRB&&WRB(false)};if(!c||matchMedia("(prefers-reduced-motion: reduce)").matches)return done();
+const done=()=>{RT.busy=false;rateBuild();window.TB&&TB();window.WRB&&WRB(false)};if(!c||matchMedia("(prefers-reduced-motion: reduce)").matches)return done();
 c.style.transition="transform .35s ease-in,opacity .35s";c.style.transform=v===2?"translateY(-120%) scale(1.05) rotate(-4deg)":`translate(${v*130}vw,${(c._dy||0)-40}px) rotate(${v*30}deg)`;c.style.opacity=0;c.classList.add(v===2?"fv":v>0?"yes":"no");setTimeout(done,v===2?420:320)}
 function rateDrag(c){let x0=0,y0=0,t0=0,dx=0,on=false;const t=c.dataset.t;
 c.onpointerdown=e=>{if(RT.busy)return;on=true;x0=e.clientX;y0=e.clientY;t0=e.timeStamp;dx=0;c.setPointerCapture(e.pointerId);c.style.transition="none"};
@@ -721,9 +732,34 @@ $("rYes").innerHTML=$("rNo").innerHTML=TH;$("rFav").innerHTML=TS;
 $("rFav").onclick=()=>{const c=$("rDeck").querySelector(".rc[data-top]");c&&rateVote(c.dataset.t,2,c)};
 $("rYes").onclick=()=>{const c=$("rDeck").querySelector(".rc[data-top]");c&&rateVote(c.dataset.t,1,c)};
 $("rNo").onclick=()=>{const c=$("rDeck").querySelector(".rc[data-top]");c&&rateVote(c.dataset.t,-1,c)};
-$("rUndo").onclick=()=>{const t=RT.hist.pop();if(t===undefined)return;delete VOTE[t];store.set("ac.vote",VOTE);syncVotes();$("rLive").textContent=`Undid: ${t}`;rateBuild();window.WRB&&WRB(false)};
+$("rUndo").onclick=()=>{const t=RT.hist.pop();if(t===undefined)return;delete VOTE[t];store.set("ac.vote",VOTE);syncVotes();window.TB&&TB();$("rLive").textContent=`Undid: ${t}`;rateBuild();window.WRB&&WRB(false)};
 $("rDeck").onkeydown=e=>{const k={ArrowRight:"rYes",ArrowLeft:"rNo",ArrowUp:"rFav"}[e.key];if(k){e.preventDefault();$(k).click()}};
 window.RB=rateBuild;rateBuild();
+// Your taste: reads your private thumbs and stars by decade and genre (genre from Apple Music, cached here)
+let GEN=store.get("ac.gen",{});
+const GN={"R&B/Soul":"R&B","Hip-Hop/Rap":"hip-hop","Rap":"hip-hop","Alternative":"alternative","Rock":"rock","Pop":"pop","Electronic":"electronic","Dance":"dance","Singer/Songwriter":"singer-songwriter","Country":"country","Jazz":"jazz","Soul":"soul","Funk":"funk","Blues":"blues","Folk":"folk","Metal":"metal","Hard Rock":"hard rock","Punk":"punk","Indie Rock":"indie rock","Reggae":"reggae","Soundtrack":"soundtracks","Latin":"Latin","World":"world music"};
+const gOf=x=>{const g=GEN[x.am];return g?GN[g]||g.toLowerCase():null};
+function tasteRead(){const all=[...A,...NEXT,...BONUS],seen=new Set(),R=all.filter(x=>x.t in VOTE&&!seen.has(x.t)&&seen.add(x.t)),grp={};
+const add=(k,lab,lvl,x)=>{(grp[k]=grp[k]||{lab,lvl,xs:[]}).xs.push(x)};
+R.forEach(x=>{const d=Math.floor(x.y/10)*10,dl=(d%100===0?"2000":String(d).slice(2))+"s",g=gOf(x);
+add("d"+d,`${x.y<2000?"’":""}${x.y<2000?String(d).slice(2):d}s albums`,1,x);if(g){add("g"+g,g,2,x);add("dg"+d+g,`${x.y<2000?"’"+String(d).slice(2):d}s ${g}`,3,x)}add("a"+x.a,x.a,4,x)});
+const L=[],D=[];Object.values(grp).forEach(G=>{const n=G.xs.length,v=G.xs.map(x=>VOTE[x.t]),pos=v.filter(a=>a>0).length,neg=v.filter(a=>a<0).length,fv=v.filter(a=>a===2).length,sc=v.reduce((a,b)=>a+b,0)/n;
+if(G.lvl===4&&n<2)return;if(n<2)return;
+if(pos/n>=.75&&sc>=1)L.push({...G,n,pos,neg,fv,w:sc+n*.15+G.lvl*.35});else if(neg/n>=.67)D.push({...G,n,pos,neg,fv,w:-sc+n*.15+G.lvl*.35})});
+const pick=(arr,k)=>{arr.sort((a,b)=>b.w-a.w);const out=[],used=new Set();for(const G of arr){const sig=G.xs.map(x=>x.t).sort().join("|");if(used.has(sig))continue;if(out.some(o=>G.xs.every(x=>o.xs.includes(x))))continue;if(out.some(o=>o.lvl>G.lvl&&o.xs.filter(x=>G.xs.includes(x)).length>=G.xs.length-3))continue;out.push(G);used.add(sig);if(out.length===k)break}return out};
+return{n:R.length,likes:pick(L,4),dis:pick(D,2),fav:R.filter(x=>VOTE[x.t]===2)}}
+function tasteBuild(){const sec=$("s-taste"),t=tasteRead();sec.hidden=!t.n;if(!t.n)return;
+const line=(G,good)=>{const lab=G.lab,txt=good?(G.lvl===4?`You can’t get enough of ${esc(lab)}`:G.fv>=2||G.pos===G.n&&G.n>=3?`You really like ${esc(lab)}`:`You’re into ${esc(lab)}`):(G.lvl===4?`${esc(lab)} isn’t clicking for you`:`${esc(lab[0].toUpperCase()+lab.slice(1))} ${G.lvl===1?"aren’t":"isn’t"} your thing`);
+const ev=good?`${G.pos} of ${G.n} liked${G.fv?` · ${G.fv} ★`:""}`:`${G.neg} of ${G.n} not for you`;
+return`<li class="${good?"tsy":"tsn"}"><b>${txt}</b><span>${ev}</span><span class="tcv">${G.xs.slice(0,5).map(x=>`<i class="cv sm" data-k="${esc(key(x))}" title="${esc(x.t)}"></i>`).join("")}</span></li>`};
+const need=Math.max(0,6-t.n);
+$("tasteSub").textContent=`from ${t.n} rating${t.n===1?"":"s"}`;
+H("tasteBody",need?`<p class="tnone">Rate ${need} more album${need===1?"":"s"} and your taste profile shows up here. Thumbs and stars in the log, or the swipe deck, all count.</p>`:
+(t.likes.length||t.dis.length?`<ul class="tlist">${t.likes.map(G=>line(G,true)).join("")}${t.dis.map(G=>line(G,false)).join("")}</ul>`:`<p class="tnone">No clear pattern yet. You like a bit of everything. Keep rating and it’ll sharpen up.</p>`)+
+`<p class="tfoot">Genres come from Apple Music. Only you see this.</p>`);paintArt()}
+window.TB=tasteBuild;tasteBuild();
+setTimeout(async()=>{const ids=[...new Set([...A,...NEXT,...BONUS].filter(x=>x.am&&!(x.am in GEN)).map(x=>x.am))];for(let i=0;i<ids.length;i+=50){try{const d=await jsonp("https://itunes.apple.com/lookup?id="+ids.slice(i,i+50).join(","));d.results.forEach(r=>r.primaryGenreName&&(GEN[r.collectionId]=r.primaryGenreName));ids.slice(i,i+50).forEach(id=>id in GEN||(GEN[id]=""))}catch(e){}}store.set("ac.gen",GEN);tasteBuild()},2200);
+
 
 // home-screen tip: hide it once the page is opened from the home screen
 // home-screen bar: always shown at the bottom unless the page was opened from the home screen
