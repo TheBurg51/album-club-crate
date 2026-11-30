@@ -15,6 +15,7 @@ The site's own Release notes section shows only the two most recent versions. Th
 - **Can't-save warning:** if localStorage can't be written (private browsing, full storage), a one-time note points to the crate link. The iPhone add-to-home-screen steps mention that Safari clears site data after about a week without a visit.
 - **Restore from the welcome card:** the welcome card (shown when nothing is saved, which also happens after Safari clears a site's data) has a "Been here before?" line under the intro that opens Move your crate with the paste box focused. The card now opens at the top instead of scrolling to its button.
 - **Home-screen push on iPhone Safari:** the bar reads "Add to home screen to keep your ticks", and the welcome card's home-screen step explains that Safari clears saved data after about a week away while the home-screen app doesn't.
+- **Bottom menu on phones:** under 640px wide, the section menu (`.jump`) is fixed to the bottom of the screen, above the add-to-home-screen bar when that shows. `--jh` and `--a2h` hold the two bars' heights (kept current by a ResizeObserver) so the page padding, toasts and backup nudge sit above them. A strip the color of the page covers the status-bar area at the top.
 - **Break notice:** if a section throws, a one-time toast says to pull to refresh or use Reset (`crateOops`, called from `safe()` and a page-error listener that ignores other sites' scripts).
 
 ## v2.5 · Nov 30, 2026
