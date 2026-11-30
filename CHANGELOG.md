@@ -4,6 +4,15 @@ Changes to how the Album Club Crate site works. Weekly album updates, correction
 
 The site's own Release notes section shows only the two most recent versions. This file keeps all of them.
 
+## v2.4 · Nov 30, 2026
+
+- **Sturdier page:** the code is split into separate script blocks, one per feature, so an error in one (say, Wrapped) can't stop the rest. Refresh (the ↻ button, pull-to-refresh and the "New on the Crate" check) runs in its own block before everything else. Calls between features go through `safe()`, which logs a failure and carries on. A broken swipe deck hides itself. `tools/check.cjs` syntax-checks every block.
+- **Log search:** a search box above the log matches album, artist, year or "week 12", with an "Only ones I liked" filter for anyone with a join week and a count of matches. Searching shows all weeks.
+- **New since your last visit:** returning visitors see a NEW tag on This week's albums, and on any log weeks added since they last came by. It stays for a few hours so a reload doesn't lose it. First-time visitors don't get tags.
+- **Undo on catch-up cheers:** every cheer after ticking off an album has an Undo link (the cheer stays up a bit longer). Undo puts the album back on your catch-up list, including albums you'd unticked under Missed some since you joined.
+- **Backup nudge:** after 5 changes to your crate (ticks, unticks, ratings), a card offers to copy a backup link. "Later" snoozes it for a week, and copying a backup, here or with Copy my crate link, resets the count.
+- **Faster first visit:** the Apple Music track-length lookups for hours of music start later (4.5 s), run two at a time and pause while the page is in the background, so covers and the turntable load first. Measured on slow 4G with a 4× slower CPU: first content in about 0.5 s, fully loaded in about 2 s.
+
 ## v2.3 · Nov 30, 2026
 
 - **Personal features wait for a join week:** until a visitor picks the week they joined, the thumbs and stars and the Swipe your crate section (and its menu link) stay hidden, and My crate explains what picking a week unlocks. The club parts of the page (this week, Wrapped, stats, turntable, log) show for everyone.

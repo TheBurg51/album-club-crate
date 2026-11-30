@@ -13,7 +13,8 @@ The Album of the Week Club's progress through Rolling Stone's 500 Greatest Album
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The whole site in one page: data, styles and script. |
+| `index.html` | The whole site in one page: data, styles and script. The script is split into one block per feature so a bug in one can't break the rest; the data (`R`, `NEXT`, `LINER`, `BONUS`, `picks`, `NOTES`) is in the first big block. |
+| `tools/check.cjs` | Syntax-checks every script block in `index.html`: `node tools/check.cjs`. Run it after any edit. |
 | `preview.png` | The image shown when the link is shared in a chat. |
 | `tools/preview.cjs` | Rebuilds `preview.png` and the preview text from the page's data. Run `node tools/preview.cjs` from the repo root (needs Playwright). |
 | `tools/fonts/` | Fonts used to render the preview image. |

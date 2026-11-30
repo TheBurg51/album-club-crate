@@ -39,7 +39,7 @@
 .jump .rfb{position:static;flex:none;width:32px;height:32px;font-size:16px;margin-left:auto;box-shadow:none}
 [id^="s-"]{scroll-margin-top:64px}
 .more{justify-self:center;font:inherit;font-size:14px;font-weight:600;padding:9px 18px;border-radius:999px;border:1.5px solid var(--in);background:transparent;color:var(--in);cursor:pointer}.more:focus-visible{outline:2px solid var(--co);outline-offset:2px}
-.log:not(.all) .old{display:none}
+.log:not(.all):not(.srch) .old{display:none}.log .nomatch{display:none!important}
 .tld{display:none}
 .relx{border-bottom:1px solid var(--ru)}.relx summary{cursor:pointer;padding:14px 0;font-family:var(--fm);font-size:12px;letter-spacing:.06em;color:var(--mu)}.relx .rel{border-bottom:0;padding-top:0}
 .a2b{grid-template-columns:30px minmax(0,1fr) auto!important;gap:10px!important;padding-top:7px!important;padding-bottom:calc(7px + env(safe-area-inset-bottom))!important}.a2b img{border-radius:7px}
@@ -287,6 +287,21 @@ h1{line-height:.95}h2{line-height:1.05}.twc a.ttl{letter-spacing:-.01em;font-var
 
 /* nothing personal until you pick your join week */
 .nojoin .vt{display:none}
+
+/* undo on cheers */
+.toast .tundo{pointer-events:auto;margin-left:10px;background:none;border:0;color:#eeb03b;font:700 14px var(--fb);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px 2px;flex:none}
+/* backup nudge */
+.bkn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:44;width:min(440px,calc(100vw - 24px));display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start;background:var(--sh);color:var(--in);border:1px solid var(--ru);border-radius:16px;padding:14px 16px;box-shadow:0 14px 34px -12px rgba(0,0,0,.45);animation:welup .4s cubic-bezier(.2,1.2,.4,1)}
+.bki{font-size:26px;line-height:1}.bkn p{margin:0;font-size:14px;line-height:1.4}.bkn b{font-family:var(--fd);font-size:17px}
+.bkn div{grid-column:2;display:flex;gap:16px;align-items:center;margin-top:8px}.bkn .xb{background:var(--co);color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:700}.bkn .wlink{color:var(--mu);font-size:14px}
+/* new since your last visit */
+.newt{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--co);color:#fff;font:700 11px var(--fb);letter-spacing:.06em;text-transform:uppercase;vertical-align:middle;font-style:normal}
+.lwk.isnew{box-shadow:0 0 0 2px color-mix(in srgb,var(--co) 55%,transparent)}
+/* log search */
+.lsrch{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 14px}
+.lsrch input[type=search]{flex:1 1 260px;font:500 16px var(--fb);padding:10px 14px;border-radius:12px;border:1px solid var(--ru);background:var(--sh);color:var(--in)}
+.lliked{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mu)}.lcount{font-size:13px;color:var(--mu);font-style:italic;font-family:var(--fs)}
+body:has(.bkn) .toast{bottom:calc(250px + env(safe-area-inset-bottom))!important}
 </style>
 </head>
 <body>
@@ -403,6 +418,7 @@ h1{line-height:.95}h2{line-height:1.05}.twc a.ttl{letter-spacing:-.01em;font-var
 </section>
 <section class="section" id="s-log">
 <div class="head"><h2>The log</h2><div class="svc" role="group" aria-label="Open albums in"><span class="eyebrow">Open albums in</span><button type="button" data-svc="spotify" aria-pressed="true">Spotify</button><button type="button" data-svc="apple" aria-pressed="false">Apple Music</button></div></div>
+<div class="lsrch"><input type="search" id="logQ" placeholder="Search the log: album, artist, year, week…" aria-label="Search the log" autocomplete="off"><label class="lliked" id="logLikedL" hidden><input type="checkbox" id="logLiked"> Only ones I liked</label><span class="lcount" id="logCount" aria-live="polite"></span></div>
 <div class="log" id="log"></div>
 <button type="button" class="more" id="logMore" aria-expanded="false" hidden></button>
 <p class="fuzzy"><b>Lost weeks.</b> <span id="lost"></span> missing from the records. If you remember what we played, speak up and they'll get added.</p>
@@ -420,6 +436,21 @@ h1{line-height:.95}h2{line-height:1.05}.twc a.ttl{letter-spacing:-.01em;font-var
 <div class="a2b" id="a2b" role="region" aria-label="Add to home screen" hidden><img src="icons/icon-192.png?v=5" alt="" width="30" height="30"><button type="button" class="a2h" id="a2h" aria-expanded="false"><b>Add the Crate to your home screen</b><span>How</span></button><button type="button" class="a2i" id="a2i" hidden>Install</button><div class="a2x" id="a2t" hidden></div></div>
 <script type="application/json" id="rotData">{"rot":["Nathan","Devo","Neil","George Price","Bryan Bland","Jerry","Arianne","Noah","Murt","Peter","Eric Sanford","Curtis","Emmit","Genevieve","Cole","Maggie","Anissa"],"next":6,"nextMonth":"2026-12","jan":"Nathan"}</script>
 <script>
+// fresh content: home-screen apps on iPhone have no reload button and can show a saved copy, so give them ways to refresh
+(()=>{const $=id=>document.getElementById(id),SA=matchMedia("(display-mode: standalone)").matches||navigator.standalone,me=[...document.scripts].find(x=>x.textContent.includes("const NEXT"+"=["))?.textContent||"";
+const reload=()=>{$("ptr").classList.add("ready","go");$("ptr").style.transform="translate(-50%,72px)";fetch(location.pathname,{cache:"reload"}).catch(()=>{}).finally(()=>location.reload())};
+$("updGo").onclick=reload;$("rfb").onclick=reload;
+let last=Date.now();const check=async()=>{if(!me||!/^https?:/.test(location.protocol))return;try{const r=await fetch(location.pathname,{cache:"no-store"});if(r.ok&&!(await r.text()).includes(me))$("upd").hidden=false}catch(e){}};
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-last>30000){last=Date.now();check()}});setInterval(check,600000);
+if(!SA)return;$("rfb").hidden=false;$("jump").append($("rfb"));check();
+let y0=null,d=0;const pi=$("ptr");
+addEventListener("touchstart",e=>{y0=scrollY<=0&&e.touches.length===1&&!e.target.closest(".rec,.deck,input,select")?e.touches[0].clientY:null;d=0},{passive:true});
+addEventListener("touchmove",e=>{if(y0==null)return;d=Math.max(0,e.touches[0].clientY-y0);pi.style.transform=`translate(-50%,${Math.min(d,110)*.8}px) rotate(${d*2.5}deg)`;pi.classList.toggle("ready",d>90)},{passive:true});
+addEventListener("touchend",()=>{if(y0!=null&&d>90)reload();else{pi.style.transform="";pi.classList.remove("ready")}y0=null;d=0},{passive:true})})();
+</script>
+<script>
+// safe(): runs one feature; if it breaks, it logs and the rest of the page carries on
+const safe=(n,f)=>{try{return f()}catch(e){console.error("[crate] "+n+" failed",e)}};
 // album rows: [week,title,artist,year,rank (0 = rank unknown, -1 = off the list),appleMusicId,showTellPicker]
 // private likes and dislikes: kept in this browser only, never shown to anyone else
 let VOTE=(()=>{try{return JSON.parse(localStorage.getItem("ac.vote"))||{}}catch(e){return{}}})();
@@ -505,8 +536,8 @@ const LINER={"Blonde":"Frank Ocean released Blonde on Aug. 20, 2016, one day aft
 const BONUS=[].map(row).filter(x=>x.w===NEXT[0].w);
 const $=id=>document.getElementById(id);
 const NOTES=[
+{v:"2.4",d:"Nov 30, 2026",items:["Search the log by album, artist, year or week, or show only the ones you liked.","A \u201cNew\u201d tag marks this week\u2019s albums and any log weeks added since your last visit.","Ticked something off by mistake? Every catch-up cheer has an Undo.","The Crate offers a backup link now and then, since your ticks and ratings only live in this browser.","Sturdier: if one part of the page ever breaks, the rest (including refresh) keeps working."]},
 {v:"2.3",d:"Nov 30, 2026",items:["New here? First-time visitors get a quick welcome with how the club works, and \u201cHow it works\u201d in the footer brings it back.","Holiday mode for December: twinkling lights, snow and holly on the turntable, a Santa hat for Rocco, a daily holiday greeting, and a menorah with the right number of candles each night of Hanukkah.","Liner notes: a fun fact about each of this week\u2019s albums.","Badges in My crate (and your Wrapped) for things like hearing albums from six decades or a whole month of club weeks."]},
-{v:"2.2",d:"Nov 30, 2026",items:["Club Wrapped 2026 is up, and you can make it yours: switch to Yours, add your name and share it as a picture.","Rate albums with a thumbs up, thumbs down or a \u2605 for real favorites, in the log or by swiping through Swipe your crate. Only you see your ratings.","Your taste: once you\u2019ve rated a few albums, a row of tags sums up what you like.","New number: hours of music. When you\u2019re catching up, the numbers (including weeks finished) count only what you\u2019ve heard.","Cleanups: This week\u2019s albums sit at the top, the catch-up list is back to simple checkboxes, and Show & Tell albums are labeled with whose pick they were."]},
 ];
 const picks={Nathan:"Yumeno Garden",Devo:"Coming Home",Neil:"Petals for Armor","George Price":"E. 1999 Eternal","Bryan Bland":"Peripheral Vision",Jerry:"Abandoned Luncheonette"};
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;"),Q=s=>document.querySelectorAll(s),H=(i,h)=>$(i).innerHTML=h,LF=a=>new Intl.ListFormat("en").format(a),MY={month:"long",year:"numeric"},N=A.length;
@@ -564,7 +595,7 @@ function renderStats(){const left=new Set(missedAll().filter(x=>!caught.has(x.t)
 $("sv").hidden=!left.size;Q("#sv button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.v==="me")===me));
 $("stickerPct").textContent=(SL.length/5).toFixed(1)+"%";
 $("lede").textContent=me?`You've heard ${S.length} of the club's ${N} albums, ${SL.length} of them from the list. ${left.size} more and you're caught up with everyone.`:`${N} albums across ${weeks} logged weeks plus a warm-up, ${L.length} of them from the list. At this pace we'll reach the end of the 500 around the week of ${fD.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"})} (week ${FIN}).`;
-const hr=hrs(S);if(window.WRW&&$("wrHrs")){const h=hrs(WRW);$("wrHrs").dataset.go||($("wrHrs").textContent=h===null?"…":Math.round(h).toLocaleString("en-US"));window.WRP&&WRP()}H("nums",[[S.length,me?"albums you've heard":"albums heard"],[hr===null?"…":Math.round(hr).toLocaleString("en-US"),me?"hours you've listened":"hours of music"],(()=>{if(!me)return[weeks,"weeks logged"];const ws=new Set(A.filter(x=>x.w>0).map(x=>x.w)),hs=new Set(S);let d=0;ws.forEach(w=>{A.every(x=>x.w!==w||hs.has(x))&&d++});return[d+"/"+ws.size,"weeks you've finished"]})(),[500-SL.length,"list albums to go"],[t10+"/10","of the top 10 done"],[new Set(S.map(x=>x.a)).size,"different artists"],[Math.round(S.reduce((s,x)=>s+x.y,0)/S.length),"average release year"],[fD.toLocaleDateString("en-US",{month:"short",year:"numeric"}),`projected finish: week ${FIN}, the week of ${fD.toLocaleDateString("en-US",{month:"long",day:"numeric"})}`]].map(([b,s])=>`<div class="num"><b>${b}</b><span>${s}</span></div>`).join(""));
+const hr=hrs(S);if(window.WRW&&$("wrHrs")){const h=hrs(WRW);$("wrHrs").dataset.go||($("wrHrs").textContent=h===null?"…":Math.round(h).toLocaleString("en-US"));safe("wrapped picture",()=>window.WRP&&WRP())}H("nums",[[S.length,me?"albums you've heard":"albums heard"],[hr===null?"…":Math.round(hr).toLocaleString("en-US"),me?"hours you've listened":"hours of music"],(()=>{if(!me)return[weeks,"weeks logged"];const ws=new Set(A.filter(x=>x.w>0).map(x=>x.w)),hs=new Set(S);let d=0;ws.forEach(w=>{A.every(x=>x.w!==w||hs.has(x))&&d++});return[d+"/"+ws.size,"weeks you've finished"]})(),[500-SL.length,"list albums to go"],[t10+"/10","of the top 10 done"],[new Set(S.map(x=>x.a)).size,"different artists"],[Math.round(S.reduce((s,x)=>s+x.y,0)/S.length),"average release year"],[fD.toLocaleDateString("en-US",{month:"short",year:"numeric"}),`projected finish: week ${FIN}, the week of ${fD.toLocaleDateString("en-US",{month:"long",day:"numeric"})}`]].map(([b,s])=>`<div class="num"><b>${b}</b><span>${s}</span></div>`).join(""));
 let h="";for(let lo=1;lo<500;lo+=100){const c=SR.filter(x=>x.r>=lo&&x.r<lo+100).length;h+=`<div class="drow"><span>${lo}–${lo+99}</span><div class="track"><i style="width:${c}%"></i></div><b>${c}/100</b></div>`}H("bands",h);
 $("bandsSub").textContent=`How much of each hundred ${me?"you've":"we've"} covered.`;
 Q(".d[data-i]").forEach(d=>d.classList.toggle("miss",me&&left.has(A[d.dataset.i])));$("tlSub").textContent="One dot per album, 1960 to today. Hollow dots are off the list."+(me?" Faded dots are albums you haven\u2019t caught up on yet.":"")}
@@ -573,7 +604,7 @@ Q("#sv button").forEach(b=>b.onclick=()=>{sv=b.dataset.v;store.set("ac.sv",sv);r
 // Albums without a known length count as the average of the rest.
 function hrs(S){const k=S.filter(x=>x.am&&DUR[x.am]>0),t=k.reduce((s,x)=>s+DUR[x.am],0);return k.length?(t+t/k.length*(S.length-k.length))/60:null}
 setTimeout(async()=>{const todo=[...new Set(A.filter(x=>x.am&&!(x.am in DUR)).map(x=>x.am))];if(!todo.length)return;let n=0;const done=()=>{store.set("ac.dur",DUR);renderStats()};
-await Promise.all([0,1,2,3].map(async()=>{while(todo.length){const id=todo.shift();try{const d=await jsonp(`https://itunes.apple.com/lookup?id=${id}&entity=song&limit=200`);DUR[id]=Math.round(d.results.filter(r=>r.wrapperType==="track"&&r.kind==="song").reduce((s,r)=>s+(r.trackTimeMillis||0),0)/60000)}catch(e){}if(++n%10===0)done()}}));done()},1500);
+await Promise.all([0,1].map(async()=>{while(todo.length){if(document.hidden)await new Promise(r=>document.addEventListener("visibilitychange",r,{once:true}));const id=todo.shift();try{const d=await jsonp(`https://itunes.apple.com/lookup?id=${id}&entity=song&limit=200`);DUR[id]=Math.round(d.results.filter(r=>r.wrapperType==="track"&&r.kind==="song").reduce((s,r)=>s+(r.trackTimeMillis||0),0)/60000)}catch(e){}if(++n%10===0)done()}}));done()},4500);
 const nope=t=>{const T=`<b>${esc(t)}</b>`,l=[`Rocco gives ${T} the side-eye too.`,`Not for you? Rocco\u2019s side-eye agrees.`,`Noted. Rocco wasn\u2019t feeling ${T} either.`];toast(l[Math.random()*l.length|0],"side")};
 
 // personal badges, worked out from what you've heard and rated (private, like everything in My crate)
@@ -590,12 +621,12 @@ function renderBadges(){const b=myBadges(),box=$("bdg");if(!box)return;box.hidde
 H("bdg",`<span class="eyebrow">Your badges · ${got.length} of ${b.length}</span><ul>${b.map(([e,n,ok,h])=>`<li class="${ok?"on":""}" title="${esc(ok?n:h)}"><span aria-hidden="true">${e}</span>${esc(n)}${ok?"":`<small>${esc(h)}</small>`}</li>`).join("")}</ul>`);
 let seen=store.get("ac.bdg",null);const now=got.map(x=>x[1]);if(seen===null){store.set("ac.bdg",now);return}const fresh=now.filter(n=>!seen.includes(n));if(fresh.length){store.set("ac.bdg",now);setTimeout(()=>{toast(`New badge: <b>${esc(fresh[0])}</b>! Rocco\u2019s impressed.`,"party");confetti(50)},900)}}
 function syncVotes(){Q(".vt").forEach(s=>{const v=VOTE[s.dataset.t]|0;s.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",v===+b.dataset.v))})}
-document.addEventListener("click",e=>{const b=e.target.closest(".vt button");if(!b)return;e.preventDefault();e.stopPropagation();const t=b.parentElement.dataset.t,v=+b.dataset.v;VOTE[t]===v?delete VOTE[t]:VOTE[t]=v;store.set("ac.vote",VOTE);VOTE[t]===-1&&nope(t);syncVotes();window.TB&&TB();renderBadges();b.classList.remove("pop");void b.offsetWidth;VOTE[t]&&b.classList.add("pop");
-const x=A.find(a=>a.t===t);if(VOTE[t]&&x&&join!==null&&missedAll().includes(x)&&!caught.has(t)){caught.add(t);save();redo();cheer(t)}else window.WRB&&WRB(false);window.RB&&RB()},true);
-function paint(){document.documentElement.classList.toggle("nojoin",join===null);const m=missedAll(),left=m.filter(x=>!caught.has(x.t)),done=m.length-left.length;
+document.addEventListener("click",e=>{const b=e.target.closest(".vt button");if(!b)return;e.preventDefault();e.stopPropagation();const t=b.parentElement.dataset.t,v=+b.dataset.v;VOTE[t]===v?delete VOTE[t]:VOTE[t]=v;store.set("ac.vote",VOTE);VOTE[t]===-1&&nope(t);syncVotes();safe("taste",()=>window.TB&&TB());renderBadges();b.classList.remove("pop");void b.offsetWidth;VOTE[t]&&b.classList.add("pop");
+const x=A.find(a=>a.t===t);if(VOTE[t]&&x&&join!==null&&missedAll().includes(x)&&!caught.has(t)){caught.add(t);save();redo();cheer(t)}else safe("wrapped",()=>window.WRB&&WRB(false));safe("swipe",()=>window.RB&&RB())},true);
+function paint(){document.documentElement.classList.toggle("nojoin",join===null);window.LS&&safe("log search",LS);const m=missedAll(),left=m.filter(x=>!caught.has(x.t)),done=m.length-left.length;
 cellOf.forEach(b=>b.classList.remove("missed"));left.forEach(x=>cellOf.get(x.t)?.classList.add("missed"));
 $("lgMissed").hidden=!left.length;$("spin").hidden=!left.length;$("catchBar").style.width=m.length?done/m.length*100+"%":"0";$("catchWrap").hidden=!m.length;
-$("mineSum").innerHTML=join===null?"<b>Pick the week you joined</b> to unlock your own catch-up list, thumbs and stars for rating albums, the swipe deck, badges and your own Wrapped.":m.length?`${(()=>{const b=A.filter(x=>x.w<join).length,k=m.length-b;return b&&k?`Your catch-up list has <b>${m.length}</b> albums: ${b} from before you joined and ${k} you missed since.`:b?`The club heard <b>${b}</b> albums before you joined.`:`You've been here since ${join?"week "+join:"day one"}, with <b>${k}</b> album${k===1?"":"s"} to catch up on.`})()} You've caught up on <b>${done}</b> of them. That puts you at <b>${N-left.length}</b> of the club's ${N}.`+(left.length?" Hollow squares on the grid are the list albums you still have to hear.":" You're fully caught up."):`You've been here for all <b>${N}</b> albums. Missed a few? Open <b>Missed some since you joined?</b> below and untick them.`;renderStats();renderBadges();window.WRB&&WRB(false);window.RB&&RB()}
+$("mineSum").innerHTML=join===null?"<b>Pick the week you joined</b> to unlock your own catch-up list, thumbs and stars for rating albums, the swipe deck, badges and your own Wrapped.":m.length?`${(()=>{const b=A.filter(x=>x.w<join).length,k=m.length-b;return b&&k?`Your catch-up list has <b>${m.length}</b> albums: ${b} from before you joined and ${k} you missed since.`:b?`The club heard <b>${b}</b> albums before you joined.`:`You've been here since ${join?"week "+join:"day one"}, with <b>${k}</b> album${k===1?"":"s"} to catch up on.`})()} You've caught up on <b>${done}</b> of them. That puts you at <b>${N-left.length}</b> of the club's ${N}.`+(left.length?" Hollow squares on the grid are the list albums you still have to hear.":" You're fully caught up."):`You've been here for all <b>${N}</b> albums. Missed a few? Open <b>Missed some since you joined?</b> below and untick them.`;safe("stats",renderStats);safe("badges",renderBadges);safe("wrapped",()=>window.WRB&&WRB(false));safe("swipe",()=>window.RB&&RB())}
 function buildSince(){const sn=$("since"),on=join!==null;sn.hidden=!on;if(!on)return H("sinceList","");H("sinceList",A.filter(x=>x.w>=join).reverse().map((x,i)=>`<label for="sj${i}"><input type="checkbox" id="sj${i}" data-t="${esc(x.t)}"${!skip.has(x.t)||caught.has(x.t)?" checked":""}><i class="cv sm" data-k="${esc(key(x))}"></i><span class="ta"><span class="tt">${esc(x.t)}</span><span class="ar">${esc(x.a)}${x.st||x.hol?tag(x):x.off?'<span class="ol">Off-list</span>':""}</span></span><span class="rk">${x.w?"wk "+x.w:"April"}</span></label>`).join(""));setTimeout(paintArt)}
 function buildList(){buildSince();setTimeout(()=>{const n=$("catch").children.length,b=$("catchMore"),c=$("catch");c.classList.toggle("short",n>8&&!c.dataset.all);b.hidden=n<=8;b.textContent=c.dataset.all?"Show fewer":`Show all ${n} albums`;b.onclick=()=>{c.dataset.all=c.dataset.all?"":"1";c.classList.toggle("short",!c.dataset.all);b.textContent=c.dataset.all?"Show fewer":`Show all ${n} albums`;b.setAttribute("aria-expanded",!!c.dataset.all)}});setTimeout(paintArt);H("catch",missedAll().map((x,i)=>`<label for="cu${i}"><input type="checkbox" id="cu${i}" data-t="${esc(x.t)}"${caught.has(x.t)?" checked":""}><i class="cv sm" data-k="${esc(key(x))}"></i><span class="ta"><span class="tt">${esc(x.t)}</span><span class="ar">${esc(x.a)}${x.st||x.hol?tag(x):x.off?'<span class="ol">Off-list</span>':""}</span></span><span class="rk">${x.w?"wk "+x.w:"April"}</span></label>`).join(""))}
 let lastPick=null;
@@ -609,7 +640,8 @@ $("sinceList").onchange=e=>{const t=e.target.dataset.t;if(!t)return;if(e.target.
 let tT=0;const toast=(h,rk)=>{const e=$("toast");e.innerHTML=(rk?`<span>${h}</span>`:h)+(rk?`<img class="rk" src="img/rocco-${rk}.webp" alt="">`:"");e.classList.toggle("hasrk",!!rk);e.classList.toggle("rkw",rk==="side");e.classList.remove("on");void e.offsetWidth;e.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>e.classList.remove("on"),rk?4300:3800)};
 // Rocco stickers: load them early so the first cheer shows him straight away
 setTimeout(()=>["sit","peek","sleep","party","side"].forEach(n=>{new Image().src=`img/rocco-${n}.webp`}),2500);
-function cheer(t){const m=missedAll(),left=m.filter(x=>!caught.has(x.t)).length,done=m.length-left,pick=a=>a[Math.random()*a.length|0],T=`<b>${esc(t)}</b>`;
+function cheer(t){cheer0(t);const e=$("toast");e.insertAdjacentHTML("beforeend",`<button type="button" class="tundo" data-t="${esc(t)}">Undo</button>`);clearTimeout(tT);tT=setTimeout(()=>e.classList.remove("on"),6500)}
+function cheer0(t){const m=missedAll(),left=m.filter(x=>!caught.has(x.t)).length,done=m.length-left,pick=a=>a[Math.random()*a.length|0],T=`<b>${esc(t)}</b>`;
 if(!left){toast(`\ud83c\udf89 <b>You're all caught up!</b> All ${m.length} albums heard. Rocco put on his party hat for this one.`,"party");confetti(140);return}
 if(done===Math.ceil(m.length/2)){toast(`Halfway there! <b>${done} of ${m.length}</b> down. Rocco's celebrating. Keep that needle moving.`,"party");confetti(80);return}
 if(left<=3){toast(`So close: just <b>${left}</b> album${left===1?"":"s"} until you're caught up with everyone!`,"party");confetti(50);return}
@@ -621,7 +653,7 @@ sel.onchange=()=>{join=sel.value===""?null:+sel.value;save();redo();H("spOut",""
 redo();
 try{$("xfer").open=localStorage.getItem("ac.xfer")==="1"}catch(e){}$("xfer").ontoggle=()=>store.set("ac.xfer",$("xfer").open?1:0);
 const xm=$("xmsg"),ci=$("code"),sm="Your crate link is in the box. Copy it, then open it on your other device.";
-$("cpy").onclick=()=>{const c=btoa(unescape(encodeURIComponent(JSON.stringify({j:join,c:[...caught],s:[...skip],v:VOTE})))),l=location.origin+location.pathname+"?code="+encodeURIComponent(c),p=navigator.clipboard?.writeText(l),fb=()=>{ci.value=l;ci.select();xm.textContent=sm};p?p.then(()=>{xm.textContent="Link copied! Text or email it to yourself, then open it on your other device.";$("cpy").textContent="Copied \u2713";setTimeout(()=>$("cpy").textContent="Copy my crate link",2500)},fb):fb()};
+$("cpy").onclick=()=>{bkMark();const c=btoa(unescape(encodeURIComponent(JSON.stringify({j:join,c:[...caught],s:[...skip],v:VOTE})))),l=location.origin+location.pathname+"?code="+encodeURIComponent(c),p=navigator.clipboard?.writeText(l),fb=()=>{ci.value=l;ci.select();xm.textContent=sm};p?p.then(()=>{xm.textContent="Link copied! Text or email it to yourself, then open it on your other device.";$("cpy").textContent="Copied \u2713";setTimeout(()=>$("cpy").textContent="Copy my crate link",2500)},fb):fb()};
 $("ld").onclick=()=>{try{let v=ci.value.trim();const m=v.match(/[?&]code=([^&#\s]+)/);if(m)v=decodeURIComponent(m[1]);const d=JSON.parse(decodeURIComponent(escape(atob(v))));join=d.j??null;caught=new Set(d.c||[]);skip=new Set(d.s||[]);d.v&&(VOTE=d.v,store.set("ac.vote",VOTE),syncVotes());save();sel.value=join??"";redo();xm.textContent=`Loaded. You've ticked off ${caught.size} catch-up album${caught.size==1?"":"s"}.`}catch(e){xm.textContent="That didn't work. Copy the whole link or code from your other device and try again."}};
 // album covers: looked up from Apple Music in the viewer's browser and cached there
 const RV=/[?&]covers\b/.test(location.search);
@@ -631,11 +663,13 @@ $("rvSum").textContent=`${all.length} albums · ${q} to check · ${x} missing`}
 function paintArt(){Q("[data-k]").forEach(e=>{const u=ART[e.dataset.k];if(u&&!e.classList.contains("art")){e.style.backgroundImage=`url("${u}")`;e.classList.add("art")}})}
 const jsonp=u=>new Promise((ok,no)=>{const c="it"+Math.random().toString(36).slice(2),s=el("script"),end=()=>{delete window[c];s.remove()},t=setTimeout(()=>{end();no()},9000);window[c]=d=>{clearTimeout(t);end();ok(d)};s.onerror=()=>{clearTimeout(t);end();no()};s.src=u+"&callback="+c;document.head.append(s)});
 const big=u=>u.replace(/\/\d+x\d+bb\./,"/300x300bb."),nz=s=>s.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"");
-renderReview();(async()=>{const all=[...A,...NEXT,...BONUS],need=all.filter(x=>!(key(x) in ART)),ids=all.filter(x=>x.am&&(!(key(x) in ART)||!(x.am in REL)));paintArt();bday();if(!need.length&&!ids.length)return;
-if(ids.length)try{const d=await jsonp("https://itunes.apple.com/lookup?id="+ids.map(x=>x.am).join(",")),m={};d.results.forEach(r=>{r.artworkUrl100&&(m[r.collectionId]=r.artworkUrl100);r.releaseDate&&(REL[r.collectionId]=r.releaseDate.slice(0,10))});ids.forEach(x=>x.am in REL||(REL[x.am]=0));store.set("ac.rel",REL);bday();ids.forEach(x=>{if(m[x.am]){ART[key(x)]=big(m[x.am]);SRC[key(x)]="id"}})}catch(e){}
+renderReview();(async()=>{const all=[...A,...NEXT,...BONUS],need=all.filter(x=>!(key(x) in ART)),ids=all.filter(x=>x.am&&(!(key(x) in ART)||!(x.am in REL)));paintArt();safe("birthdays",()=>typeof bday==="function"&&bday());if(!need.length&&!ids.length)return;
+if(ids.length)try{const d=await jsonp("https://itunes.apple.com/lookup?id="+ids.map(x=>x.am).join(",")),m={};d.results.forEach(r=>{r.artworkUrl100&&(m[r.collectionId]=r.artworkUrl100);r.releaseDate&&(REL[r.collectionId]=r.releaseDate.slice(0,10))});ids.forEach(x=>x.am in REL||(REL[x.am]=0));store.set("ac.rel",REL);safe("birthdays",()=>typeof bday==="function"&&bday());ids.forEach(x=>{if(m[x.am]){ART[key(x)]=big(m[x.am]);SRC[key(x)]="id"}})}catch(e){}
 paintArt();store.set("ac.art2",ART);
 for(const x of need.filter(x=>!ART[key(x)])){try{const d=await jsonp("https://itunes.apple.com/search?media=music&entity=album&limit=10&term="+encodeURIComponent(x.t+" "+x.a)),t=nz(x.t),a=nz(x.a),ok=r=>nz(r.artistName).includes(a)||a.includes(nz(r.artistName)),ed=r=>{const c=r.collectionName.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""),tt=x.t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");return c.startsWith(tt)&&/^\s*[(\[-]/.test(c.slice(tt.length))},r=d.results.find(r=>ok(r)&&nz(r.collectionName)===t)||d.results.find(r=>ok(r)&&ed(r));ART[key(x)]=r?big(r.artworkUrl100):0;if(r)SRC[key(x)]="search"}catch(e){}}
 renderReview();paintArt();store.set("ac.art2",ART);store.set("ac.src",SRC)})();
+</script>
+<script>
 // turntable: drag or flick the record, tap the arm to play a random album from the crate
 const rec=$("rec"),lab=$("lab"),arm=$("arm");let ang=0,vel=0,drg=null,play=false,spinN=0,live=false,rt=0,raf=0,lt=0;
 const tick=t=>{const dt=Math.min(.05,lt?(t-lt)/1000:0);lt=t;if(drg&&t-drg.t>45)vel*=.5;if(live){const r=Math.abs(vel)/200,q=Math.abs(r-1)<.15?1:Math.round(Math.min(2.5,Math.max(.5,r))*4)/4;if(r<.08){au.paused||au.pause()}else{if(q!==au.playbackRate&&t-rt>150){au.playbackRate=q;rt=t}au.paused&&au.play().catch(()=>{})}}if(!drg){vel=play?vel+(200-vel)*Math.min(1,dt*2.5):vel*Math.pow(.35,dt);ang+=vel*dt}rec.style.transform=`rotate(${ang}deg)`;$("rpm").innerHTML=Math.abs(vel)>5?`<b>${(Math.abs(vel)/6).toFixed(0)}</b> RPM`:"33⅓ RPM";raf=play||drg||Math.abs(vel)>1?requestAnimationFrame(tick):(lt=0,0)};
@@ -680,12 +714,17 @@ const pool=A.filter(x=>x.am&&ART[key(x)]),src=pool.length>1?pool:A.filter(x=>x.a
 const line=tr=>H("nowp",`Now spinning: ${tr&&!rick?`\u201c${esc(tr)}\u201d from `:""}<a class="tt" data-q="${esc(x.t+" "+x.a)}" data-am="${x.am||""}" target="_blank" rel="noopener">${esc(x.t)}</a> · ${esc(x.a)} · ${rick?"you just got Rickrolled":x.w?"week "+x.w:"April warm-up"}${tr?"":"<br><small>Cueing up\u2026</small>"}`)&&setSvc(store.get("ac.svc","spotify"));
 rick||line();
 Promise.all([rick?jsonp("https://itunes.apple.com/lookup?id=669771&entity=song&limit=200").then(d=>d.results.some(r=>/^never gonna give you up/i.test(r.trackName||"")&&r.previewUrl)?d:Promise.reject()).catch(()=>jsonp("https://itunes.apple.com/search?media=music&entity=song&country=US&limit=25&term="+encodeURIComponent("Rick Astley Never Gonna Give You Up"))).then(d=>{const r=d.results.filter(r=>r.previewUrl&&/rick astley/i.test(r.artistName||"")&&/^never gonna give you up/i.test(r.trackName||"")),t=r.find(r=>!/remix|mix\)|live|version/i.test(r.trackName+" "+r.collectionName))||r[0];if(!t)throw 0;x.am=String(t.collectionId);if(t.artworkUrl100)ART[key(x)]=big(t.artworkUrl100);play===spin&&setLab(x);return{results:[t]}}):jsonp("https://itunes.apple.com/lookup?entity=song&limit=60&id="+x.am),landed]).then(([d])=>{if(play!==spin)return;const ts=d.results.filter(r=>r.previewUrl);if(!ts.length)throw 0;const tr=ts[Math.random()*ts.length|0];au.src=tr.previewUrl;au.volume=.85;au.preservesPitch=au.webkitPreservesPitch=au.mozPreservesPitch=false;au.playbackRate=1;drg||(vel=Math.max(vel,200));const ok=()=>{live=play===spin;try{live&&cg&&cg.gain.setTargetAtTime(.09,ac.currentTime,.4)}catch(e){}line(tr.trackName)};return au.play().then(ok,e=>{if(!e||e.name!=="NotAllowedError")throw e;waitTap=()=>{waitTap=null;play===spin&&au.play().then(ok).catch(()=>{})};line();$("nowp").querySelector("small").textContent="Tap the record to hear it."})}).catch(()=>landed.then(()=>{if(play===spin){line();$("nowp").querySelector("small").textContent="No preview for this one, just the crackle."}}))};
+</script>
+<script>
 // album birthdays: Apple Music release dates, used only when the year matches the album's original year
 function bday(){const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),mon=new Date(t0);mon.setDate(t0.getDate()-(t0.getDay()+6)%7);const sun=new Date(mon);sun.setDate(mon.getDate()+6);
+safe("birthdays",bday);
 const seen=new Set(),list=A.filter(x=>x.am&&REL[x.am]&&+REL[x.am].slice(0,4)===x.y&&!seen.has(x.am)&&seen.add(x.am)).map(x=>{const[,m,d]=REL[x.am].split("-").map(Number);let at=new Date(t0.getFullYear(),m-1,d);if(at<mon)at=new Date(t0.getFullYear()+1,m-1,d);return{x,at,age:at.getFullYear()-x.y}}).sort((a,b)=>a.at-b.at);
 if(!list.length)return;const wk=list.filter(o=>o.at<=sun),f=o=>o.at.toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"});
 const card=wk.length?["Album birthdays this week",wk.slice(0,2).map(o=>`${o.x.t} turns ${o.age}`).join(" · "),wk.slice(0,2).map(o=>`${o.x.a}, ${f(o)}`).join(" · ")]:["Next album birthday",`${list[0].x.t} turns ${list[0].age}`,`${list[0].x.a} · ${f(list[0])}`];
 let e=$("bday");if(!e){e=el("div");e.className="sup";e.id="bday";$("supers").prepend(e)}e.innerHTML=`<span class="k">${card[0]}</span><span class="t">${esc(card[1])}</span><span class="d">${esc(card[2])}</span>`}
+</script>
+<script>
 // milestones
 const MS=[[N,[10,25,50,75,100,150,200,250,300,400,500,600],n=>n+" albums heard"],[L.length,[50,125,250,375,500],n=>n===500?"The whole list":n/5+"% of the list"],[top10,[5,10],n=>n+" of the top 10"]];
 const lastAdds=A.filter(x=>x.w===lastWeek),prevOf=(v,arr)=>v-arr.length;
@@ -697,10 +736,14 @@ function confetti(n=90){if(matchMedia("(prefers-reduced-motion: reduce)").matche
 for(let i=0;i<n;i++){const p=el("i");p.style.left=Math.random()*100+"%";p.style.background=cols[i%5];p.style.setProperty("--dx",(Math.random()*160-80)+"px");p.style.setProperty("--r",(Math.random()*900-450)+"deg");p.style.animationDuration=2.2+Math.random()*2+"s";p.style.animationDelay=Math.random()*.6+"s";c.append(p)}document.body.append(c);setTimeout(()=>c.remove(),5200)}
 if(fresh.length){const m=fresh[fresh.length-1];$("mscel").hidden=false;H("mscel",`<div class="bd" aria-hidden="true"><div>${m.match(/^[\d.]+%?/)?.[0]||"★"}<small>${/album/.test(m)?"ALBUMS":"CLUB"}</small></div></div><div><b>Milestone: ${esc(m)}!</b><p>Week ${lastWeek} got us there. Nice work, everybody.</p></div><img class="msrk" id="msRk" src="img/rocco-party.webp" alt="Rocco in a party hat"><button type="button" id="msAgain">Confetti!</button>`);
 $("msAgain").onclick=()=>{confetti();const r=$("msRk");r.classList.remove("wig");void r.offsetWidth;r.classList.add("wig")};if(store.get("ac.ms","")!==m){store.set("ac.ms",m);setTimeout(confetti,400)}}
+</script>
+<script>
 // Show & Tell gallery
 H("stg",snt.slice().reverse().map(x=>`<a class="tt" data-q="${esc(x.t+" "+x.a)}" data-am="${x.am||""}" target="_blank" rel="noopener"><i class="cv" data-k="${esc(key(x))}"></i><b>${esc(x.t)}</b><span class="ar">${esc(x.a)} · ${x.y}</span>${tag(x)}<span class="ar">${new Date(2026,4,7*x.w+3).toLocaleDateString("en-US",{month:"long",year:"numeric"})}</span></a>`).join(""));
 // Show & Tell row: arrow buttons on wider screens, hidden when everything fits
 (()=>{const r=$("stg"),bs=[...Q("#stgArw button")],up=()=>{const over=r.scrollWidth>r.clientWidth+4;$("stgArw").hidden=!over;bs[0].disabled=r.scrollLeft<4;bs[1].disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-4};bs.forEach(b=>b.onclick=()=>r.scrollBy({left:+b.dataset.d*r.clientWidth*.8}));r.addEventListener("scroll",up,{passive:true});addEventListener("resize",up);up()})();
+</script>
+<script>
 // Club Wrapped: shows in December and January, or any time with ?wrapped
 // Club Wrapped: the year in review, for the club or (once you've picked your join week) just for you.
 // "Share as a picture" draws a 1080x1920 card on a canvas, so it works in any chat or story.
@@ -774,6 +817,8 @@ if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f
 // fallback: show the picture big, with a download button (and press-and-hold to save on phones)
 function wrShow(f){const u=URL.createObjectURL(f),o=el("div");o.className="wrov";o.innerHTML=`<figure><img src="${u}" alt="Your Wrapped picture"><figcaption>Press and hold the picture to save it, or download it.</figcaption><div><a class="xb" href="${u}" download="${f.name}">Download</a><button type="button" class="wrln">Close</button></div></figure>`;o.onclick=e=>{if(e.target===o||e.target.tagName==="BUTTON"){o.remove();URL.revokeObjectURL(u)}};document.body.append(o)}
 buildWrapped(true);if(WR.on&&location.hash==="#wrapped")setTimeout(()=>$("wrapped").scrollIntoView(),50);
+</script>
+<script>
 // Swipe your crate: a Tinder-style deck of heard-but-unrated albums. Right = like, left = not for me.
 const RT={hist:[],busy:false};
 function rateList(){if(join===null)return[];const left=new Set(missedAll().filter(x=>!caught.has(x.t))),newest=Math.max(...A.map(x=>x.w)),seen=new Set();return A.slice().reverse().filter(x=>!left.has(x)&&x.w!==newest&&!(x.t in VOTE)&&!seen.has(x.t)&&seen.add(x.t))}
@@ -789,7 +834,7 @@ d.innerHTML=L.length?L.slice(0,3).reverse().map((x,j,a)=>rateCard(x,a.length-1-j
 $("rNo").disabled=$("rYes").disabled=$("rFav").disabled=!L.length;$("rUndo").disabled=!RT.hist.length;paintArt();const top=d.querySelector(".rc[data-top]");top&&rateDrag(top)}
 function rateVote(t,v,el){if(RT.busy)return;RT.busy=true;VOTE[t]=v;v===-1&&nope(t);store.set("ac.vote",VOTE);RT.hist.push(t);syncVotes();navigator.vibrate?.(12);
 $("rLive").textContent=`${v===2?"Favorite":v>0?"Liked":"Not for you"}: ${t}`;const c=el||$("rDeck").querySelector(".rc[data-top]");
-const done=()=>{RT.busy=false;rateBuild();window.TB&&TB();renderBadges();window.WRB&&WRB(false)};if(!c||matchMedia("(prefers-reduced-motion: reduce)").matches)return done();
+const done=()=>{RT.busy=false;rateBuild();safe("taste",()=>window.TB&&TB());renderBadges();safe("wrapped",()=>window.WRB&&WRB(false))};if(!c||matchMedia("(prefers-reduced-motion: reduce)").matches)return done();
 c.style.transition="transform .35s ease-in,opacity .35s";c.style.transform=v===2?"translateY(-120%) scale(1.05) rotate(-4deg)":`translate(${v*130}vw,${(c._dy||0)-40}px) rotate(${v*30}deg)`;c.style.opacity=0;c.classList.add(v===2?"fv":v>0?"yes":"no");setTimeout(done,v===2?420:320)}
 function rateDrag(c){let x0=0,y0=0,t0=0,dx=0,on=false;const t=c.dataset.t;
 c.onpointerdown=e=>{if(RT.busy)return;on=true;x0=e.clientX;y0=e.clientY;t0=e.timeStamp;dx=0;c.setPointerCapture(e.pointerId);c.style.transition="none"};
@@ -799,9 +844,11 @@ $("rYes").innerHTML=$("rNo").innerHTML=TH;$("rFav").innerHTML=TS;
 $("rFav").onclick=()=>{const c=$("rDeck").querySelector(".rc[data-top]");c&&rateVote(c.dataset.t,2,c)};
 $("rYes").onclick=()=>{const c=$("rDeck").querySelector(".rc[data-top]");c&&rateVote(c.dataset.t,1,c)};
 $("rNo").onclick=()=>{const c=$("rDeck").querySelector(".rc[data-top]");c&&rateVote(c.dataset.t,-1,c)};
-$("rUndo").onclick=()=>{const t=RT.hist.pop();if(t===undefined)return;delete VOTE[t];store.set("ac.vote",VOTE);syncVotes();window.TB&&TB();$("rLive").textContent=`Undid: ${t}`;rateBuild();window.WRB&&WRB(false)};
+$("rUndo").onclick=()=>{const t=RT.hist.pop();if(t===undefined)return;delete VOTE[t];store.set("ac.vote",VOTE);syncVotes();safe("taste",()=>window.TB&&TB());$("rLive").textContent=`Undid: ${t}`;rateBuild();safe("wrapped",()=>window.WRB&&WRB(false))};
 $("rDeck").onkeydown=e=>{const k={ArrowRight:"rYes",ArrowLeft:"rNo",ArrowUp:"rFav"}[e.key];if(k){e.preventDefault();$(k).click()}};
-window.RB=rateBuild;rateBuild();
+window.RB=()=>{try{rateBuild()}catch(e){$("s-rate").hidden=true;throw e}};safe("swipe",RB);
+</script>
+<script>
 // first visit on this device (nothing saved yet): a short welcome with what to do first. "How it works" in the footer brings it back.
 (()=>{const welcome=()=>{if(document.querySelector(".wel"))return;const o=el("div");o.className="wel";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-labelledby","welH");
 o.innerHTML=`<div class="welc"><img src="img/rocco-sit.webp" alt="Rocco sitting pretty"><h2 id="welH">Welcome to the Crate!</h2><p>We’re listening our way through Rolling Stone’s 500 Greatest Albums, together.</p>
@@ -819,12 +866,16 @@ $("howBtn").onclick=welcome;
 let fresh=true;try{fresh=!["ac.join","ac.caught","ac.vote","ac.welcomed","ac.skip"].some(k=>localStorage.getItem(k)!==null)}catch(e){fresh=false}
 if(fresh&&!/[?&](code|ahead|covers|wrapped)\b/.test(location.search))setTimeout(welcome,900)})();
 
+</script>
+<script>
 // holiday mode: all of December (or ?holiday): snow on the turntable and a Santa hat on Rocco
 (()=>{const n=new Date();if(!(n.getMonth()===11||/[?&]holiday\b/.test(location.search)))return;document.documentElement.classList.add("hol");
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const deck=document.querySelector(".deck"),c=el("canvas");c.className="snow";c.setAttribute("aria-hidden","true");deck.append(c);const g=c.getContext("2d");let W=0,H=0,on=false,fl=[];
 const size=()=>{const r=deck.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);fl=Array.from({length:Math.round(W/9)},()=>({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.2,s:.25+Math.random()*.6,w:Math.random()*6}))};
 const f=t=>{if(!on)return;g.clearRect(0,0,W,H);fl.forEach((p,i)=>{g.fillStyle=document.documentElement.classList.contains("hnk")&&i%4===0?"rgba(170,200,255,.9)":"rgba(255,250,243,.85)";p.y+=p.s;p.x+=Math.sin(t/1400+p.w)*.3;if(p.y>H+3){p.y=-3;p.x=Math.random()*W}g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()});requestAnimationFrame(f)};
 size();addEventListener("resize",size);new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=true;requestAnimationFrame(f)}on=v}).observe(deck)})();
+</script>
+<script>
 // holiday mode extras: string of lights, a greeting strip, and a menorah during Hanukkah (Dec 4 to 12, 2026)
 (()=>{const r=document.documentElement;if(!r.classList.contains("hol"))return;const q=new URLSearchParams(location.search),now=q.get("holiday")&&/^\d{4}-\d\d-\d\d$/.test(q.get("holiday"))?new Date(q.get("holiday")+"T19:00"):new Date(),d=now.getDate(),m=now.getMonth();
 const HK={2026:[4,12],2027:[24,30]},hk=HK[now.getFullYear()],inH=m===11&&hk&&d>=hk[0]&&d<=hk[1],night=inH?Math.min(8,d-hk[0]+1):0;inH&&r.classList.add("hnk");
@@ -841,6 +892,8 @@ else{ic="\u{1F384}";msg=`<b>Happy holidays from the Crate!</b> ${d<24?`${24-d} s
 const hb=$("holbar");hb.innerHTML=`<span class="hbi">${ic}</span><p>${msg}</p>`;hb.hidden=false})();
 
 
+</script>
+<script>
 // Your taste: reads your private thumbs and stars by decade and genre (genre from Apple Music, cached here)
 let GEN=store.get("ac.gen",{});
 const GN={"R&B/Soul":"R&B","Hip-Hop/Rap":"hip-hop","Rap":"hip-hop","Alternative":"alternative","Rock":"rock","Pop":"pop","Electronic":"electronic","Dance":"dance","Singer/Songwriter":"singer-songwriter","Country":"country","Jazz":"jazz","Soul":"soul","Funk":"funk","Blues":"blues","Folk":"folk","Metal":"metal","Hard Rock":"hard rock","Punk":"punk","Indie Rock":"indie rock","Reggae":"reggae","Soundtrack":"soundtracks","Latin":"Latin","World":"world music"};
@@ -858,10 +911,12 @@ function tasteBuild(){const sec=$("s-taste"),t=tasteRead();sec.hidden=!t.n;if(!t
 const chip=(G,good)=>`<li class="${good?"tsy":"tsn"}" title="${good?`${G.pos} of ${G.n} liked${G.fv?`, ${G.fv} favorite${G.fv>1?"s":""}`:""}`:`${G.neg} of ${G.n} not for you`}">${good?"♥":"✕"} ${esc(G.lab)}</li>`;
 const need=Math.max(0,6-t.n);$("tasteSub").textContent="";
 H("tasteBody",need?`<p class="tnone">Rate ${need} more album${need===1?"":"s"} to see your taste.</p>`:t.likes.length||t.dis.length?`<ul class="tlist">${t.likes.slice(0,3).map(G=>chip(G,true)).join("")}${t.dis.slice(0,1).map(G=>chip(G,false)).join("")}</ul>`:`<p class="tnone">A bit of everything so far.</p>`)}
-window.TB=()=>{tasteBuild();window.WRB&&WRB(false);window.RB&&RB()};tasteBuild();window.WRB&&WRB(false);window.RB&&RB();
+window.TB=()=>{tasteBuild();safe("wrapped",()=>window.WRB&&WRB(false));safe("swipe",()=>window.RB&&RB())};tasteBuild();safe("wrapped",()=>window.WRB&&WRB(false));safe("swipe",()=>window.RB&&RB());
 setTimeout(async()=>{const ids=[...new Set([...A,...NEXT,...BONUS].filter(x=>x.am&&!(x.am in GEN)).map(x=>x.am))];for(let i=0;i<ids.length;i+=50){try{const d=await jsonp("https://itunes.apple.com/lookup?id="+ids.slice(i,i+50).join(","));d.results.forEach(r=>r.primaryGenreName&&(GEN[r.collectionId]=r.primaryGenreName));ids.slice(i,i+50).forEach(id=>id in GEN||(GEN[id]=""))}catch(e){}}store.set("ac.gen",GEN);TB()},2200);
 
 
+</script>
+<script>
 // home-screen tip: hide it once the page is opened from the home screen
 // home-screen bar: always shown at the bottom unless the page was opened from the home screen
 (()=>{const sa=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(sa())return;const bar=$("a2b"),t=$("a2t"),ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
@@ -872,6 +927,8 @@ addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("a2i").hidd
 $("a2i").onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice.catch(()=>{});dp=null;$("a2i").hidden=true};
 addEventListener("appinstalled",()=>{bar.hidden=true;document.body.classList.remove("a2on")})})();
 paintArt();
+</script>
+<script>
 // secret "Coming up" section: open the site with ?ahead. Upcoming weeks live encrypted in ahead.json; only the passphrase unlocks them.
 (()=>{if(!/[?&]ahead\b/.test(location.search))return;const sec=$("ahead"),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));sec.hidden=false;
 async function unlock(pass,quiet){try{const r=await fetch("ahead.json",{cache:"no-store"});if(!r.ok)throw"none";const d=await r.json(),te=new TextEncoder(),base=await crypto.subtle.importKey("raw",te.encode(pass),"PBKDF2",false,["deriveKey"]),k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(d.salt),iterations:d.iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]),pt=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(d.iv)},k,b64(d.ct))));store.set("ac.ahead",pass);show(pt)}
@@ -884,20 +941,39 @@ if(xs.length)try{const d=await jsonp("https://itunes.apple.com/lookup?id="+xs.ma
 $("ahF").onsubmit=e=>{e.preventDefault();$("ahM").textContent="Unlocking…";unlock($("ahP").value)};
 $("ahLock").onclick=()=>{try{localStorage.removeItem("ac.ahead")}catch(e){}$("ahP").value="";$("ahF").hidden=false;$("ahLock").hidden=true;H("ahL","");$("ahM").textContent="Locked."};
 const saved=store.get("ac.ahead","");saved?unlock(saved,true):$("ahM").textContent="Enter the passphrase to see what’s coming up.";setTimeout(()=>sec.scrollIntoView(),60)})();
+</script>
+<script>
 // progress handed over from the old claude.ai page: ?code=<crate code> loads it once, then the link is cleaned up
 (()=>{const c=new URLSearchParams(location.search).get("code");if(!c)return;try{const d=JSON.parse(decodeURIComponent(escape(atob(c))));if(d.j!=null)join=d.j;(d.c||[]).forEach(t=>caught.add(t));(d.s||[]).forEach(t=>skip.add(t));d.v&&(Object.assign(VOTE,d.v),store.set("ac.vote",VOTE),syncVotes());save();sel.value=join??"";redo();xm.textContent=`Welcome to the new Crate! Your progress came with you${caught.size?`: ${caught.size} catch-up album${caught.size===1?"":"s"} ticked off`:""}.`;setTimeout(()=>$("mineH").scrollIntoView({behavior:"smooth"}),300)}catch(e){}
 const u=new URL(location.href);u.searchParams.delete("code");history.replaceState(null,"",u.pathname+u.search+u.hash)})();
-// fresh content: home-screen apps on iPhone have no reload button and can show a saved copy, so give them ways to refresh
-(()=>{const SA=matchMedia("(display-mode: standalone)").matches||navigator.standalone,me=[...document.scripts].find(x=>x.textContent.includes("const NEXT="))?.textContent||"";
-const reload=()=>{$("ptr").classList.add("ready","go");$("ptr").style.transform="translate(-50%,72px)";fetch(location.pathname,{cache:"reload"}).catch(()=>{}).finally(()=>location.reload())};
-$("updGo").onclick=reload;$("rfb").onclick=reload;
-let last=Date.now();const check=async()=>{if(!me||!/^https?:/.test(location.protocol))return;try{const r=await fetch(location.pathname,{cache:"no-store"});if(r.ok&&!(await r.text()).includes(me))$("upd").hidden=false}catch(e){}};
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-last>30000){last=Date.now();check()}});setInterval(check,600000);
-if(!SA)return;$("rfb").hidden=false;$("jump").append($("rfb"));check();
-let y0=null,d=0;const pi=$("ptr");
-addEventListener("touchstart",e=>{y0=scrollY<=0&&e.touches.length===1&&!e.target.closest(".rec,.deck,input,select")?e.touches[0].clientY:null;d=0},{passive:true});
-addEventListener("touchmove",e=>{if(y0==null)return;d=Math.max(0,e.touches[0].clientY-y0);pi.style.transform=`translate(-50%,${Math.min(d,110)*.8}px) rotate(${d*2.5}deg)`;pi.classList.toggle("ready",d>90)},{passive:true});
-addEventListener("touchend",()=>{if(y0!=null&&d>90)reload();else{pi.style.transform="";pi.classList.remove("ready")}y0=null;d=0},{passive:true})})();
+</script>
+<script>
+// quality of life: Undo on cheers, a backup nudge, "New" since your last visit, and log search
+document.addEventListener("click",e=>{const b=e.target.closest(".tundo");if(!b)return;const t=b.dataset.t;caught.has(t)?caught.delete(t):skip.add(t);save();redo();$("toast").classList.remove("on");setTimeout(()=>toast(`Undone. <b>${esc(t)}</b> is back on your list.`),250)});
+// backup: everything lives in this browser, so after a handful of changes offer a backup link (at most once a week, until they make one)
+function bkSize(){return caught.size+skip.size+Object.keys(VOTE).length}
+function bkMark(){store.set("ac.bk",{n:bkSize(),t:Date.now(),s:Date.now()});document.querySelector(".bkn")?.remove()}
+function bkNudge(){if(join===null||document.querySelector(".bkn,.wel"))return;const b=store.get("ac.bk",{n:0,t:0,s:0});if(bkSize()-b.n<5||Date.now()-b.s<7*864e5)return;
+const o=el("div");o.className="bkn";o.setAttribute("role","status");o.innerHTML=`<span class="bki" aria-hidden="true">\u{1F4BE}</span><p><b>Back up your crate?</b> Your ticks and ratings only live in this ${matchMedia("(display-mode: standalone)").matches||navigator.standalone?"home-screen app":"browser"}. A backup link brings them back on any device.</p><div><button type="button" class="xb" id="bkGo">Copy backup link</button><button type="button" class="wlink" id="bkNo">Later</button></div>`;document.body.append(o);
+$("bkNo").onclick=()=>{store.set("ac.bk",{...b,s:Date.now()});o.remove()};
+$("bkGo").onclick=()=>{const c=btoa(unescape(encodeURIComponent(JSON.stringify({j:join,c:[...caught],s:[...skip],v:VOTE})))),l=location.origin+location.pathname+"?code="+encodeURIComponent(c),ok=()=>{bkMark();toast("Backup link copied! Paste it into Notes or text it to yourself.","sit")};navigator.clipboard?navigator.clipboard.writeText(l).then(ok,()=>{o.remove();const x=$("xfer");x.open=true;$("code").value=l;x.scrollIntoView({block:"center"})}):ok()}}
+setTimeout(()=>safe("backup",bkNudge),4000);
+document.addEventListener("change",e=>{e.target.closest("#catch,#sinceList,#joinSel")&&setTimeout(()=>safe("backup",bkNudge),1800)});
+document.addEventListener("click",e=>{e.target.closest(".vt button,.rb")&&setTimeout(()=>safe("backup",bkNudge),1800)},true);
+// "New" since your last visit: this week's albums, and log weeks you haven't seen yet. Kept for a few hours so a reload doesn't lose it.
+(()=>{const cur=NEXT[0].w,st=store.get("ac.seen",null),now=Date.now();let from=null;
+if(st===null){store.set("ac.seen",{w:cur,t:now});return}
+if(st.w<cur){from=st.w;store.set("ac.seen",{w:cur,t:now,from})}else if(st.from!=null&&now-st.t<6*36e5)from=st.from;if(from===null)return;
+$("twWhen").insertAdjacentHTML("beforeend",' <span class="newt">New</span>');
+Q("#log .lwk").forEach(a=>{const w=+((a.querySelector(".lwh b").textContent.match(/\d+/)||[0])[0]);if(w>from&&w<cur){a.classList.add("isnew");a.querySelector(".lwh b").insertAdjacentHTML("afterend",'<span class="newt">New</span>')}})})();
+// search the log
+(()=>{const q=$("logQ"),lk=$("logLiked"),L=$("log"),mb=$("logMore");
+const run=()=>{$("logLikedL").hidden=join===null;const v=q.value.trim().toLowerCase(),only=lk.checked&&join!==null,on=!!v||only,wm=v.match(/^(?:wk|week)\s*(\d+)$/);let hits=0;L.classList.toggle("srch",on);mb.style.display=on?"none":"";
+Q("#log .lwk").forEach(a=>{const wn=+((a.querySelector(".lwh b").textContent.match(/\d+/)||[0])[0]);let any=0;a.querySelectorAll(".la").forEach(r=>{const t=r.querySelector(".vt")?.dataset.t,ok=(!v||(wm?wn===+wm[1]:r.textContent.toLowerCase().includes(v)))&&(!only||VOTE[t]>0);r.classList.toggle("nomatch",on&&!ok);ok&&any++});a.classList.toggle("nomatch",on&&!any);hits+=on?any:0});
+Q("#log .lm").forEach(h=>{let n=h.nextElementSibling,vis=false;while(n&&!n.classList.contains("lm")){if(!n.classList.contains("nomatch"))vis=true;n=n.nextElementSibling}h.classList.toggle("nomatch",on&&!vis)});
+$("logCount").textContent=on?(hits?`${hits} album${hits===1?"":"s"}`:"Nothing in the log matches that."):""};
+q.oninput=run;lk.onchange=run;window.LS=run;run()})();</script>
+<script>
 // jump menu: highlight the section on screen
 (()=>{const links=[...Q(".jump a")],secs=links.map(a=>$(a.hash.slice(1)));const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.hash==="#"+e.target.id));const a=links.find(a=>a.classList.contains("on"));a&&a.scrollIntoView({inline:"nearest",block:"nearest"})}})},{rootMargin:"-70px 0px -60% 0px"});secs.forEach(x=>x&&io.observe(x))})();
 const lost=[];for(let w=1;w<lastWeek;w++)groups[w]||lost.push(w);
