@@ -62,7 +62,7 @@ nav.jump a[hidden]{display:none}
 nav.jump svg{display:block;width:24px;height:24px;margin:0}
 nav.jump .jl{display:none}nav.jump .js{display:block;white-space:nowrap}
 nav.jump a.on{background:none;border:0;color:var(--cot)}nav.jump a{position:relative;z-index:1;transition:color .25s}
-.jind{display:none}nav.jump .jind{display:block;position:absolute;left:0;top:5px;bottom:5px;width:0;border-radius:24px;background:color-mix(in srgb,var(--co) 11%,transparent);pointer-events:none;opacity:0}nav.jump .jind.ready{opacity:1;transition:transform .42s cubic-bezier(.3,1.35,.5,1),width .42s cubic-bezier(.3,1.35,.5,1),opacity .2s}nav.jump a.on svg{stroke-width:2.3}
+.jind{display:none}nav.jump .jind{display:block;position:absolute;left:0;top:5px;bottom:5px;width:0;border-radius:24px;background:color-mix(in srgb,var(--co) 11%,transparent);pointer-events:none;opacity:0}nav.jump .jind.ready{opacity:1;transition:transform .6s cubic-bezier(.25,1.25,.45,1),width .6s cubic-bezier(.25,1.25,.45,1),opacity .2s,scale .25s}nav.jump .jind.drag{transition:scale .25s,opacity .2s;scale:1.08;background:color-mix(in srgb,var(--co) 16%,transparent)}nav.jump a.hov{color:var(--cot)}nav.jump a.on:not(.hov){color:var(--cot)}nav.jump:has(.jind.drag) a.on:not(.hov){color:var(--mu)}nav.jump:has(.jind.drag) a:active{background:none}nav.jump{touch-action:pan-y}nav.jump a{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}nav.jump a.on svg{stroke-width:2.3}
 nav.jump a:active,nav.jump .rfb:active{background:color-mix(in srgb,var(--in) 8%,transparent)}}
 .more{justify-self:center;font:inherit;font-size:14px;font-weight:600;padding:9px 18px;border-radius:999px;border:1.5px solid var(--in);background:transparent;color:var(--in);cursor:pointer}.more:focus-visible{outline:2px solid var(--co);outline-offset:2px}
 .log:not(.all):not(.srch) .old{display:none}.log .nomatch{display:none!important}
@@ -1074,9 +1074,27 @@ q.oninput=run;lk.onchange=run;window.LS=run;run()})();</script>
 (()=>{const r=document.documentElement.style,j=$("jump"),b=$("a2b"),set=()=>{r.setProperty("--jh",j.offsetHeight+"px");r.setProperty("--a2h",(b&&!b.hidden?b.offsetHeight:0)+"px")};set();if(window.ResizeObserver){const o=new ResizeObserver(set);o.observe(j);b&&o.observe(b)}if(b)new MutationObserver(set).observe(b,{attributes:true,attributeFilter:["hidden"]});addEventListener("resize",set)})();
 // highlight the tab for the section you're in: the last section whose top has passed about a third of the way down the screen.
 // A section whose tab is hidden (the turntable on phones) keeps the tab before it lit.
-(()=>{const links=[...Q(".jump a")],secs=links.map(a=>$(a.hash.slice(1)));let cur=null,raf=0;const pick=()=>{raf=0;const y=innerHeight*.35;let i=0;secs.forEach((x,k)=>{if(x&&x.offsetParent!==null&&x.getBoundingClientRect().top<y)i=k});while(i>0&&!links[i].offsetParent)i--;const a=links[i];if(!a)return;if(a!==cur){cur&&cur.classList.remove("on");cur=a;a.classList.add("on");if(innerWidth>640)a.scrollIntoView({inline:"nearest",block:"nearest"})}slide()};
-const ind=el("span");ind.className="jind";ind.setAttribute("aria-hidden","true");$("jump").prepend(ind);let lx=-1,lw=-1;const slide=()=>{if(!cur||innerWidth>640)return;const x=cur.offsetLeft,w=cur.offsetWidth;if(x===lx&&w===lw)return;lx=x;lw=w;ind.style.transform=`translateX(${x}px)`;ind.style.width=w+"px";if(!ind.classList.contains("ready"))requestAnimationFrame(()=>requestAnimationFrame(()=>ind.classList.add("ready")))};if(window.ResizeObserver){const ro=new ResizeObserver(slide);links.forEach(l=>ro.observe(l))}new MutationObserver(()=>requestAnimationFrame(slide)).observe($("jump"),{subtree:true,attributes:true,attributeFilter:["hidden"]});
-addEventListener("scroll",()=>{raf||(raf=requestAnimationFrame(pick))},{passive:true});addEventListener("resize",pick);addEventListener("load",pick);pick()})();
+(()=>{const links=[...Q(".jump a")],secs=links.map(a=>$(a.hash.slice(1))),nav=$("jump"),phone=()=>innerWidth<=640;let cur=null,raf=0,lock=null,lockT=0;
+const setCur=a=>{if(!a||a===cur)return;cur&&cur.classList.remove("on");cur=a;a.classList.add("on");if(!phone())a.scrollIntoView({inline:"nearest",block:"nearest"})};
+const pick=()=>{raf=0;if(lock)return;const y=innerHeight*.35;let i=0;secs.forEach((x,k)=>{if(x&&x.offsetParent!==null&&x.getBoundingClientRect().top<y)i=k});while(i>0&&!links[i].offsetParent)i--;setCur(links[i]);slide()};
+// tapping a tab: light it straight away and hold it while the page scrolls there, so the highlight doesn't walk through every section on the way
+const hold=a=>{lock=a;setCur(a);slide();clearTimeout(lockT);lockT=setTimeout(()=>{lock=null;pick()},1200)};
+links.forEach(a=>a.addEventListener("click",()=>hold(a)));
+addEventListener("scroll",()=>{if(lock){clearTimeout(lockT);lockT=setTimeout(()=>{lock=null;pick()},180)}raf||(raf=requestAnimationFrame(pick))},{passive:true});
+// phones: a bubble under the lit tab that slides between tabs, and can be dragged along the bar like iOS
+const ind=el("span");ind.className="jind";ind.setAttribute("aria-hidden","true");nav.prepend(ind);let lx=-1,lw=-1;
+const place=(x,w)=>{ind.style.transform=`translateX(${x}px)`;ind.style.width=w+"px"};
+const slide=()=>{if(!cur||!phone()||drag)return;const x=cur.offsetLeft,w=cur.offsetWidth;if(x===lx&&w===lw)return;lx=x;lw=w;place(x,w);if(!ind.classList.contains("ready"))requestAnimationFrame(()=>requestAnimationFrame(()=>ind.classList.add("ready")))};
+if(window.ResizeObserver){const ro=new ResizeObserver(()=>{lx=-1;slide()});links.forEach(l=>ro.observe(l))}new MutationObserver(()=>requestAnimationFrame(()=>{lx=-1;slide()})).observe(nav,{subtree:true,attributes:true,attributeFilter:["hidden"]});
+let drag=false,x0=0,down=false,hov=null,moved=false;const vis=()=>links.filter(l=>l.offsetParent),under=cx=>{const r=nav.getBoundingClientRect(),x=cx-r.left;return vis().find(l=>x>=l.offsetLeft&&x<l.offsetLeft+l.offsetWidth)||(x<0?vis()[0]:vis().at(-1))};
+links.forEach(l=>l.draggable=false);nav.addEventListener("dragstart",e=>e.preventDefault());
+nav.addEventListener("pointerdown",e=>{if(!phone()||e.button)return;down=true;moved=false;x0=e.clientX},{passive:true});
+nav.addEventListener("pointermove",e=>{if(!down||!cur)return;if(!drag){if(Math.abs(e.clientX-x0)<8)return;drag=moved=true;try{nav.setPointerCapture(e.pointerId)}catch(_){}ind.classList.add("drag")}
+const r=nav.getBoundingClientRect(),w=cur.offsetWidth,vs=vis(),min=vs[0].offsetLeft,max=vs.at(-1).offsetLeft+vs.at(-1).offsetWidth-w;place(Math.max(min,Math.min(max,e.clientX-r.left-w/2)),w);const h=under(e.clientX);if(h!==hov){hov&&hov.classList.remove("hov");hov=h;h&&h.classList.add("hov")}});
+const end=e=>{if(!down)return;down=false;if(!drag)return;drag=false;ind.classList.remove("drag");hov&&hov.classList.remove("hov");const t=under(e.clientX);hov=null;lx=-1;if(t){hold(t);const s=$(t.hash.slice(1));s&&s.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});history.replaceState(null,"",t.hash)}else slide()};
+nav.addEventListener("pointerup",end);nav.addEventListener("pointercancel",e=>{down=false;if(drag){drag=false;ind.classList.remove("drag");hov&&hov.classList.remove("hov");hov=null;lx=-1;slide()}});
+nav.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+addEventListener("resize",()=>{lx=-1;pick()});addEventListener("load",pick);pick()})();
 const lost=[];for(let w=1;w<lastWeek;w++)groups[w]||lost.push(w);
 $("lost").closest("p").hidden=!lost.length;
 if(lost.length)$("lost").textContent=lost.length>1?`Weeks ${lost.slice(0,-1).join(", ")} and ${lost.at(-1)} are`:`Week ${lost[0]} is`;
