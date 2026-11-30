@@ -287,7 +287,7 @@ h1{line-height:.95}h2{line-height:1.05}.twc a.ttl{letter-spacing:-.01em;font-var
 .welc>p{margin:0 86px 14px 0;color:var(--mu)}
 .welc ol{margin:0 0 18px;padding-left:22px;display:grid;gap:10px;font-size:15px;line-height:1.45}.welc li::marker{font-family:var(--fd);font-weight:700;color:var(--cot)}
 .welb{display:grid;gap:10px;justify-items:center}.welb .xb{width:100%;background:var(--co);color:#fff;border:0;padding:13px;border-radius:999px;font-weight:700;font-size:16px}
-.welb .wlink{color:var(--mu);font-size:14px}
+.welb .wlink{color:var(--mu);font-size:14px}.welc>.welr{margin:-4px 0 16px 0;font-size:14px;color:var(--in)}.welr .wlink{display:inline;text-align:left;font:inherit;color:var(--cot);text-decoration:underline;text-underline-offset:3px}
 @media (min-width:700px){.wel{place-items:center}}
 @media (prefers-reduced-motion:reduce){.wel,.welc{animation:none}}
 
@@ -580,7 +580,7 @@ const LINER={"Blonde":"Frank Ocean released Blonde on Aug. 20, 2016, one day aft
 const BONUS=[].map(row).filter(x=>x.w===NEXT[0].w);
 const $=id=>document.getElementById(id);
 const NOTES=[
-{v:"2.6",d:"Nov 30, 2026",items:["Missing album cover? Tap \u201cCover check\u201d at the bottom of the page to see which covers aren\u2019t loading and why, then copy the report for Nathan.","Covers that can\u2019t load now show the album\u2019s initials instead of a blank square.","If your phone can\u2019t save your progress (private browsing or a full phone), the Crate tells you and points you to your crate link.","If part of the page doesn\u2019t load, a note tells you how to fix it instead of the section just disappearing.","Reset now also looks up every album cover fresh."]},
+{v:"2.6",d:"Nov 30, 2026",items:["Missing album cover? Tap \u201cCover check\u201d at the bottom of the page to see which covers aren\u2019t loading and why, then copy the report for Nathan.","Covers that can\u2019t load now show the album\u2019s initials instead of a blank square.","If your phone can\u2019t save your progress (private browsing or a full phone), the Crate tells you and points you to your crate link.","If part of the page doesn\u2019t load, a note tells you how to fix it instead of the section just disappearing.","Reset now also looks up every album cover fresh.","Lost your ticks? The welcome card now offers to restore them from your crate link.","On iPhone, adding the Crate to your home screen keeps your progress: Safari clears a site\u2019s saved data after about a week away."]},
 {v:"2.5",d:"Nov 30, 2026",items:["Accessibility: stronger contrast on orange text, nothing smaller than 12px, bigger tap areas on the thumbs and star, keyboard-scrollable rows, and clearer structure for screen readers.","Easier on your battery: animations pause when they\u2019re off screen, and the turntable stops redrawing while you scroll past it.","The update check now just asks whether anything changed instead of downloading the page again.","With Reduce Motion on, nothing on the page animates. With Data Saver on (Android), the Crate skips optional extras like hours of music and genre lookups."]},
 ];
 const picks={Nathan:"Yumeno Garden",Devo:"Coming Home",Neil:"Petals for Armor","George Price":"E. 1999 Eternal","Bryan Bland":"Peripheral Vision",Jerry:"Abandoned Luncheonette"};
@@ -917,18 +917,19 @@ window.RB=()=>{try{rateBuild()}catch(e){$("s-rate").hidden=true;throw e}};safe("
 </script>
 <script>
 // first visit on this device (nothing saved yet): a short welcome with what to do first. "How it works" in the footer brings it back.
-(()=>{const welcome=()=>{if(document.querySelector(".wel"))return;const o=el("div");o.className="wel";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-labelledby","welH");
-o.innerHTML=`<div class="welc"><img src="img/rocco-sit.webp" alt="Rocco sitting pretty"><h2 id="welH">Welcome to the Crate!</h2><p>We’re listening our way through Rolling Stone’s 500 Greatest Albums, together.</p>
+(()=>{const iosWeb=(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))&&!(matchMedia("(display-mode: standalone)").matches||navigator.standalone);
+const welcome=()=>{if(document.querySelector(".wel"))return;const o=el("div");o.className="wel";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-labelledby","welH");
+o.innerHTML=`<div class="welc"><img src="img/rocco-sit.webp" alt="Rocco sitting pretty"><h2 id="welH">Welcome to the Crate!</h2><p>We’re listening our way through Rolling Stone’s 500 Greatest Albums, together.</p><p class="welr"><b>Been here before?</b> If your ticks are gone, <button type="button" class="wlink" data-go="move">restore them from your crate link</button>.</p>
 <ol><li><b>Two albums every Monday.</b> They’re up top under This week’s albums, with links to listen. The first week of each month is Show &amp; Tell: one member picks an album that’s not on the list.</li>
 <li><b>Tell the Crate when you joined.</b> Pick your first week in My crate, and you get your own list of earlier albums to catch up on, at your own pace.</li>
 <li><b>Tick, rate, swipe.</b> Tick off albums as you hear them and give them a thumbs up, down or a ★. Only you see your ratings.</li>
-<li><b>Add it to your home screen</b> so it’s one tap away, like an app.</li></ol>
+${iosWeb?"<li><b>Add it to your home screen.</b> On iPhone this keeps your progress safe: Safari clears a site’s saved ticks and ratings after about a week away, and the home-screen app doesn’t.</li>":"<li><b>Add it to your home screen</b> so it’s one tap away, like an app.</li>"}</ol>
 <div class="welb"><button type="button" class="xb" data-go="join">Pick my first week</button><button type="button" class="wlink" data-go="move">I’ve already got a crate on another device</button><button type="button" class="wlink" data-go="x">Just looking around</button></div></div>`;
 const close=()=>{o.remove();store.set("ac.welcomed",1);document.removeEventListener("keydown",esc_)},esc_=e=>{e.key==="Escape"&&close()};
 o.onclick=e=>{const b=e.target.closest("[data-go]");if(e.target===o)return close();if(!b)return;close();const g=b.dataset.go;
 if(g==="join"){$("s-crate").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{$("joinSel").focus();try{$("joinSel").showPicker()}catch(e){}},500)}
-if(g==="move"){const x=$("xfer");x.open=true;x.scrollIntoView({behavior:"smooth",block:"center"})}};
-document.addEventListener("keydown",esc_);document.body.append(o);setTimeout(()=>o.querySelector(".xb").focus(),50)};
+if(g==="move"){const x=$("xfer");x.open=true;x.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>$("code").focus({preventScroll:true}),500)}};
+document.addEventListener("keydown",esc_);document.body.append(o);setTimeout(()=>o.querySelector(".xb").focus({preventScroll:true}),50)};
 $("howBtn").onclick=welcome;
 let fresh=true;try{fresh=!["ac.join","ac.caught","ac.vote","ac.welcomed","ac.skip"].some(k=>localStorage.getItem(k)!==null)}catch(e){fresh=false}
 if(fresh&&!/[?&](code|ahead|covers|wrapped)\b/.test(location.search)&&location.hash!=="#wrapped")setTimeout(welcome,900)})();
@@ -991,7 +992,7 @@ setTimeout(async()=>{if(LITE)return;const ids=[...new Set([...A,...NEXT,...BONUS
 (()=>{const sa=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(sa())return;const bar=$("a2b"),t=$("a2t"),ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
 const share='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Share"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
 $("a2h").onclick=()=>{const o=t.hidden;t.hidden=!o;$("a2h").setAttribute("aria-expanded",o);$("a2h").querySelector("span").textContent=o?"Hide":"How"};const steps=a=>`<ol class="a2s">${a.map(x=>`<li><span>${x}</span></li>`).join("")}</ol>`;t.innerHTML=ios?steps([`Tap ${share} <b>Share</b> in Safari\u2019s toolbar`,"Scroll down, tap <b>Add to Home Screen</b>","Tap <b>Add</b>"])+"<p class=\"a2p\">Worth it: Safari clears a site\u2019s saved data after about a week without a visit. The home-screen app keeps your ticks and ratings.</p>":and?steps(["Tap the <b>\u22ee</b> menu in Chrome","Tap <b>Add to Home screen</b> (or <b>Install app</b>)","Tap <b>Add</b>"]):"<p class=\"a2p\">Open <b>theburg51.github.io/album-club-crate</b> on your phone and add it to your home screen from there.</p>";
-bar.hidden=false;document.body.classList.add("a2on");let dp=null;
+if(ios)$("a2h").querySelector("b").textContent="Add to home screen to keep your ticks";bar.hidden=false;document.body.classList.add("a2on");let dp=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("a2i").hidden=false;$("a2h").querySelector("span").hidden=true});
 $("a2i").onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice.catch(()=>{});dp=null;$("a2i").hidden=true};
 addEventListener("appinstalled",()=>{bar.hidden=true;document.body.classList.remove("a2on")})})();
