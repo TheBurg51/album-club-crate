@@ -1116,6 +1116,10 @@ const r=nav.getBoundingClientRect(),w=cur.offsetWidth,vs=vis(),min=vs[0].offsetL
 const end=e=>{if(!down)return;down=false;unpress(drag?0:260);if(!drag)return;drag=false;ind.classList.remove("drag");hov&&hov.classList.remove("hov");const t=under(e.clientX);hov=null;lx=-1;if(t){hold(t);const s=$(t.hash.slice(1));s&&s.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});history.replaceState(null,"",t.hash)}else slide()};
 nav.addEventListener("pointerup",end);nav.addEventListener("pointercancel",e=>{down=false;unpress(0);lx=-1;requestAnimationFrame(slide);if(drag){drag=false;ind.classList.remove("drag");hov&&hov.classList.remove("hov");hov=null;lx=-1;slide()}});
 nav.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+// iPhone browsers: right after a refresh or a toolbar change, a tap drawn on the bar can be delivered to whatever is behind it
+// (e.g. the favorite star on this week's album). Catch any click inside the bar's area that didn't land on the bar and send it to the right tab.
+const inBar=(x,y)=>{const r=nav.getBoundingClientRect();return r.height>0&&x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom};
+for(const ev of ["pointerdown","pointerup","click"])addEventListener(ev,e=>{if(!phone()||!e.isTrusted||nav.contains(e.target)||!inBar(e.clientX,e.clientY))return;const top=document.elementFromPoint(e.clientX,e.clientY);if(!top||!nav.contains(top))return;e.preventDefault();e.stopImmediatePropagation();if(ev==="click"){const t=under(e.clientX);t&&t.click()}},true);
 const resync=()=>{lock=null;down=drag=false;ind.classList.remove("press","drag");hov&&hov.classList.remove("hov");hov=null;lx=-1;cur&&cur.classList.remove("on");cur=null;pick()};
 addEventListener("resize",()=>{lx=-1;pick()});addEventListener("load",pick);addEventListener("pageshow",resync);document.addEventListener("visibilitychange",()=>{document.visibilityState==="visible"&&resync()});pick()})();
 const lost=[];for(let w=1;w<lastWeek;w++)groups[w]||lost.push(w);
