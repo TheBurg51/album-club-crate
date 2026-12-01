@@ -1108,14 +1108,15 @@ const slide=()=>{if(!cur||!phone()||drag)return;const x=cur.offsetLeft,w=cur.off
 if(window.ResizeObserver){const ro=new ResizeObserver(()=>{lx=-1;slide()});links.forEach(l=>ro.observe(l))}new MutationObserver(()=>requestAnimationFrame(()=>{lx=-1;slide()})).observe(nav,{subtree:true,attributes:true,attributeFilter:["hidden"]});
 let drag=false,x0=0,down=false,hov=null,moved=false;const vis=()=>links.filter(l=>l.offsetParent),under=cx=>{const r=nav.getBoundingClientRect(),x=cx-r.left;return vis().find(l=>x>=l.offsetLeft&&x<l.offsetLeft+l.offsetWidth)||(x<0?vis()[0]:vis().at(-1))};
 links.forEach(l=>l.draggable=false);nav.addEventListener("dragstart",e=>e.preventDefault());
-let pt=0;const unpress=wait=>{clearTimeout(pt);pt=setTimeout(()=>{ind.classList.remove("press");if(!drag&&hov){hov.classList.remove("hov");hov=null}},wait)};
+let pt=0;const unpress=wait=>{clearTimeout(pt);pt=setTimeout(()=>{ind.classList.remove("press");if(!drag&&hov){hov.classList.remove("hov");hov=null}if(!drag&&!down){lx=-1;slide()}},wait)};
 nav.addEventListener("pointerdown",e=>{if(!phone()||e.button)return;down=true;moved=false;x0=e.clientX;clearTimeout(pt);ind.classList.add("press");const t=under(e.clientX);if(t){hov&&hov.classList.remove("hov");hov=t;t.classList.add("hov")}if(t&&t!==cur){lx=-1;place(t.offsetLeft,t.offsetWidth)}},{passive:true});
 nav.addEventListener("pointermove",e=>{if(!down||!cur)return;if(!drag){if(Math.abs(e.clientX-x0)<8)return;drag=moved=true;try{nav.setPointerCapture(e.pointerId)}catch(_){}ind.classList.add("drag")}
 const r=nav.getBoundingClientRect(),w=cur.offsetWidth,vs=vis(),min=vs[0].offsetLeft,max=vs.at(-1).offsetLeft+vs.at(-1).offsetWidth-w;place(Math.max(min,Math.min(max,e.clientX-r.left-w/2)),w);const h=under(e.clientX);if(h!==hov){hov&&hov.classList.remove("hov");hov=h;h&&h.classList.add("hov")}});
 const end=e=>{if(!down)return;down=false;unpress(drag?0:260);if(!drag)return;drag=false;ind.classList.remove("drag");hov&&hov.classList.remove("hov");const t=under(e.clientX);hov=null;lx=-1;if(t){hold(t);const s=$(t.hash.slice(1));s&&s.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});history.replaceState(null,"",t.hash)}else slide()};
 nav.addEventListener("pointerup",end);nav.addEventListener("pointercancel",e=>{down=false;unpress(0);lx=-1;requestAnimationFrame(slide);if(drag){drag=false;ind.classList.remove("drag");hov&&hov.classList.remove("hov");hov=null;lx=-1;slide()}});
 nav.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
-addEventListener("resize",()=>{lx=-1;pick()});addEventListener("load",pick);pick()})();
+const resync=()=>{lock=null;down=drag=false;ind.classList.remove("press","drag");hov&&hov.classList.remove("hov");hov=null;lx=-1;cur&&cur.classList.remove("on");cur=null;pick()};
+addEventListener("resize",()=>{lx=-1;pick()});addEventListener("load",pick);addEventListener("pageshow",resync);document.addEventListener("visibilitychange",()=>{document.visibilityState==="visible"&&resync()});pick()})();
 const lost=[];for(let w=1;w<lastWeek;w++)groups[w]||lost.push(w);
 $("lost").closest("p").hidden=!lost.length;
 if(lost.length)$("lost").textContent=lost.length>1?`Weeks ${lost.slice(0,-1).join(", ")} and ${lost.at(-1)} are`:`Week ${lost[0]} is`;
