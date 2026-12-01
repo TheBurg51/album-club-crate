@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{const t=JSON.parse(localStorage.getItem("ac.theme"));if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t}}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Album Club Crate</title>
 <meta name="description" content="69 albums heard · 12.0% of the Rolling Stone 500 · Up next: Blonde and Off the Wall">
@@ -60,7 +61,32 @@
 .jump a{flex:none;font-size:13px;font-weight:600;color:var(--in);text-decoration:none;padding:6px 12px;}@media (max-width:420px){.jump{gap:4px}.jump a{font-size:12.5px;padding:6px 9px}}.jump a{border-radius:999px;border:1.5px solid var(--ru);background:var(--sh)}.jump a.on{background:var(--in);border-color:var(--in);color:var(--pa)}.jump a:focus-visible{outline:2px solid var(--co);outline-offset:2px}
 .jump .rfb{position:static;flex:none;width:32px;height:32px;font-size:16px;box-shadow:none}
 .jump a svg,.jump .js{display:none}.rfb svg{display:block;width:18px;height:18px;margin:auto}.rfb .js{display:none}
-html{background:var(--pa)}html.leaving body{opacity:0;transition:opacity .16s ease-out}.chd{display:none}
+html{background:var(--pa)}
+.crate{touch-action:pan-y}.cell.zoom{position:relative;z-index:3;transform:scale(2.6);border-radius:3px;box-shadow:0 4px 10px rgba(0,0,0,.35),0 0 0 1px var(--pa);transition:transform .12s cubic-bezier(.3,1.4,.5,1)}
+.cmag{position:fixed;z-index:60;display:flex;align-items:center;gap:10px;max-width:min(300px,calc(100vw - 16px));padding:8px 14px 8px 8px;border-radius:14px;background:var(--in);color:var(--pa);box-shadow:0 10px 26px -8px rgba(0,0,0,.45);pointer-events:none}
+.cmag[hidden]{display:none}.cmag img,.cmag i{flex:none;width:48px;height:48px;border-radius:6px;object-fit:cover}.cmag i{display:grid;place-items:center;background:var(--co);color:#fff;font:700 13px var(--fb);font-style:normal}
+.cmag span{display:grid;min-width:0}.cmag b{font-size:14px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cmag small{font-size:12px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (prefers-reduced-motion:reduce){.cell.zoom{transition:none}}
+.twsvc{margin-top:16px}
+/* this week's cards: listen link as its own pill, rating buttons bigger and on their own row */
+.twc .twv{flex-direction:column;align-items:flex-start;gap:12px;margin-top:8px}
+.twc .go{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;background:color-mix(in srgb,var(--co) 10%,transparent);font-size:14px}
+.twc .go:hover{background:color-mix(in srgb,var(--co) 16%,transparent)}
+.twc .vt{gap:10px}.twc .vt button{width:50px;height:42px}.twc .vt svg{width:19px;height:19px}
+.npc{position:fixed;z-index:38;right:20px;bottom:20px;display:flex;align-items:center;gap:4px;max-width:min(360px,calc(100vw - 40px));padding:6px;border-radius:999px;background:color-mix(in srgb,var(--sh) 94%,transparent);border:1px solid var(--ru);box-shadow:0 10px 28px -10px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);animation:npin .35s cubic-bezier(.3,1.3,.5,1)}
+.npc[hidden]{display:none}
+@keyframes npin{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.npgo{display:flex;align-items:center;gap:10px;min-width:0;flex:1;padding:0 8px 0 0;border:0;background:none;color:var(--in);font:inherit;text-align:left;cursor:pointer}
+.npv{flex:none;width:36px;height:36px;border-radius:50%;background:repeating-radial-gradient(circle,#140e0a 0 1.5px,#2e221a 1.5px 3px) center/cover;box-shadow:inset 0 0 0 9px #1a130e,0 0 0 1px color-mix(in srgb,var(--in) 22%,transparent);animation:npspin 3s linear infinite}
+.npv[style*="url"]{box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.npv::after{content:"";display:block;width:8px;height:8px;margin:14px;border-radius:50%;background:var(--pa)}
+@keyframes npspin{to{rotate:360deg}}
+.npt{display:grid;min-width:0}.npt b,.npt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.npt b{font-size:14px;line-height:1.25}.npt small{font-size:12px;color:var(--mu)}
+.npx{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--in);color:var(--pa);display:grid;place-items:center;cursor:pointer}.npx svg{width:16px;height:16px;fill:currentColor}
+.npgo:focus-visible,.npx:focus-visible{outline:2px solid var(--co);outline-offset:2px;border-radius:999px}
+@media (max-width:640px){.npc{left:50%;right:auto;translate:-50% 0;width:max-content;max-width:calc(100vw - 48px)}body:not(.a2on) .npc{bottom:calc(max(12px,calc(env(safe-area-inset-bottom) - 18px)) + var(--jh,59px) + 10px)}body.a2on .npc{bottom:calc(var(--a2h,0px) + var(--jh,59px) + 20px)}
+body.npon .toast,body.npon.a2on .toast,body.npon:not(.a2on) .toast{bottom:calc(var(--jh,56px) + var(--a2h,0px) + 84px + env(safe-area-inset-bottom))!important}}
+@media (prefers-reduced-motion:reduce){.npc,.npv{animation:none}}html.leaving body{opacity:0;transition:opacity .16s ease-out}.chd{display:none}
 /* phones: once the big masthead scrolls away, the strip behind the clock grows into a simple bar that says The Crate (solid, no blur) */
 @media (max-width:640px){.chd{display:grid;place-items:center;position:fixed;left:0;right:0;top:0;z-index:39;height:calc(40px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);box-sizing:border-box;background:var(--pa);border-bottom:1px solid var(--ru);font-family:var(--fd);font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--in);opacity:0;pointer-events:none;transition:opacity .2s;cursor:pointer;-webkit-user-select:none;user-select:none}.chd.on{opacity:1;pointer-events:auto}
 [id^="s-"]{scroll-margin-top:calc(52px + env(safe-area-inset-top))!important}}[id^="s-"]{scroll-margin-top:64px}
@@ -281,7 +307,7 @@ h1{line-height:.95}h2{line-height:1.05}.twc a.ttl{letter-spacing:-.01em;font-var
 .rlive{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .rdeck.done{height:auto}
 .rdone{display:grid;justify-items:center;text-align:center;gap:6px;padding:20px 10px}.rdone img{height:150px;width:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}.rdone b{font-family:var(--fd);font-size:22px}.rdone span{color:var(--mu);max-width:34ch}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .rst{background:rgba(37,30,24,.85)}:root:not([data-theme=light]) .rst.ryes,:root:not([data-theme=light]) .rb.ryes{color:#6cc47d;border-color:#6cc47d}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .rst{background:rgba(37,30,24,.85)}:root:not([data-theme=light]) .rst.ryes,:root:not([data-theme=light]) .rb.ryes{color:#6cc47d;border-color:#6cc47d}}:root[data-theme=dark] .rst{background:rgba(37,30,24,.85)}:root[data-theme=dark] .rst.ryes,:root[data-theme=dark] .rb.ryes{color:#6cc47d;border-color:#6cc47d}
 
 .vt button[data-v="2"][aria-pressed=true]{background:#eeb03b;border-color:#d99a22;color:#2b211a}
 .vt button[data-v="2"].pop{animation:vtstar .5s cubic-bezier(.3,1.8,.5,1)}
@@ -292,7 +318,7 @@ h1{line-height:.95}h2{line-height:1.05}.twc a.ttl{letter-spacing:-.01em;font-var
 .rc.fv .rst.rfv{opacity:1}
 .wrapd .wst .cv.fv{border-color:#ffd36b;box-shadow:0 0 0 3px #ffd36b,0 6px 14px rgba(0,0,0,.35)}
 @media (max-width:520px){.vt{gap:4px}.vt button{width:29px}}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .rb.rfav,:root:not([data-theme=light]) .rst.rfv{color:#f0bd52}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .rb.rfav,:root:not([data-theme=light]) .rst.rfv{color:#f0bd52}}:root[data-theme=dark] .rb.rfav,:root[data-theme=dark] .rst.rfv{color:#f0bd52}
 .alldone .rbtns{display:none}
 
 /* Your taste */
@@ -365,7 +391,15 @@ h1{line-height:.95}h2{line-height:1.05}.twc a.ttl{letter-spacing:-.01em;font-var
 .lsrch input[type=search]{flex:1 1 260px;font:500 16px var(--fb);padding:10px 14px;border-radius:12px;border:1px solid var(--ru);background:var(--sh);color:var(--in)}
 .lliked{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mu)}.lcount{font-size:13px;color:var(--mu);font-style:italic;font-family:var(--fs)}
 body:has(.bkn) .toast{bottom:calc(250px + env(safe-area-inset-bottom))!important}
-.cred .rsetl{font-size:12px;opacity:.75;margin-top:6px}
+.cred{display:grid;justify-items:center;gap:12px;margin-bottom:18px}.cred p{margin:0}
+.seg{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}.seg .eyebrow{margin-right:2px}
+.seg button{display:inline-flex;align-items:center;gap:6px;font:600 13px var(--fb);letter-spacing:0;padding:6px 12px;border-radius:999px;border:1.5px solid var(--ru);background:var(--sh);color:var(--in);cursor:pointer}
+.seg button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.seg button[aria-pressed=true]{background:var(--in);border-color:var(--in);color:var(--pa)}.seg button:focus-visible{outline:2px solid var(--co);outline-offset:2px}
+.help{font-family:var(--fb);letter-spacing:0;font-size:13px}.help summary{cursor:pointer;list-style:none;color:var(--mu);text-decoration:underline;text-underline-offset:3px;padding:6px}
+.help summary::-webkit-details-marker{display:none}.help summary:focus-visible{outline:2px solid var(--co);outline-offset:2px;border-radius:4px}
+.help>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:baseline;text-align:left;max-width:360px;margin:8px auto 0;padding:12px 14px;border:1px solid var(--ru);border-radius:12px;background:var(--sh)}
+.help>div .wlink{font-weight:600;color:var(--cot);justify-self:start}.help>div span{color:var(--mu);font-size:12.5px;line-height:1.4}
 
 /* ↻ button: no text selection or callout on touch */
 .rfb{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -400,7 +434,7 @@ body:has(.bkn) .toast{bottom:calc(250px + env(safe-area-inset-bottom))!important
 <main id="main" class="main">
 <div class="holbar" id="holbar" hidden></div>
 <div class="mscel" id="mscel" hidden></div>
-<section class="section" id="s-week" aria-labelledby="twH"><div class="head"><h2 id="twH">This week's albums</h2><span class="eyebrow" id="twWhen"></span></div><div class="tw" id="tw"></div><div class="twb" id="twb"></div></section>
+<section class="section" id="s-week" aria-labelledby="twH"><div class="head"><h2 id="twH">This week's albums</h2><span class="eyebrow" id="twWhen"></span></div><div class="tw" id="tw"></div><div class="twb" id="twb"></div><div class="svc twsvc" role="group" aria-label="Listen on"><span class="eyebrow">Listen on</span><button type="button" data-svc="spotify" aria-pressed="true">Spotify</button><button type="button" data-svc="apple" aria-pressed="false">Apple Music</button></div></section>
 <section class="wrapd" id="wrapped" aria-labelledby="wrH" hidden></section>
 <section class="section" id="ahead" aria-labelledby="ahH" hidden>
 <div class="head"><h2 id="ahH">Coming up</h2><span class="eyebrow">Just for you · no spoilers</span></div>
@@ -512,7 +546,9 @@ body:has(.bkn) .toast{bottom:calc(250px + env(safe-area-inset-bottom))!important
 <div class="notes" id="notes"></div>
 </section>
 </main>
-<footer class="cred">Brought to you by <b>Nathan Schomburg</b> · <button type="button" class="wlink" id="howBtn">New here? How it works</button><br><button type="button" class="wlink rsetl" id="resetBtn">Page acting up? Reset it</button> · <button type="button" class="wlink" id="covBtn">Cover missing? Check covers</button></footer>
+<footer class="cred"><p>Brought to you by <b>Nathan Schomburg</b></p><button type="button" class="wlink" id="howBtn">New here? How it works</button>
+<div class="seg thm" role="group" aria-label="Light or dark look"><span class="eyebrow">Look</span><button type="button" data-thm="auto" aria-pressed="true">Auto</button><button type="button" data-thm="light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>Light</button><button type="button" data-thm="dark" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>Dark</button></div>
+<details class="help"><summary>Something not working?</summary><div><button type="button" class="wlink" id="resetBtn">Reset it</button><span>Clears the saved copy of the page. Your ticks and ratings stay.</span><button type="button" class="wlink" id="covBtn">Check covers</button><span>Finds album covers that won’t load on this phone.</span></div></details></footer>
 </div>
 <div class="upd" id="upd" role="status" hidden><span>New on the Crate</span><button type="button" id="updGo">Refresh</button></div>
 <div class="ptr" id="ptr" aria-hidden="true"><svg class="ptri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></div>
@@ -522,8 +558,14 @@ body:has(.bkn) .toast{bottom:calc(250px + env(safe-area-inset-bottom))!important
 <script type="application/json" id="rotData">{"rot":["Nathan","Devo","Neil","George Price","Bryan Bland","Jerry","Arianne","Noah","Murt","Peter","Eric Sanford","Curtis","Emmit","Genevieve","Cole","Maggie","Anissa","Eric R","Sara R","Justin S"],"next":6,"nextMonth":"2026-12","jan":"Nathan"}</script>
 <script>
 // if part of the page breaks, say so once with the fix, instead of the section just going missing
-(()=>{let shown=0;window.crateOops=()=>{if(shown++)return;const go=()=>setTimeout(()=>{const m="<b>Part of the page didn’t load.</b> Pull down to refresh. Still broken? Use “Reset it” at the very bottom.";try{toast(m,"side")}catch(e){const d=document.createElement("div");d.className="toast on";d.innerHTML=m;document.body.append(d);setTimeout(()=>d.remove(),7000)}},1200);document.readyState==="complete"?go():addEventListener("load",go)};
+(()=>{let shown=0;window.crateOops=()=>{if(shown++)return;const go=()=>setTimeout(()=>{const m="<b>Part of the page didn’t load.</b> Pull down to refresh. Still broken? Open \u201cSomething not working?\u201d at the very bottom and tap Reset it.";try{toast(m,"side")}catch(e){const d=document.createElement("div");d.className="toast on";d.innerHTML=m;document.body.append(d);setTimeout(()=>d.remove(),7000)}},1200);document.readyState==="complete"?go():addEventListener("load",go)};
 addEventListener("error",e=>{const f=(e.filename||"").split(/[?#]/)[0];if(e.target===window&&e.message!=="Script error."&&(!f||f===location.href.split(/[?#]/)[0]))crateOops()})})();
+// light / dark: Auto follows the phone; Light or Dark is remembered on this device
+(()=>{const btns=[...document.querySelectorAll(".thm button")],R=document.documentElement,mt=[...document.querySelectorAll('meta[name="theme-color"]')];
+const set=(t,save)=>{if(t==="light"||t==="dark"){R.dataset.theme=t;R.style.colorScheme=t}else{delete R.dataset.theme;R.style.colorScheme="";t="auto"}btns.forEach(b=>b.setAttribute("aria-pressed",b.dataset.thm===t));
+mt.forEach(m=>{const dk=/dark/.test(m.getAttribute("media")||"")||m.dataset.dk;m.dataset.dk=dk?"1":"";m.setAttribute("media",t==="auto"?`(prefers-color-scheme: ${dk?"dark":"light"})`:(t==="dark")===!!dk?"all":"not all")});
+if(save)try{t==="auto"?localStorage.removeItem("ac.theme"):localStorage.setItem("ac.theme",JSON.stringify(t))}catch(e){}};
+let cur="auto";try{cur=JSON.parse(localStorage.getItem("ac.theme"))||"auto"}catch(e){}set(cur);btns.forEach(b=>b.onclick=()=>set(b.dataset.thm,true))})();
 // offline copy: a service worker saves the page and its files on this device (see sw.js). ?reset removes it and everything it saved.
 (()=>{if(!("serviceWorker"in navigator)||!/^https:|^http:\/\/localhost/.test(location.href))return;
 // reset: drop the saved copy and reload fresh. Your crate (join week, ticks, ratings) is kept.
@@ -534,7 +576,7 @@ if(/[?&]reset\b/.test(location.search))return reset();
 addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))})();
 // after a refresh or reset, say which one happened
 addEventListener("load",()=>{let a=null;try{a=sessionStorage.getItem("ac.after");sessionStorage.removeItem("ac.after")}catch(e){}if(!a)return;
-const msg=a==="reset"?"<b>Fresh start.</b> The saved copy was cleared and the Crate reloaded from scratch. Your ticks and ratings are safe.":"<b>\u21bb Refreshed.</b> You\u2019re on the latest Crate. Still acting up? \u201cReset it\u201d is at the very bottom of the page.";
+const msg=a==="reset"?"<b>Fresh start.</b> The saved copy was cleared and the Crate reloaded from scratch. Your ticks and ratings are safe.":"<b>\u21bb Refreshed.</b> You\u2019re on the latest Crate. Still acting up? \u201cSomething not working?\u201d at the very bottom has a reset.";
 setTimeout(()=>{try{toast(msg,a==="reset"?"sit":undefined)}catch(e){const d=document.createElement("div");d.className="toast on";d.innerHTML=msg;document.body.append(d);setTimeout(()=>d.remove(),5000)}},400)});
 // fresh content: home-screen apps on iPhone have no reload button and can show a saved copy, so give them ways to refresh
 (()=>{const $=id=>document.getElementById(id),SA=matchMedia("(display-mode: standalone)").matches||navigator.standalone,me=[...document.scripts].find(x=>x.textContent.includes("const NEXT"+"=["))?.textContent||"";
@@ -650,7 +692,7 @@ const LINER={"Blonde":"Frank Ocean released Blonde on Aug. 20, 2016, one day aft
 const BONUS=[].map(row).filter(x=>x.w===NEXT[0].w);
 const $=id=>document.getElementById(id);
 const NOTES=[
-{v:"2.6",d:"Nov 30, 2026",items:["Missing album cover? Tap \u201cCover check\u201d at the bottom of the page to see which covers aren\u2019t loading and why, then copy the report for Nathan.","Covers that can\u2019t load now show the album\u2019s initials instead of a blank square.","If your phone can\u2019t save your progress (private browsing or a full phone), the Crate tells you and points you to your crate link.","If part of the page doesn\u2019t load, a note tells you how to fix it instead of the section just disappearing.","Reset now also looks up every album cover fresh.","Lost your ticks? The welcome card now offers to restore them from your crate link.","On iPhone, adding the Crate to your home screen keeps your progress: Safari clears a site\u2019s saved data after about a week away.","On phones, the section menu is now a floating tab bar near the bottom of the screen, with icons and short labels. The Turntable is still on the page, just not in the bar.","Your taste now lives in Stats, right under your numbers. Swipe only shows up when you have albums to rate.","On phones, \u201cThe Crate\u201d stays at the top once you scroll past the big title. Tap it to jump back to the top.","\u201cMissed some since you joined?\u201d and \u201cMove your crate\u201d now look like buttons, with an icon and an arrow.","Seen your Wrapped? Tap Hide to shrink it to a slim bar. Tap the bar to open it again."]},
+{v:"2.6",d:"Nov 30, 2026",items:["Missing album cover? Tap \u201cCover check\u201d at the bottom of the page to see which covers aren\u2019t loading and why, then copy the report for Nathan.","Covers that can\u2019t load now show the album\u2019s initials instead of a blank square.","If your phone can\u2019t save your progress (private browsing or a full phone), the Crate tells you and points you to your crate link.","If part of the page doesn\u2019t load, a note tells you how to fix it instead of the section just disappearing.","Reset now also looks up every album cover fresh.","Lost your ticks? The welcome card now offers to restore them from your crate link.","On iPhone, adding the Crate to your home screen keeps your progress: Safari clears a site\u2019s saved data after about a week away.","On phones, the section menu is now a floating tab bar near the bottom of the screen, with icons and short labels. The Turntable is still on the page, just not in the bar.","Your taste now lives in Stats, right under your numbers. Swipe only shows up when you have albums to rate.","On phones, \u201cThe Crate\u201d stays at the top once you scroll past the big title. Tap it to jump back to the top.","\u201cMissed some since you joined?\u201d and \u201cMove your crate\u201d now look like buttons, with an icon and an arrow.","Seen your Wrapped? Tap Hide to shrink it to a slim bar. Tap the bar to open it again.","When a preview is spinning on the turntable and you scroll away, a small player shows what\u2019s on. Tap it to go back, or pause it.","Pick Spotify or Apple Music right under this week\u2019s albums. Every Listen link follows your choice.","Bigger like, dislike and favorite buttons on this week\u2019s albums.","On phones, touch and slide across Every slot on the list to see each album under your finger.","Choose Auto, Light or Dark at the bottom of the page. Reset and Check covers now live under \u201cSomething not working?\u201d"]},
 {v:"2.5",d:"Nov 30, 2026",items:["Accessibility: stronger contrast on orange text, nothing smaller than 12px, bigger tap areas on the thumbs and star, keyboard-scrollable rows, and clearer structure for screen readers.","Easier on your battery: animations pause when they\u2019re off screen, and the turntable stops redrawing while you scroll past it.","The update check now just asks whether anything changed instead of downloading the page again.","With Reduce Motion on, nothing on the page animates. With Data Saver on (Android), the Crate skips optional extras like hours of music and genre lookups."]},
 ];
 const picks={Nathan:"Yumeno Garden",Devo:"Coming Home",Neil:"Petals for Armor","George Price":"E. 1999 Eternal","Bryan Bland":"Peripheral Vision",Jerry:"Abandoned Luncheonette"};
@@ -838,7 +880,7 @@ const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(90,t)
 else if(crk){cg.gain.setTargetAtTime(0,t,.15);crk.stop(t+.6);crk=null}}catch(e){}}
 function scratch(m){if(!ac||m<.5)return;try{const t=ac.currentTime,n=Math.floor(ac.sampleRate*.05),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n);
 const sN=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();sN.buffer=b;f.type="bandpass";f.frequency.value=500+Math.min(m,40)*90;f.Q.value=2.5;g.gain.value=Math.min(.6,m/25);sN.connect(f).connect(g).connect(ac.destination);sN.start(t)}catch(e){}}
-let armT=[];const lift=()=>{armT.forEach(clearTimeout);armT=[];live=false;play=false;setLab();arm.classList.add("up");arm.classList.remove("on");const f=arm.classList.contains("fast");armT.push(setTimeout(()=>arm.classList.remove("up"),f?750:2300),setTimeout(()=>arm.classList.remove("fast"),f?1500:0));arm.setAttribute("aria-pressed",false);arm.setAttribute("aria-label","Drop the needle");au.pause();vinyl(false);H("nowp","Drop the needle to spin something from the crate.");go()};
+let armT=[];const lift=()=>{armT.forEach(clearTimeout);armT=[];live=false;play=false;setLab();arm.classList.add("up");arm.classList.remove("on");const f=arm.classList.contains("fast");armT.push(setTimeout(()=>arm.classList.remove("up"),f?750:2300),setTimeout(()=>arm.classList.remove("fast"),f?1500:0));arm.setAttribute("aria-pressed",false);arm.setAttribute("aria-label","Drop the needle");au.pause();vinyl(false);window.npc&&(npc.hidden=true,document.body.classList.remove("npon"));H("nowp","Drop the needle to spin something from the crate.");go()};
 au.onended=()=>{live&&lift()};
 const SIL="data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==";let waitTap=null;
 // iPhones only allow sound that starts inside a tap, so prime the player on every touch of the deck
@@ -850,7 +892,16 @@ unlock(true);go();
 const pool=A.filter(x=>x.am&&ART[key(x)]),src=pool.length>1?pool:A.filter(x=>x.am),x=rick?{t:"Never Gonna Give You Up",a:"Rick Astley",y:1987,am:""}:src[Math.random()*src.length|0],spin=play=++spinN;rick||setLab(x);const landed=new Promise(r=>armT.push(setTimeout(()=>{if(play===spin){vinyl(true);r()}},rick?1000:3100)));
 const line=tr=>H("nowp",`Now spinning: ${tr&&!rick?`\u201c${esc(tr)}\u201d from `:""}<a class="tt" data-q="${esc(x.t+" "+x.a)}" data-am="${x.am||""}" target="_blank" rel="noopener">${esc(x.t)}</a> · ${esc(x.a)} · ${rick?"you just got Rickrolled":x.w?"week "+x.w:"April warm-up"}${tr?"":"<br><small>Cueing up\u2026</small>"}`)&&setSvc(store.get("ac.svc","spotify"));
 rick||line();
-Promise.all([rick?jsonp("https://itunes.apple.com/lookup?id=669771&entity=song&limit=200").then(d=>d.results.some(r=>/^never gonna give you up/i.test(r.trackName||"")&&r.previewUrl)?d:Promise.reject()).catch(()=>jsonp("https://itunes.apple.com/search?media=music&entity=song&country=US&limit=25&term="+encodeURIComponent("Rick Astley Never Gonna Give You Up"))).then(d=>{const r=d.results.filter(r=>r.previewUrl&&/rick astley/i.test(r.artistName||"")&&/^never gonna give you up/i.test(r.trackName||"")),t=r.find(r=>!/remix|mix\)|live|version/i.test(r.trackName+" "+r.collectionName))||r[0];if(!t)throw 0;x.am=String(t.collectionId);if(t.artworkUrl100)ART[key(x)]=big(t.artworkUrl100);play===spin&&setLab(x);return{results:[t]}}):jsonp("https://itunes.apple.com/lookup?entity=song&limit=60&id="+x.am),landed]).then(([d])=>{if(play!==spin)return;const ts=d.results.filter(r=>r.previewUrl);if(!ts.length)throw 0;const tr=ts[Math.random()*ts.length|0];au.src=tr.previewUrl;au.volume=.85;au.preservesPitch=au.webkitPreservesPitch=au.mozPreservesPitch=false;au.playbackRate=1;drg||(vel=Math.max(vel,200));const ok=()=>{live=play===spin;try{live&&cg&&cg.gain.setTargetAtTime(.09,ac.currentTime,.4)}catch(e){}line(tr.trackName)};return au.play().then(ok,e=>{if(!e||e.name!=="NotAllowedError")throw e;waitTap=()=>{waitTap=null;play===spin&&au.play().then(ok).catch(()=>{})};line();$("nowp").querySelector("small").textContent="Tap the record to hear it."})}).catch(()=>landed.then(()=>{if(play===spin){line();$("nowp").querySelector("small").textContent="No preview for this one, just the crackle."}}))};
+Promise.all([rick?jsonp("https://itunes.apple.com/lookup?id=669771&entity=song&limit=200").then(d=>d.results.some(r=>/^never gonna give you up/i.test(r.trackName||"")&&r.previewUrl)?d:Promise.reject()).catch(()=>jsonp("https://itunes.apple.com/search?media=music&entity=song&country=US&limit=25&term="+encodeURIComponent("Rick Astley Never Gonna Give You Up"))).then(d=>{const r=d.results.filter(r=>r.previewUrl&&/rick astley/i.test(r.artistName||"")&&/^never gonna give you up/i.test(r.trackName||"")),t=r.find(r=>!/remix|mix\)|live|version/i.test(r.trackName+" "+r.collectionName))||r[0];if(!t)throw 0;x.am=String(t.collectionId);if(t.artworkUrl100)ART[key(x)]=big(t.artworkUrl100);play===spin&&setLab(x);return{results:[t]}}):jsonp("https://itunes.apple.com/lookup?entity=song&limit=60&id="+x.am),landed]).then(([d])=>{if(play!==spin)return;const ts=d.results.filter(r=>r.previewUrl);if(!ts.length)throw 0;const tr=ts[Math.random()*ts.length|0];au.src=tr.previewUrl;au.volume=.85;au.preservesPitch=au.webkitPreservesPitch=au.mozPreservesPitch=false;au.playbackRate=1;drg||(vel=Math.max(vel,200));const ok=()=>{live=play===spin;try{live&&cg&&cg.gain.setTargetAtTime(.09,ac.currentTime,.4)}catch(e){}line(tr.trackName);live&&npSet(x,tr.trackName)};return au.play().then(ok,e=>{if(!e||e.name!=="NotAllowedError")throw e;waitTap=()=>{waitTap=null;play===spin&&au.play().then(ok).catch(()=>{})};line();$("nowp").querySelector("small").textContent="Tap the record to hear it."})}).catch(()=>landed.then(()=>{if(play===spin){line();$("nowp").querySelector("small").textContent="No preview for this one, just the crackle."}}))};
+// now playing: once a preview is spinning and you scroll away from the turntable, a small chip (above the tab bar on phones)
+// shows what's on, jumps back to the turntable, and can lift the needle from anywhere
+const npc=el("div");npc.className="npc";npc.id="npc";npc.hidden=true;npc.innerHTML='<button type="button" class="npgo" aria-label="Back to the turntable"><span class="npv" aria-hidden="true"></span><span class="npt"><b></b><small></small></span></button><button type="button" class="npx" aria-label="Lift the needle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2"/></svg></button>';document.body.append(npc);
+let npOn=false,spinVis=true;const npShow=()=>{const on=npOn&&live&&!spinVis;npc.hidden=!on;document.body.classList.toggle("npon",on)};
+function npSet(x,tr){npOn=true;npc.querySelector("b").textContent=tr||x.t;npc.querySelector("small").textContent=tr?`${x.t} · ${x.a}`:x.a;const u=ART[key(x)];npc.querySelector(".npv").style.backgroundImage=u?`url("${u}")`:"";npShow()}
+npc.querySelector(".npgo").onclick=()=>$("s-spin").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});
+npc.querySelector(".npx").onclick=()=>{npOn=false;play&&lift();npShow()};
+au.addEventListener("pause",npShow);au.addEventListener("ended",()=>{npOn=false;npShow()});
+if("IntersectionObserver"in window)new IntersectionObserver(es=>{spinVis=es[0].isIntersecting;npShow()},{threshold:.15}).observe($("s-spin"));
 </script>
 <script>
 // album birthdays: Apple Music release dates, used only when the year matches the album's original year
@@ -1162,6 +1213,18 @@ addEventListener("resize",()=>{lx=-1;pick()});addEventListener("load",pick);addE
 const lost=[];for(let w=1;w<lastWeek;w++)groups[w]||lost.push(w);
 $("lost").closest("p").hidden=!lost.length;
 if(lost.length)$("lost").textContent=lost.length>1?`Weeks ${lost.slice(0,-1).join(", ")} and ${lost.at(-1)} are`:`Week ${lost[0]} is`;
+</script>
+<script>
+// "Every slot on the list" on phones: touch and slide across the grid and a magnifier shows the album under your finger
+// (the square grows, a bubble above the finger shows the cover and title, and the readout below updates as usual)
+(()=>{const g=$("crate");if(!g)return;const mg=el("div");mg.className="cmag";mg.setAttribute("aria-hidden","true");mg.hidden=true;document.body.append(mg);let cur=null,on=false;
+const at=(x,y)=>{const c=document.elementFromPoint(x,y);return c&&c.classList.contains("cell")&&g.contains(c)?c:null};
+const show=(c,x,y)=>{if(c!==cur){cur&&cur.classList.remove("zoom");cur=c;if(c){c.classList.add("zoom");const l=c.getAttribute("aria-label");if(l){c.onclick&&c.onclick();const k=c.dataset.k,u=k&&ART[k],m=l.match(/^#(\d+) · (.*?) — (.*?) \((\d+)\)/);mg.innerHTML=`${u?`<img src="${u}" alt="">`:`<i>#${m?m[1]:""}</i>`}<span><b>${esc(m?m[2]:l)}</b><small>${m?`#${m[1]} · ${esc(m[3])}`:""}</small></span>`}else mg.innerHTML=`<span><b>#${[...g.children].indexOf(c)+1}</b><small>Not played yet</small></span>`}}
+mg.hidden=!c;if(c){const r=mg.getBoundingClientRect(),w=r.width||220;mg.style.left=Math.max(8,Math.min(innerWidth-w-8,x-w/2))+"px";mg.style.top=Math.max(8,y-(r.height||64)-44)+"px"}};
+const end=()=>{on=false;cur&&cur.classList.remove("zoom");cur=null;mg.hidden=true};
+g.addEventListener("pointerdown",e=>{if(e.pointerType!=="touch")return;on=true;show(at(e.clientX,e.clientY),e.clientX,e.clientY)},{passive:true});
+g.addEventListener("pointermove",e=>{if(on)show(at(e.clientX,e.clientY),e.clientX,e.clientY)},{passive:true});
+["pointerup","pointercancel","pointerleave"].forEach(t=>g.addEventListener(t,end));addEventListener("scroll",()=>on&&end(),{passive:true})})();
 </script>
 
 </body>

@@ -58,3 +58,4 @@ A scheduled Claude task runs every Monday morning. It picks and sends the albums
 - The page shows group progress only: no one's personal ratings or opinions.
 - Release notes, here and on the page, cover changes to how the site works, never album, people or data updates.
 - Visitors' own progress (join week, catch-up ticks, likes and dislikes, streaming service, Wrapped name) stays in their browser. Nothing is sent anywhere, and no one's likes are ever shown to anyone else.
+- `ac.theme` (localStorage): "light" or "dark" when someone picks a look in the footer; absent means Auto (follow the phone).
