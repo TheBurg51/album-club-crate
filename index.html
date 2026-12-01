@@ -66,8 +66,8 @@ nav.jump a[hidden]{display:none}
 nav.jump svg{display:block;width:22px;height:22px;margin:0}
 nav.jump .jl{display:none}nav.jump .js{display:block;white-space:nowrap}
 nav.jump a.on{background:none;border:0;color:var(--cot)}nav.jump a{position:relative;z-index:1;transition:color .25s}
-.jind{display:none}nav.jump .jind{display:block;position:absolute;left:0;top:4px;bottom:4px;width:0;border-radius:999px;background:color-mix(in srgb,var(--co) 11%,transparent);pointer-events:none;opacity:0}nav.jump .jind.ready{opacity:1;transition:transform .6s cubic-bezier(.25,1.25,.45,1),width .6s cubic-bezier(.25,1.25,.45,1),opacity .2s,scale .25s}nav.jump .jind.drag{transition:scale .25s,opacity .2s;scale:1.08;background:color-mix(in srgb,var(--co) 16%,transparent)}nav.jump a.hov{color:var(--cot)}nav.jump a.on:not(.hov){color:var(--cot)}nav.jump:has(.jind.drag) a.on:not(.hov){color:var(--mu)}nav.jump:has(.jind.drag) a:active{background:none}nav.jump{touch-action:pan-y}nav.jump a{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}nav.jump a.on svg{stroke-width:2.3}
-nav.jump a:active,nav.jump .rfb:active{background:color-mix(in srgb,var(--in) 8%,transparent)}}
+.jind{display:none}nav.jump .jind{display:block;position:absolute;left:0;top:4px;bottom:4px;width:0;border-radius:999px;background:color-mix(in srgb,var(--co) 11%,transparent);pointer-events:none;opacity:0}nav.jump .jind.ready{opacity:1;transition:translate .6s cubic-bezier(.25,1.25,.45,1),width .6s cubic-bezier(.25,1.25,.45,1),opacity .2s,scale .45s cubic-bezier(.3,1.6,.45,1),background .25s,box-shadow .25s}nav.jump .jind.press{transition:translate .32s cubic-bezier(.3,1.25,.5,1),width .32s cubic-bezier(.3,1.25,.5,1),opacity .2s,scale .45s cubic-bezier(.3,1.6,.45,1),background .25s,box-shadow .25s;scale:1.14 1.3;background:color-mix(in srgb,var(--co) 19%,transparent);box-shadow:0 8px 22px -6px rgba(0,0,0,.3),0 0 0 1px color-mix(in srgb,var(--co) 22%,transparent) inset}nav.jump .jind.drag{transition:scale .45s cubic-bezier(.3,1.6,.45,1),opacity .2s,background .25s,box-shadow .25s}nav.jump a.hov{color:var(--cot)}nav.jump a.on:not(.hov){color:var(--cot)}nav.jump:has(.jind.drag) a.on:not(.hov){color:var(--mu)}nav.jump:has(.jind.drag) a:active{background:none}nav.jump{touch-action:pan-y}nav.jump a{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}nav.jump a.on svg{stroke-width:2.3}
+}
 .more{justify-self:center;font:inherit;font-size:14px;font-weight:600;padding:9px 18px;border-radius:999px;border:1.5px solid var(--in);background:transparent;color:var(--in);cursor:pointer}.more:focus-visible{outline:2px solid var(--co);outline-offset:2px}
 .log:not(.all):not(.srch) .old{display:none}.log .nomatch{display:none!important}
 .tld{display:none}
@@ -313,7 +313,7 @@ h1{line-height:.95}h2{line-height:1.05}.twc a.ttl{letter-spacing:-.01em;font-var
 .welb{display:grid;gap:10px;justify-items:center}.welb .xb{width:100%;background:var(--co);color:#fff;border:0;padding:13px;border-radius:999px;font-weight:700;font-size:16px}
 .welb .wlink{color:var(--mu);font-size:14px}.welc>.welr{margin:-4px 0 16px 0;font-size:14px;color:var(--in)}.welr .wlink{display:inline;text-align:left;font:inherit;color:var(--cot);text-decoration:underline;text-underline-offset:3px}
 @media (min-width:700px){.wel{place-items:center}}
-@media (prefers-reduced-motion:reduce){.wel,.welc{animation:none}nav.jump .jind.ready{transition:opacity .2s}}
+@media (prefers-reduced-motion:reduce){.wel,.welc{animation:none}nav.jump .jind.ready{transition:opacity .2s}nav.jump .jind.press{scale:none}}
 
 /* nothing personal until you pick your join week */
 .nojoin .vt{display:none}
@@ -1103,16 +1103,17 @@ links.forEach(a=>a.addEventListener("click",()=>hold(a)));
 addEventListener("scroll",()=>{if(lock){clearTimeout(lockT);lockT=setTimeout(()=>{lock=null;pick()},180)}raf||(raf=requestAnimationFrame(pick))},{passive:true});
 // phones: a bubble under the lit tab that slides between tabs, and can be dragged along the bar like iOS
 const ind=el("span");ind.className="jind";ind.setAttribute("aria-hidden","true");nav.prepend(ind);let lx=-1,lw=-1;
-const place=(x,w)=>{ind.style.transform=`translateX(${x}px)`;ind.style.width=w+"px"};
+const place=(x,w)=>{ind.style.translate=`${x}px 0`;ind.style.width=w+"px"};
 const slide=()=>{if(!cur||!phone()||drag)return;const x=cur.offsetLeft,w=cur.offsetWidth;if(x===lx&&w===lw)return;lx=x;lw=w;place(x,w);if(!ind.classList.contains("ready"))requestAnimationFrame(()=>requestAnimationFrame(()=>ind.classList.add("ready")))};
 if(window.ResizeObserver){const ro=new ResizeObserver(()=>{lx=-1;slide()});links.forEach(l=>ro.observe(l))}new MutationObserver(()=>requestAnimationFrame(()=>{lx=-1;slide()})).observe(nav,{subtree:true,attributes:true,attributeFilter:["hidden"]});
 let drag=false,x0=0,down=false,hov=null,moved=false;const vis=()=>links.filter(l=>l.offsetParent),under=cx=>{const r=nav.getBoundingClientRect(),x=cx-r.left;return vis().find(l=>x>=l.offsetLeft&&x<l.offsetLeft+l.offsetWidth)||(x<0?vis()[0]:vis().at(-1))};
 links.forEach(l=>l.draggable=false);nav.addEventListener("dragstart",e=>e.preventDefault());
-nav.addEventListener("pointerdown",e=>{if(!phone()||e.button)return;down=true;moved=false;x0=e.clientX},{passive:true});
+let pt=0;const unpress=wait=>{clearTimeout(pt);pt=setTimeout(()=>{ind.classList.remove("press");if(!drag&&hov){hov.classList.remove("hov");hov=null}},wait)};
+nav.addEventListener("pointerdown",e=>{if(!phone()||e.button)return;down=true;moved=false;x0=e.clientX;clearTimeout(pt);ind.classList.add("press");const t=under(e.clientX);if(t){hov&&hov.classList.remove("hov");hov=t;t.classList.add("hov")}if(t&&t!==cur){lx=-1;place(t.offsetLeft,t.offsetWidth)}},{passive:true});
 nav.addEventListener("pointermove",e=>{if(!down||!cur)return;if(!drag){if(Math.abs(e.clientX-x0)<8)return;drag=moved=true;try{nav.setPointerCapture(e.pointerId)}catch(_){}ind.classList.add("drag")}
 const r=nav.getBoundingClientRect(),w=cur.offsetWidth,vs=vis(),min=vs[0].offsetLeft,max=vs.at(-1).offsetLeft+vs.at(-1).offsetWidth-w;place(Math.max(min,Math.min(max,e.clientX-r.left-w/2)),w);const h=under(e.clientX);if(h!==hov){hov&&hov.classList.remove("hov");hov=h;h&&h.classList.add("hov")}});
-const end=e=>{if(!down)return;down=false;if(!drag)return;drag=false;ind.classList.remove("drag");hov&&hov.classList.remove("hov");const t=under(e.clientX);hov=null;lx=-1;if(t){hold(t);const s=$(t.hash.slice(1));s&&s.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});history.replaceState(null,"",t.hash)}else slide()};
-nav.addEventListener("pointerup",end);nav.addEventListener("pointercancel",e=>{down=false;if(drag){drag=false;ind.classList.remove("drag");hov&&hov.classList.remove("hov");hov=null;lx=-1;slide()}});
+const end=e=>{if(!down)return;down=false;unpress(drag?0:140);if(!drag)return;drag=false;ind.classList.remove("drag");hov&&hov.classList.remove("hov");const t=under(e.clientX);hov=null;lx=-1;if(t){hold(t);const s=$(t.hash.slice(1));s&&s.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});history.replaceState(null,"",t.hash)}else slide()};
+nav.addEventListener("pointerup",end);nav.addEventListener("pointercancel",e=>{down=false;unpress(0);lx=-1;requestAnimationFrame(slide);if(drag){drag=false;ind.classList.remove("drag");hov&&hov.classList.remove("hov");hov=null;lx=-1;slide()}});
 nav.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
 addEventListener("resize",()=>{lx=-1;pick()});addEventListener("load",pick);pick()})();
 const lost=[];for(let w=1;w<lastWeek;w++)groups[w]||lost.push(w);
