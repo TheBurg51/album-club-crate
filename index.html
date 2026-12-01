@@ -67,7 +67,7 @@ html{background:var(--pa)}
 .cmag[hidden]{display:none}.cmag img,.cmag i{flex:none;width:48px;height:48px;border-radius:6px;object-fit:cover}.cmag i{display:grid;place-items:center;background:var(--co);color:#fff;font:700 13px var(--fb);font-style:normal}
 .cmag span{display:grid;min-width:0}.cmag b{font-size:14px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cmag small{font-size:12px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (prefers-reduced-motion:reduce){.cell.zoom{transition:none}}
-.twsvc{margin-top:16px}
+.twsvc{margin-top:16px}@media (max-width:640px){.twc{grid-template-columns:clamp(96px,33vw,150px) minmax(0,1fr)!important}}@media (max-width:360px){.twc{grid-template-columns:92px minmax(0,1fr)!important}.twc .vt{gap:8px}.twc .vt button{width:42px;height:40px}}
 /* this week's cards: listen link as its own pill, rating buttons bigger and on their own row */
 .twc .twv{flex-direction:column;align-items:flex-start;gap:12px;margin-top:8px}
 .twc .go{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;background:color-mix(in srgb,var(--co) 10%,transparent);font-size:14px}
@@ -535,7 +535,7 @@ body:has(.bkn) .toast{bottom:calc(250px + env(safe-area-inset-bottom))!important
 <p class="sub nowp" id="nowp">Drop the needle to spin something from the crate.</p>
 </section>
 <section class="section" id="s-log">
-<div class="head"><h2>The log</h2><div class="svc" role="group" aria-label="Open albums in"><span class="eyebrow">Open albums in</span><button type="button" data-svc="spotify" aria-pressed="true">Spotify</button><button type="button" data-svc="apple" aria-pressed="false">Apple Music</button></div></div>
+<div class="head"><h2>The log</h2></div>
 <div class="lsrch"><input type="search" id="logQ" placeholder="Search the log: album, artist, year, week…" aria-label="Search the log" autocomplete="off"><label class="lliked" id="logLikedL" hidden><input type="checkbox" id="logLiked"> Only ones I liked</label><span class="lcount" id="logCount" aria-live="polite"></span></div>
 <div class="log" id="log"></div>
 <button type="button" class="more" id="logMore" aria-expanded="false" hidden></button>
