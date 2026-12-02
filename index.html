@@ -354,19 +354,19 @@ h1{line-height:.95}h2{line-height:1.05}.twc a.ttl{letter-spacing:-.01em;font-var
 .hnk .holbar{background:linear-gradient(110deg,#173a7a,#2f5fb8 60%,#1f4d2c)}
 /* each holiday's colors: --hg for the greeting strip and the slim top bar, --hs for the bar's bottom stripe, --ht for text */
 .hol{--ht:#fff8ec}
-.hol-christmas{--hg:linear-gradient(110deg,#1f4d2c,#2f6b3a 55%,#7a1d17);--hs:repeating-linear-gradient(90deg,#d63a2f 0 12px,#2f8a4a 12px 24px,#eeb03b 24px 36px,#2f6fd6 36px 48px)}
-.hol-hanukkah{--hg:linear-gradient(110deg,#173a7a,#2f5fb8 60%,#1f4d2c);--hs:repeating-linear-gradient(90deg,#2f6fd6 0 14px,#c9d4e3 14px 28px,#eeb03b 28px 34px)}
-.hol-newyear{--hg:linear-gradient(110deg,#1d1846,#3a2d7a 55%,#9c7a24);--hs:linear-gradient(90deg,#eeb03b,#f7e2a1,#c9d4e3,#eeb03b)}
-.hol-stpat{--hg:linear-gradient(110deg,#174a29,#2f8a4a 55%,#b98a1e);--hs:repeating-linear-gradient(90deg,#2f8a4a 0 14px,#5fb86a 14px 28px,#eeb03b 28px 32px)}
-.hol-easter{--ht:#3b2a33;--hg:linear-gradient(110deg,#f6c6d8,#d3e8f5 55%,#f5e6a6);--hs:repeating-linear-gradient(90deg,#f2a7c3 0 12px,#a8d8f0 12px 24px,#f7e08a 24px 36px,#b9e3a8 36px 48px)}
-.hol-juneteenth{--hg:linear-gradient(110deg,#8e1f18,#2a2420 50%,#1f6b3a);--hs:linear-gradient(90deg,#c62f26 0 33%,#1a1410 33% 66%,#1f6b3a 66%)}
-.hol-july4{--hg:linear-gradient(110deg,#1b3f86,#2f5fb8 50%,#b32a22);--hs:repeating-linear-gradient(90deg,#c62f26 0 12px,#fff8ec 12px 24px,#2f5fb8 24px 36px)}
-.hol-halloween{--hg:linear-gradient(110deg,#17110e,#3d1f5c 55%,#d96a14);--hs:repeating-linear-gradient(90deg,#f07f1d 0 14px,#1a1410 14px 28px,#7b3fb8 28px 42px)}
-.hol-thanksgiving{--hg:linear-gradient(110deg,#5a2f14,#a8551f 55%,#c9902b);--hs:repeating-linear-gradient(90deg,#c4552a 0 12px,#e09a2b 12px 24px,#8a4b1f 24px 36px)}
-.hol .holbar{background:var(--hg);color:var(--ht)}
+.hol-christmas{--hc:#1d4a2b;--hg:linear-gradient(135deg,#1d4a2b,#265d37);--hs:#c9463b}
+.hol-hanukkah{--hc:#1c3d79;--hg:linear-gradient(135deg,#1c3d79,#264f96);--hs:#c9d4e3}
+.hol-newyear{--hc:#211b44;--hg:linear-gradient(135deg,#211b44,#2d255c);--hs:#d9b24a}
+.hol-stpat{--hc:#1c5031;--hg:linear-gradient(135deg,#1c5031,#246640);--hs:#d9b24a}
+.hol-juneteenth{--hc:#2a2420;--hg:linear-gradient(135deg,#2a2420,#3a322b);--hs:#c9463b}
+.hol-july4{--hc:#1b3a73;--hg:linear-gradient(135deg,#1b3a73,#23498c);--hs:#c9463b}
+.hol-halloween{--hc:#241a30;--hg:linear-gradient(135deg,#241a30,#31233f);--hs:#e8792a}
+.hol-thanksgiving{--hc:#57321a;--hg:linear-gradient(135deg,#57321a,#6b4122);--hs:#d9a24a}
+.hol-easter{--ht:#3b2a33;--hc:#f4e4ec;--hg:linear-gradient(135deg,#f4e4ec,#f7eef2);--hs:#e3a3bf}
+.hol .holbar{background:var(--hg);color:var(--ht);box-shadow:inset 4px 0 0 var(--hs),0 6px 16px -8px rgba(0,0,0,.4)}
 .hol-juneteenth .hbi{color:#eeb03b;font-size:28px}.hol-juneteenth .chd .chi{color:#eeb03b}
-@media (max-width:640px){html.hol .chd{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--hg);color:var(--ht);border-bottom:0}
-html.hol .chd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--hs)}
+@media (max-width:640px){html.hol .chd{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--hc);color:var(--ht);border-bottom:0}
+html.hol .chd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--hs)}
 .chd .chi{font-size:16px;line-height:1;font-family:system-ui,sans-serif}}
 .holbar p{margin:0;font-size:15px;line-height:1.4}.holbar b{font-family:var(--fd);font-size:18px}
 .hbi{font-size:30px;flex:none;line-height:1}.holbar .men{width:112px;height:auto}
