@@ -50,7 +50,7 @@ A scheduled Claude task runs every Monday morning. It picks and sends the albums
 - `?wrapped`: preview Club Wrapped outside December and January.
 - `?reset`: removes the saved offline copy and saved cover addresses on that device and reloads (checkmarks and ratings are kept), if the page ever seems stuck. In the home-screen app (no address bar), use "Page acting up? Reset it" at the bottom of the page.
 - `PIN` (in index.html): saved cover addresses by Apple Music ID. Pinned covers are used first, so the page only asks Apple for albums not pinned yet. The weekly update pins each new week's covers; the cover check report ends with a `PIN {...}` line of working addresses from that phone (`~` = `https://is1-ssl.mzstatic.com/image/thumb/`, add `/300x300bb.jpg`). The footer "Cover check" link shows which covers fail and why.
-- `?holiday`: preview December's holiday mode (snow and Rocco's Santa hat).
+- `?holiday` / `?holiday=YYYY-MM-DD`: preview the holiday look (plain `?holiday` shows mid-December). Holidays: Christmas, Hanukkah, New Year, St. Patrick's, Easter, Juneteenth, Fourth of July, Halloween, Thanksgiving; dates and windows are in `window.HOL` in index.html (Hanukkah dates come from hebcal.com and run through 2032).
 - `?ahead`: the organizer's passphrase-locked look at upcoming weeks. Nothing shows without the passphrase.
 
 ## Rules for changes
