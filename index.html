@@ -1187,7 +1187,7 @@ hd.addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-re
 const pick=()=>{raf=0;head();if(lock)return;let i=secAt();while(i>0&&!links[i].offsetParent)i--;setCur(links[i]);slide()};
 // tapping a tab: light it straight away and hold it while the page scrolls there, so the highlight doesn't walk through every section on the way
 const hold=a=>{lock=a;setCur(a);slide();clearTimeout(lockT);lockT=setTimeout(()=>{lock=null;pick()},1200)};
-links.forEach(a=>a.addEventListener("click",()=>hold(a)));
+links.forEach(a=>a.addEventListener("click",e=>{hold(a);const t=$(a.hash.slice(1));if(!t||e.defaultPrevented)return;e.preventDefault();t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});history.replaceState(history.state,"",a.hash)}));
 addEventListener("scroll",()=>{if(lock){clearTimeout(lockT);lockT=setTimeout(()=>{lock=null;pick()},180)}raf||(raf=requestAnimationFrame(pick))},{passive:true});
 // phones: a bubble under the lit tab that slides between tabs, and can be dragged along the bar like iOS
 const ind=el("span");ind.className="jind";ind.setAttribute("aria-hidden","true");nav.prepend(ind);let lx=-1,lw=-1;
