@@ -1195,7 +1195,7 @@ const place=(x,w)=>{ind.style.translate=`${x}px 0`;ind.style.width=w+"px"};
 const slide=()=>{if(!cur||!phone()||drag)return;const x=cur.offsetLeft,w=cur.offsetWidth;if(x===lx&&w===lw)return;lx=x;lw=w;place(x,w);if(!ind.classList.contains("ready"))requestAnimationFrame(()=>requestAnimationFrame(()=>ind.classList.add("ready")));else if(ind.classList.contains("press")){ind.classList.add("moving");clearTimeout(mvT);mvT=setTimeout(settle,down?720:360)}};let mvT=0;
 if(window.ResizeObserver){const ro=new ResizeObserver(()=>{lx=-1;slide()});links.forEach(l=>ro.observe(l))}new MutationObserver(()=>requestAnimationFrame(()=>{lx=-1;slide()})).observe(nav,{subtree:true,attributes:true,attributeFilter:["hidden"]});
 let drag=false,x0=0,down=false,hov=null,moved=false;const vis=()=>links.filter(l=>l.offsetParent),barX=cx=>{const r=nav.getBoundingClientRect();return (cx-r.left)*nav.offsetWidth/(r.width||1)-nav.clientLeft},under=cx=>{const x=barX(cx);return vis().find(l=>x>=l.offsetLeft&&x<l.offsetLeft+l.offsetWidth)||(x<0?vis()[0]:vis().at(-1))};
-links.forEach(l=>l.draggable=false);nav.addEventListener("dragstart",e=>e.preventDefault());
+links.forEach(l=>l.draggable=false);nav.addEventListener("dragstart",e=>e.preventDefault());nav.addEventListener("contextmenu",e=>{if(phone())e.preventDefault()});
 let pt=0;const settle=()=>{if(down||drag)return;clearTimeout(mvT);ind.classList.remove("press","moving");nav.classList.remove("pressing");if(hov){hov.classList.remove("hov");hov=null}lx=-1;slide();ind.classList.remove("moving")};
 const unpress=wait=>{clearTimeout(pt);pt=setTimeout(()=>{if(!ind.classList.contains("moving"))settle()},wait)};
 nav.addEventListener("pointerdown",e=>{if(!phone()||e.button)return;down=true;moved=false;x0=e.clientX;clearTimeout(pt);ind.classList.add("press");nav.classList.add("pressing");const t=under(e.clientX);if(t){hov&&hov.classList.remove("hov");hov=t;t.classList.add("hov")}if(t&&t!==cur){lx=-1;place(t.offsetLeft,t.offsetWidth)}},{passive:true});
@@ -1224,7 +1224,7 @@ mg.hidden=!c;if(c){const r=mg.getBoundingClientRect(),w=r.width||220;mg.style.le
 const end=()=>{on=false;cur&&cur.classList.remove("zoom");cur=null;mg.hidden=true};
 g.addEventListener("pointerdown",e=>{if(e.pointerType!=="touch")return;on=true;show(at(e.clientX,e.clientY),e.clientX,e.clientY)},{passive:true});
 g.addEventListener("pointermove",e=>{if(on)show(at(e.clientX,e.clientY),e.clientX,e.clientY)},{passive:true});
-["pointerup","pointercancel","pointerleave"].forEach(t=>g.addEventListener(t,end));addEventListener("scroll",()=>on&&end(),{passive:true})})();
+["pointerup","pointercancel","pointerleave"].forEach(t=>g.addEventListener(t,end));g.addEventListener("contextmenu",e=>{if(on)e.preventDefault()});addEventListener("scroll",()=>on&&end(),{passive:true})})();
 </script>
 
 </body>
