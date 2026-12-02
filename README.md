@@ -30,7 +30,7 @@ The Album of the Week Club's progress through Rolling Stone's 500 Greatest Album
 
 Everything is near the bottom of `index.html`:
 
-- `rotData`: the Show & Tell rotation, who's up next and their month. `jan` names the organizer, who takes every January; the rest of the rotation skips them.
+- `rotData`: the Show & Tell rotation. `rot` is the seniority order, `next` the index of the next person due, `nextDate` the Monday of the next Show & Tell week, and `twiceFrom` ("2027-01") the month Show & Tell goes to the 1st and 3rd Mondays (before it, 1st Monday only). `jan` names the organizer, who takes January's 1st-Monday slot; every other slot goes to the rotation, which skips them. The page shows the next 24 slots.
 - `R`: every album heard, one per line: `[week, "title", "artist", year, rank, "appleMusicId", "showTellPicker"]`.
   - `rank` is the 2023 list rank, or `-1` for an album that's not on the list.
   - `appleMusicId` must be a **US store** ID. It drives the cover, the Apple Music link and the turntable preview.
