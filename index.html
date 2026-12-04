@@ -1203,6 +1203,9 @@ addEventListener("appinstalled",()=>{bar.hidden=true;document.body.classList.rem
 paintArt();
 </script>
 <script>
+// no address bar in the home-screen app: tap the big "The Crate So Far" title 5 times quickly to open (or leave) ?ahead. The passphrase is still required.
+(()=>{const h=document.querySelector(".mast h1");if(!h)return;h.style.touchAction="manipulation";let n=0,t=0;h.addEventListener("click",()=>{const now=Date.now();n=now-t<800?n+1:1;t=now;if(n<5)return;n=0;
+const u=new URL(location.href);if(u.searchParams.has("ahead"))u.searchParams.delete("ahead");else u.searchParams.set("ahead","");location.replace(u.pathname+(u.search.replace(/ahead=(?=&|$)/,"ahead"))+u.hash)})})();
 // secret "Coming up" section: open the site with ?ahead. Upcoming weeks live encrypted in ahead.json; only the passphrase unlocks them.
 (()=>{if(!/[?&]ahead\b/.test(location.search))return;const sec=$("ahead"),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));sec.hidden=false;
 async function unlock(pass,quiet){try{const r=await fetch("ahead.json",{cache:"no-store"});if(!r.ok)throw"none";const d=await r.json(),te=new TextEncoder(),base=await crypto.subtle.importKey("raw",te.encode(pass),"PBKDF2",false,["deriveKey"]),k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(d.salt),iterations:d.iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]),pt=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(d.iv)},k,b64(d.ct))));store.set("ac.ahead",pass);show(pt)}
