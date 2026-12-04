@@ -22,7 +22,7 @@ The Album of the Week Club's progress through Rolling Stone's 500 Greatest Album
 | `tools/fonts/` | Fonts used to render the preview image. |
 | `img/wood.jpg`, `img/rocco.png`, `img/rocco-*.webp` | The turntable's walnut wood grain, Rocco on the default record label, and the Rocco stickers for cheers and milestones. |
 | `manifest.webmanifest`, `icons/` | App name and icons for Add to Home Screen. |
-| `list.json` | The full Rolling Stone 500 (2023): `[rank, album, artist, year]`, with corrected names. Feeds Still to hear. |
+| `list.json` | The full Rolling Stone 500 (2023): `[rank, album, artist, year]`, with corrected names. Feeds The whole list. |
 | `ahead.json` | Upcoming weeks, encrypted (AES-GCM, passphrase-derived key). Unreadable without the passphrase. |
 | `tools/ahead.cjs` | Rebuilds `ahead.json`: `AHEAD_PASS='…' node tools/ahead.cjs < upcoming.json`. Never commit `upcoming.json`. |
 | `CHANGELOG.md` | Every version of the site and what changed. |
