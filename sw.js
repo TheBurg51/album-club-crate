@@ -36,7 +36,7 @@ self.addEventListener('fetch', e => {
   }
 
   // the site's own fonts, pictures and icons: saved copy right away, refreshed in the background
-  if (u.origin === location.origin && /\/(fonts|img|icons)\/|manifest\.webmanifest$/.test(u.pathname)) {
+  if (u.origin === location.origin && /\/(fonts|img|icons)\/|manifest\.webmanifest$|list\.json$/.test(u.pathname)) {
     e.respondWith(caches.match(r).then(hit => {
       const net = fetch(r).then(res => { if (res.ok) put(V, r, res.clone()); return res; }).catch(() => hit);
       return hit || net;
