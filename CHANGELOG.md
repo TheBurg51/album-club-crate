@@ -12,7 +12,7 @@ The site's own Release notes section shows only the two most recent versions, bo
   - List position, release year, fun facts and milestones sit in a "More stats" drop-down (`#moreStats`, class `mstats`).
   - This week's liner note moved out of the cards and into the album sheet as a "Liner note" card at the top.
   - The log has a "The log / All 500" switch (`.lgsw`); All 500 swaps the whole list into the same spot, and the separate section is gone. The heading and count follow the switch.
-  - Log ratings: on phones the thumbs and star sit under the title at 44×36px; elsewhere they get a bigger invisible tap area.
+  - Log rows on phones: the thumbs and star moved into the album sheet (a "Your rating" row under the artist, 58×46px buttons). The row's right side shows your rating as a small icon (green thumb, grey thumb down, gold star; CSS `:has` on the hidden buttons) and a chevron, and the whole row opens the sheet. Wider screens keep the inline buttons with a bigger invisible tap area.
   - Fun facts and Show & Tell picks get page dots on phones, and the Show & Tell row shows a sliver of the next card.
   - On touch screens the grid's readout says "Touch and slide across the grid to see each album."
   - Desktop: Share sits beside the % sticker instead of on top of it, This week's covers are bigger, and the add-to-home-screen bar only shows on phones and tablets.
