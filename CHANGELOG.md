@@ -6,7 +6,7 @@ The site's own Release notes section shows only the two most recent versions, bo
 
 ## v2.7 · Dec 6, 2026
 
-- **Prime (Amazon Music):** a fifth Listen on choice (`ac.svc` = `"amz"`), labeled "Prime" on the switch and "Listen on Amazon Music" on the album buttons. Links are Amazon Music searches (`music.amazon.com/search/Album Artist`), which open the Amazon Music app on phones that have it. On phones the five choices sit in an even five-column row under the "Listen on" label.
+- **Amazon Music:** a fifth Listen on choice (`ac.svc` = `"amz"`), labeled "Amazon" on the switch and "Listen on Amazon Music" on the album buttons. Links are Amazon Music searches (`music.amazon.com/search/Album Artist`), which open the Amazon Music app on phones that have it. On phones the five choices sit in an even five-column row under the "Listen on" label.
 - **YouTube:** a fourth Listen on choice (`ac.svc` = `"ytm"`), labeled "YouTube" everywhere; Apple Music is now labeled "Apple" to match (Spotify, Apple, TIDAL, YouTube). The Listen buttons on the albums use the full names: "Listen on Apple Music" and "Listen on YouTube Music". Every Listen link becomes a YouTube Music search (`music.youtube.com/search?q=Album Artist`), which opens the YouTube Music app on phones that have it. On phones the "Listen on" label sits on its own line above the switch so all four fit on one row.
 - **UI/UX pass (shorter page):** the phone page went from about 10,500px to 8,000px tall for a member.
   - Your crate moved up to sit right under This week's albums; Wrapped and the Show & Tell card follow it.
