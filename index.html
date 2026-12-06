@@ -509,7 +509,7 @@ body:has(.bkn) .toast{bottom:calc(250px + env(safe-area-inset-bottom))!important
 <main id="main" class="main">
 <div class="holbar" id="holbar" hidden></div>
 <div class="mscel" id="mscel" hidden></div>
-<section class="section" id="s-week" aria-labelledby="twH"><div class="head"><h2 id="twH">This week's albums</h2><span class="eyebrow" id="twWhen"></span></div><div class="svc twsvc" role="group" aria-label="Listen on"><span class="eyebrow">Listen on</span><button type="button" data-svc="spotify" aria-pressed="true">Spotify</button><button type="button" data-svc="apple" aria-pressed="false">Apple Music</button><button type="button" data-svc="tidal" aria-pressed="false">TIDAL</button><button type="button" data-svc="ytm" aria-pressed="false">YouTube</button></div><div class="tw" id="tw"></div><div class="twb" id="twb"></div></section>
+<section class="section" id="s-week" aria-labelledby="twH"><div class="head"><h2 id="twH">This week's albums</h2><span class="eyebrow" id="twWhen"></span></div><div class="svc twsvc" role="group" aria-label="Listen on"><span class="eyebrow">Listen on</span><button type="button" data-svc="spotify" aria-pressed="true">Spotify</button><button type="button" data-svc="apple" aria-pressed="false">Apple</button><button type="button" data-svc="tidal" aria-pressed="false">TIDAL</button><button type="button" data-svc="ytm" aria-pressed="false">YouTube</button></div><div class="tw" id="tw"></div><div class="twb" id="twb"></div></section>
 <section class="panel mine" id="s-crate" aria-labelledby="mineH">
 <div class="mine-top">
 <h2 id="mineH">Your crate</h2>
@@ -829,7 +829,7 @@ H("tw",NEXT.map(twCard).join(""));
 H("twb",BONUS.length?`<p class="twbh"><b>${tag(BONUS[0])}</b> One extra for the holiday, on top of this week's two.</p><div class="tw">${BONUS.map(twCard).join("")}</div>`:"");
 H("notes",NOTES.map((n,i)=>{const r=`<div class="rel"><div class="v"><b>v${n.v}</b>${n.d}</div><ul>${n.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`;return i?`<details class="relx"><summary>Earlier: v${n.v} \u00b7 ${n.d}</summary>${r}</details>`:r}).join(""));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){window.crateNoSave&&crateNoSave()}}};
-const SVC={spotify:"Spotify",apple:"Apple Music",tidal:"TIDAL",ytm:"YouTube"},sb=Q(".svc button");
+const SVC={spotify:"Spotify",apple:"Apple",tidal:"TIDAL",ytm:"YouTube"},sb=Q(".svc button");
 function setSvc(s){SVC[s]||(s="spotify");store.set("ac.svc",s);sb.forEach(b=>b.setAttribute("aria-pressed",b.dataset.svc==s));Q("a.tt").forEach(a=>{const m=a.dataset.am,q=encodeURIComponent(a.dataset.q);a.href=s=="apple"?(m?"https://music.apple.com/us/album/"+m:"https://www.google.com/search?q=site%3Amusic.apple.com%2Fus%2Falbum+"+q):s=="tidal"?"https://listen.tidal.com/search?q="+q:s=="ytm"?"https://music.youtube.com/search?q="+q:"https://open.spotify.com/search/"+q;a.title="Find on "+SVC[s]});Q("a.go").forEach(a=>a.textContent="Listen on "+SVC[s]+" \u2197")}
 sb.forEach(b=>b.onclick=()=>setSvc(b.dataset.svc));setSvc(store.get("ac.svc","spotify"));
 const sel=$("joinSel"),NW=NEXT[0].w;

@@ -6,7 +6,7 @@ The site's own Release notes section shows only the two most recent versions, bo
 
 ## v2.7 · Dec 6, 2026
 
-- **YouTube:** a fourth Listen on choice (`ac.svc` = `"ytm"`), labeled "YouTube" everywhere. Every Listen link becomes a YouTube Music search (`music.youtube.com/search?q=Album Artist`), which opens the YouTube Music app on phones that have it. On phones the "Listen on" label sits on its own line above the switch so all four fit on one row.
+- **YouTube:** a fourth Listen on choice (`ac.svc` = `"ytm"`), labeled "YouTube" everywhere; Apple Music is now labeled "Apple" to match (Spotify, Apple, TIDAL, YouTube). Every Listen link becomes a YouTube Music search (`music.youtube.com/search?q=Album Artist`), which opens the YouTube Music app on phones that have it. On phones the "Listen on" label sits on its own line above the switch so all four fit on one row.
 - **UI/UX pass (shorter page):** the phone page went from about 10,500px to 8,000px tall for a member.
   - Your crate moved up to sit right under This week's albums; Wrapped and the Show & Tell card follow it.
   - Wrapped folds into its slim bar on later visits once you've seen it (`ac.wrseen`); "Show" opens it for that visit only (sessionStorage `ac.wrnow`). Hide still works as before.
