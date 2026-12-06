@@ -17,8 +17,8 @@ The Album of the Week Club's progress through Rolling Stone's 500 Greatest Album
 | `sw.js` | Service worker: saves the page and its files on the visitor's device for instant repeat visits and offline use. Network first for the page itself. Album covers are left to the browser's own cache (routing them through the worker left a cover blank in the iPhone home-screen app). Bump `V` in it if you ever need everyone to drop their saved files. |
 | `fonts/` | The page's fonts (Fraunces, Instrument Sans), trimmed woff2 files. |
 | `tools/check.cjs` | Syntax-checks every script block in `index.html`: `node tools/check.cjs`. Run it after any edit. |
-| `preview.png` | The image shown when the link is shared in a chat. |
-| `tools/preview.cjs` | Rebuilds `preview.png` and the preview text from the page's data. Run `node tools/preview.cjs` from the repo root (needs Playwright). Run it by hand when you want a fresh image; the weekly task no longer does. |
+| `preview.png` | The image shown when the link is shared in a chat. It's evergreen (no weekly albums, counts or dates), so it doesn't need updating. |
+| `tools/preview.cjs` | Builds the evergreen `preview.png` and sets the link-preview text. Run `node tools/preview.cjs` from the repo root (needs Playwright) only when the design changes; bump `VERSION` in it so chat apps fetch the new image. |
 | `tools/fonts/` | Fonts used to render the preview image. |
 | `img/wood.jpg`, `img/rocco.png`, `img/rocco-*.webp` | The turntable's walnut wood grain, Rocco on the default record label, and the Rocco stickers for cheers and milestones. |
 | `manifest.webmanifest`, `icons/` | App name and icons for Add to Home Screen. |
