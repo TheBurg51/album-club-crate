@@ -5,13 +5,13 @@
 <script>try{const t=JSON.parse(localStorage.getItem("ac.theme"));if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t}}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Album Club Crate</title>
-<meta name="description" content="69 albums heard · 12.0% of the Rolling Stone 500 · Up next: Blonde and Off the Wall">
+<meta name="description" content="71 albums heard · 12.4% of the Rolling Stone 500 · Up next: Conditions and Funeral">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Album Club Crate">
 <meta property="og:title" content="The Crate So Far · Album of the Week Club">
-<meta property="og:description" content="69 albums heard · 12.0% of the Rolling Stone 500 · Up next: Blonde and Off the Wall">
+<meta property="og:description" content="71 albums heard · 12.4% of the Rolling Stone 500 · Up next: Conditions and Funeral">
 <meta property="og:url" content="https://theburg51.github.io/album-club-crate/">
-<meta property="og:image" content="https://theburg51.github.io/album-club-crate/preview.png?v=31">
+<meta property="og:image" content="https://theburg51.github.io/album-club-crate/preview.png?v=32">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Album Club progress: the Rolling Stone 500 grid with the albums we've heard lit up">
@@ -643,7 +643,7 @@ body:has(.bkn) .toast{bottom:calc(250px + env(safe-area-inset-bottom))!important
 <button type="button" class="rfb" id="rfb" aria-label="Refresh the page" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg><span class="js">Refresh</span></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="a2b" id="a2b" role="region" aria-label="Add to home screen" hidden><img src="icons/icon-192.png?v=5" alt="" width="30" height="30"><button type="button" class="a2h" id="a2h" aria-expanded="false"><b>Add the Crate to your home screen</b><span>How</span></button><button type="button" class="a2i" id="a2i" hidden>Install</button><div class="a2x" id="a2t" hidden></div></div>
-<script type="application/json" id="rotData">{"rot":["Nathan","Devo","Neil","George Price","Bryan Bland","Jerry","Arianne","Noah","Murt","Peter","Eric Sanford","Curtis","Emmit","Genevieve","Cole","Maggie","Anissa","Eric R","Sara R","Justin S","David M","Rob K"],"next":6,"nextDate":"2026-12-07","twiceFrom":"2026-12","jan":"Nathan","orgMonths":[1,6]}</script>
+<script type="application/json" id="rotData">{"rot":["Nathan","Devo","Neil","George Price","Bryan Bland","Jerry","Arianne","Noah","Murt","Peter","Eric Sanford","Curtis","Emmit","Genevieve","Cole","Maggie","Anissa","Eric R","Sara R","Justin S","David M","Rob K"],"next":7,"nextDate":"2026-12-21","twiceFrom":"2026-12","jan":"Nathan","orgMonths":[1,6]}</script>
 <script>
 // if part of the page breaks, say so once with the fix, instead of the section just going missing
 (()=>{let shown=0;window.crateOops=()=>{if(shown++)return;const go=()=>setTimeout(()=>{const m="<b>Part of the page didn’t load.</b> Pull down to refresh. Still broken? Open \u201cSomething not working?\u201d at the very bottom and tap Reset it.";try{toast(m,"side")}catch(e){const d=document.createElement("div");d.className="toast on";d.innerHTML=m;document.body.append(d);setTimeout(()=>d.remove(),7000)}},1200);document.readyState==="complete"?go():addEventListener("load",go)};
@@ -775,19 +775,21 @@ const R=[
 [29,"Dirty Mind","Prince",1980,326,"1544296643"],
 [30,"The Idler Wheel...","Fiona Apple",2012,213,"1462213924"],
 [30,"DAMN.","Kendrick Lamar",2017,175,"1440881047"],
-[30,"Harvest","Neil Young",1972,72,"1015739190","","Thanksgiving"]
+[30,"Harvest","Neil Young",1972,72,"1015739190","","Thanksgiving"],
+[31,"Blonde","Frank Ocean",2016,79,"1146195596"],
+[31,"Off the Wall","Michael Jackson",1979,36,"186166282"]
 ];
 const row=([w,t,a,y,r,am,st,hol])=>({w,t,a,y,r:r>0?r:undefined,off:r<0,am,st:st||undefined,hol}), A=R.map(row);
-const NEXT=[[31,"Blonde","Frank Ocean",2016,79,"1146195596"],[31,"Off the Wall","Michael Jackson",1979,36,"186166282"]].map(row);
+const NEXT=[[32,"Conditions","The Temper Trap",2009,-1,"1771693599","Arianne"],[32,"Funeral","Arcade Fire",2004,500,"1249417623"]].map(row);
 // one fun fact per album on This week's cards, keyed by title. Facts only, never opinions; replaced every Sunday.
-const LINER={"Blonde":"Frank Ocean released Blonde on Aug. 20, 2016, one day after Endless, a visual album that finished off his Def Jam deal. That let Blonde come out on his own label, Boys Don't Cry.","Off the Wall":"Michael Jackson's first album with producer Quincy Jones. The two met while making the movie musical The Wiz in 1978."};
+const LINER={"Conditions":"Producer Jim Abbiss (Arctic Monkeys, Adele) finished it with the band in London in March 2009. That summer, “Sweet Disposition” landed in the trailer and soundtrack of (500) Days of Summer.","Funeral":"Named for the deaths of several band members’ relatives while it was made, including Win and Will Butler’s grandfather, bandleader Alvino Rey. It cost about $10,000 to make."};
 // holiday bonus albums for this week, on top of the regular two: same format as R plus the holiday as the 8th item
 const BONUS=[].map(row).filter(x=>x.w===NEXT[0].w);
 const $=id=>document.getElementById(id);
 const NOTES=[{v:"2.7",d:"Dec 6, 2026",items:["A shorter page: Your crate now sits right under this week\u2019s albums, Wrapped folds into a slim bar after you\u2019ve seen it, and the deeper stats live under More stats.", "Tap any album\u2019s cover or title for its details: the vibe, what to pair it with, why it matters and who it influenced. Swipe down to close, tap the cover to zoom.", "\ud83c\udfb2 Pick one for me opens the album\u2019s details, with Mark as heard and Pick another right there.", "All 500: switch the log to the full list, with the ones we\u2019ve played checked off. Search it, or hide what we\u2019ve heard.", "Turntable: scratch the record with the needle up, songs fade out at the end, and it no longer stops your Spotify.", "YouTube and Amazon join the Listen on switch. Rate albums right in their details. The log shows your rating at a glance. Plus a Share button, links to Rolling Stone\u2019s list, and holiday looks with a Hanukkah menorah and a 12-day Christmas tree."]},
 {v:"2.6",d:"Nov 30, 2026",items:["On phones: a tab bar at the bottom, and \u201cThe Crate\u201d stays at the top as you scroll.","Pick Spotify, Apple Music or TIDAL above this week\u2019s albums. Every Listen link follows it.","Bigger rating buttons, an Auto/Light/Dark switch, and a Wrapped you can hide.","Slide your finger across Every slot on the list to see each album.","Missing covers show the album\u2019s initials, and Cover check at the bottom shows why.","Safer progress: a warning if your phone can\u2019t save, and restore from your crate link."]}
 ];
-const picks={Nathan:"Yumeno Garden",Devo:"Coming Home",Neil:"Petals for Armor","George Price":"E. 1999 Eternal","Bryan Bland":"Peripheral Vision",Jerry:"Abandoned Luncheonette"};
+const picks={Nathan:"Yumeno Garden",Devo:"Coming Home",Neil:"Petals for Armor","George Price":"E. 1999 Eternal","Bryan Bland":"Peripheral Vision",Jerry:"Abandoned Luncheonette",Arianne:"Conditions"};
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;"),Q=s=>document.querySelectorAll(s),H=(i,h)=>$(i).innerHTML=h,LF=a=>new Intl.ListFormat("en").format(a),MY={month:"long",year:"numeric"},N=A.length;
 const lastWeek=Math.max(...A.map(x=>x.w)),L=A.filter(x=>!x.off),snt=A.filter(x=>x.st),weeks=new Set(A.filter(x=>x.w).map(x=>x.w)).size;
 const RD=JSON.parse($("rotData").textContent),ROT=RD.rot,NI=RD.next,ORG=RD.jan||null,ORGM=(RD.orgMonths||[1]).map(n=>n-1),
@@ -802,7 +804,7 @@ $("sntWhen").textContent="Show & Tell · up next · "+fmtD(SCH[0]?SCH[0].d:STD,t
 $("sntH").textContent=NOWP+"'s pick";
 const SCHV=(()=>{const f=SCH[0];if(!f||f.d.getDate()<=7||!twice(f.d.getFullYear(),f.d.getMonth()))return SCH.map(x=>({...x}));const y=f.d.getFullYear(),m=f.d.getMonth();let k=(NI-1+ROT.length)%ROT.length;if(ROT[k]===ORG)k=(k-1+ROT.length)%ROT.length;return[{p:ORG&&ORGM.includes(m)?ORG:ROT[k],d:nthMon(y,m,1),past:1},...SCH.slice(0,23)]})();
 H("rot",SCHV.map(({p,d,past},i)=>past?`<li class="done"><span class="when">${fmtD(d,true)}</span><span class="who">${esc(p)}</span></li>`:`<li class="${SCHV[0].past?i===1?"now":"":i?"":"now"}"><span class="when">${(SCHV[0].past?i===1:i===0)?"Up next · "+fmtD(d,true):fmtD(d,d.getMonth()===0&&d.getDate()<=7)}</span><span class="who">${esc(p)}${p===ORG?" <small>organizer</small>":""}</span></li>`).join(""));
-const ranked=L.filter(x=>x.r),wkStart=w=>new Date(2026,4,7*w-(w>=32?4:3)),FIN=(()=>{let left=500-L.length,w=NEXT[0].w;left-=NEXT.filter(x=>!x.off).length;while(left>0){w++;const ws=wkStart(w),dt=ws.getDate();left-=dt<=7||dt>=15&&dt<=21&&twice(ws.getFullYear(),ws.getMonth())?1:2}return w})(),fD=wkStart(FIN);
+const ranked=L.filter(x=>x.r),wkStart=w=>new Date(2026,4,7*w-(w>=32?4:3)),FIN=(()=>{let left=500-L.length,w=NEXT[0].w;left-=NEXT.filter(x=>!x.off).length;while(left>0){w++;const w0=wkStart(w),ws=new Date(w0.getFullYear(),w0.getMonth(),w0.getDate()+(w0.getDay()===0?1:0)),dt=ws.getDate();left-=dt<=7||dt>=15&&dt<=21&&twice(ws.getFullYear(),ws.getMonth())?1:2}return w})(),fD=wkStart(FIN);
 const byR=new Map(ranked.map(x=>[x.r,x])),nR=new Map([...NEXT,...BONUS].map(x=>[x.r,x])),cellOf=new Map(),el=t=>document.createElement(t);
 let ART={},SRC={},REL={};try{ART=JSON.parse(localStorage.getItem("ac.art2"))||{};SRC=JSON.parse(localStorage.getItem("ac.src"))||{};REL=JSON.parse(localStorage.getItem("ac.rel"))||{}}catch(e){}
 const key=x=>x.t+"|"+x.a+"|"+(x.am||""),btn=(c,s,o,k)=>{const b=el("button");b.type="button";b.className=c;if(k)b.dataset.k=k;s?(b.setAttribute("aria-label",s),b.onclick=b.onmouseenter=b.onfocus=()=>{o.textContent=s;const u=k&&ART[k];u&&o.insertAdjacentHTML("afterbegin",`<img src="${u}" alt="">`)}):(b.tabIndex=-1,b.setAttribute("aria-hidden","true"));return b};
@@ -823,7 +825,7 @@ if(m!==lastM){h+=`<div class="lm${old}"><span>${m}</span></div>`;lastM=m}
 const end=new Date(st);end.setDate(st.getDate()+6);
 h+=`<article class="lwk${old}${sw?" lsw":""}"><header class="lwh"><b>${w?"Week "+w:"Warm-up"}</b><span>${w?fmt(st)+"–"+(end.getMonth()===st.getMonth()?end.getDate():fmt(end)):"before Week 1"}</span>${sw?'<em class="swt">Show &amp; Tell</em>':""}</header><div class="lwa">${groups[w].map(la).join("")}</div></article>`});
 H("log",h)}{const n=Object.keys(groups).length,lb=$("logMore");lb.hidden=n<=4;lb.textContent=`Show all ${n} weeks`;lb.onclick=()=>{const all=$("log").classList.toggle("all");lb.textContent=all?"Show fewer weeks":`Show all ${n} weeks`;lb.setAttribute("aria-expanded",all);all||$("s-log").scrollIntoView()}}
-$("twWhen").textContent=`Week ${NEXT[0].w} · from ${new Date(2026,4,7*NEXT[0].w-3).toLocaleDateString("en-US",{month:"short",day:"numeric"})}`;
+$("twWhen").textContent=`Week ${NEXT[0].w} · from ${wkStart(NEXT[0].w).toLocaleDateString("en-US",{month:"short",day:"numeric"})}`;
 const twCard=x=>{const q=`data-q="${esc(x.t+" "+x.a)}" data-am="${x.am||""}" target="_blank" rel="noopener"`;return`<div class="twc" data-n="${esc(x.t+"|"+x.a)}"><a class="tt cvl" ${q} aria-hidden="true" tabindex="-1"><i class="cv" data-k="${esc(key(x))}"></i></a><div class="tx"><a class="tt ttl" ${q}>${esc(x.t)}</a><span class="ar">${esc(x.a)}</span><span class="mt"><span>${x.y}</span>${x.r?`<b>#${x.r} on the list</b>`:x.off?(x.st?tag(x):"<span>Off the list</span>"):""}</span><span class="twv"><a class="tt go" ${q}>Listen \u2197</a>${vt(x)}</span></div></div>`};
 H("tw",NEXT.map(twCard).join(""));
 H("twb",BONUS.length?`<p class="twbh"><b>${tag(BONUS[0])}</b> One extra for the holiday, on top of this week's two.</p><div class="tw">${BONUS.map(twCard).join("")}</div>`:"");
@@ -833,7 +835,7 @@ const SVC={spotify:"Spotify",apple:"Apple",tidal:"TIDAL",ytm:"YouTube",amz:"Amaz
 function setSvc(s){SVC[s]||(s="spotify");store.set("ac.svc",s);sb.forEach(b=>b.setAttribute("aria-pressed",b.dataset.svc==s));Q("a.tt").forEach(a=>{const m=a.dataset.am,q=encodeURIComponent(a.dataset.q);a.href=s=="apple"?(m?"https://music.apple.com/us/album/"+m:"https://www.google.com/search?q=site%3Amusic.apple.com%2Fus%2Falbum+"+q):s=="tidal"?"https://listen.tidal.com/search?q="+q:s=="ytm"?"https://music.youtube.com/search?q="+q:s=="amz"?"https://music.amazon.com/search/"+q:"https://open.spotify.com/search/"+q;a.title="Find on "+SVC[s]});Q("a.go").forEach(a=>a.textContent="Listen on "+(SVL[s]||SVC[s])+" \u2197")}
 sb.forEach(b=>b.onclick=()=>setSvc(b.dataset.svc));setSvc(store.get("ac.svc","spotify"));
 const sel=$("joinSel"),NW=NEXT[0].w;
-sel.innerHTML='<option value="">Pick a week</option>'+Array.from({length:NW},(_,i)=>{i=NW-i;return`<option value="${i}">Week ${i} · ${new Date(2026,4,7*i-3).toLocaleDateString("en-US",{month:"short",day:"numeric"})}${i==NW?" (this week)":""}</option>`}).join("")+'<option value="0">Day one (I did the April warm-up)</option>';
+sel.innerHTML='<option value="">Pick a week</option>'+Array.from({length:NW},(_,i)=>{i=NW-i;return`<option value="${i}">Week ${i} · ${wkStart(i).toLocaleDateString("en-US",{month:"short",day:"numeric"})}${i==NW?" (this week)":""}</option>`}).join("")+'<option value="0">Day one (I did the April warm-up)</option>';
 let DUR=store.get("ac.dur",{});
 let join=store.get("ac.join",null),caught=new Set(store.get("ac.caught",[])),skip=new Set(store.get("ac.skip",[]));
 // heard it after all: an album you unticked since joining and then ticked off goes back to plain "heard"
@@ -912,7 +914,7 @@ $("ld").onclick=()=>{try{let v=ci.value.trim();const m=v.match(/[?&]code=([^&#\s
 // album covers: looked up from Apple Music in the viewer's browser and cached there; a cover that wasn't found gets another try every 12 hours
 let RV=/[?&]covers\b/.test(location.search);
 // pinned covers: used when Apple's lookup comes back empty for an album on some phones (Apple Music ID -> cover address)
-const PIN={"1440788438":"https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/eb/1f/12/eb1f12ec-474c-63aa-43af-09282f423b9d/00602537004737.rgb.jpg/300x300bb.jpg"};
+const PIN={"1440788438":"https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/eb/1f/12/eb1f12ec-474c-63aa-43af-09282f423b9d/00602537004737.rgb.jpg/300x300bb.jpg","1771693599":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/71/12/6f/71126f46-82f3-65ce-4cbe-5a4f1afa6667/0044003198685_Cover.jpg/300x300bb.jpg","1249417623":"https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/2b/09/6e/2b096e8c-ae65-fc42-a4b1-19abb4100433/886446576442.jpg/300x300bb.jpg"};
 function renderReview(){if(!RV)return;const all=[...A,...NEXT,...BONUS];$("review").hidden=false;let q=0,x=0;
 H("rv",all.map(a=>{const k=key(a),st=SRC[k]==="id"?["","Apple Music ID"]:SRC[k]==="pin"?["","Saved backup cover"]:ART[k]?(q++,["q",a.am?"ID not in US store, matched by search":"Matched by search"]):(x++,["x",k in ART?(a.am?"ID not in US store, no cover":"No cover found"):"Looking…"]);return`<div><i class="cv" data-k="${esc(k)}"></i><b>${esc(a.t)}</b><span>${esc(a.a)} · ${a.w?"wk "+a.w:"April"}</span><span class="s ${st[0]}">${st[1]}</span></div>`}).join(""));
 $("rvSum").textContent=`${all.length} albums · ${q} to check · ${x} missing`}
@@ -1049,7 +1051,7 @@ H("stg",snt.slice().reverse().map(x=>`<a class="tt" data-q="${esc(x.t+" "+x.a)}"
 // "Share as a picture" draws a 1080x1920 card on a canvas, so it works in any chat or story.
 const WR={on:false,Y:0,mine:store.get("ac.wrv","me")!=="club",name:store.get("ac.name",""),blob:null,t:0,seen:false};
 (()=>{const now=new Date(),m=now.getMonth();WR.Y=m===0?now.getFullYear()-1:now.getFullYear();WR.on=m===11||m===0||(m===10&&now.getDate()>=30)||/[?&]wrapped\b|#wrapped/.test(location.search+location.hash)})();
-function wrData(){const Y=WR.Y,inY=x=>(x.w?new Date(2026,4,7*x.w-3):new Date(2026,3,15)).getFullYear()===Y,AY=A.filter(inY),me=WR.mine&&join!==null,left=me?new Set(missedAll().filter(x=>!caught.has(x.t))):new Set(),W=AY.filter(x=>!left.has(x)),wl=W.filter(x=>!x.off),dec={},ac={};
+function wrData(){const Y=WR.Y,inY=x=>(x.w?wkStart(x.w):new Date(2026,3,15)).getFullYear()===Y,AY=A.filter(inY),me=WR.mine&&join!==null,left=me?new Set(missedAll().filter(x=>!caught.has(x.t))):new Set(),W=AY.filter(x=>!left.has(x)),wl=W.filter(x=>!x.off),dec={},ac={};
 W.forEach(x=>{const d=Math.floor(x.y/10)*10;dec[d]=(dec[d]||0)+1;ac[x.a]=(ac[x.a]||0)+1});
 const ws=new Set(AY.filter(x=>x.w>0).map(x=>x.w)),hs=new Set(W);let wk=0;ws.forEach(w=>{AY.every(x=>x.w!==w||hs.has(x))&&wk++});
 const topDec=W.length?Object.keys(dec).reduce((a,b)=>dec[b]>dec[a]?b:a):null;
@@ -1288,7 +1290,7 @@ async function unlock(pass,quiet){try{const r=await fetch("ahead.json",{cache:"n
 catch(e){$("ahF").hidden=false;$("ahLock").hidden=true;H("ahL","");if(!quiet)$("ahM").textContent=e==="none"?"Nothing locked up here yet.":"That passphrase didn’t work."}}
 async function show(pt){$("ahF").hidden=true;$("ahLock").hidden=false;const wk=pt.weeks.filter(w=>w.w>NEXT[0].w).sort((a,b)=>a.w-b.w);
 $("ahM").textContent=wk.length?"Only on this device, and only with the passphrase. Don’t spoil it for the group.":"Nothing logged past this week yet.";
-H("ahL",wk.map(w=>`<div class="ahw"><div class="eyebrow">Week ${w.w} · from ${new Date(2026,4,7*w.w-3).toLocaleDateString("en-US",{month:"short",day:"numeric"})}</div><div class="tw">${w.albums.map(a=>twCard(row(a))).join("")}</div>${w.note?`<p class="sub">${esc(w.note)}</p>`:""}</div>`).join(""));
+H("ahL",wk.map(w=>`<div class="ahw"><div class="eyebrow">Week ${w.w} · from ${wkStart(w.w).toLocaleDateString("en-US",{month:"short",day:"numeric"})}</div><div class="tw">${w.albums.map(a=>twCard(row(a))).join("")}</div>${w.note?`<p class="sub">${esc(w.note)}</p>`:""}</div>`).join(""));
 setSvc(store.get("ac.svc","spotify"));const xs=wk.flatMap(w=>w.albums.map(row)).filter(x=>x.am&&!ART[key(x)]);paintArt();
 if(xs.length)try{const d=await jsonp("https://itunes.apple.com/lookup?id="+xs.map(x=>x.am).join(","));const m={};d.results.forEach(r=>r.artworkUrl100&&(m[r.collectionId]=r.artworkUrl100));xs.forEach(x=>{if(m[x.am])ART[key(x)]=big(m[x.am])});paintArt()}catch(e){}}
 $("ahF").onsubmit=e=>{e.preventDefault();$("ahM").textContent="Unlocking…";unlock($("ahP").value)};

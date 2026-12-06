@@ -26,7 +26,7 @@ const font = f => 'file://' + path.join(__dirname, 'fonts', f);
     ranks: L.filter(x => x.r).map(x => [x.r, x.w === lastWeek ? 1 : 0]),
     nextRanks: [...NEXT, ...BONUS].filter(x => x.r).map(x => x.r),
     snt: NOWP,
-    sntMonth: mon(0).split(' ')[0],
+    sntMonth: SCH.length ? fmtD(SCH[0].d) : '',
   }));
   const pct = (d.list / 5).toFixed(1);
 
