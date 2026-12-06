@@ -39,7 +39,7 @@ Everything is near the bottom of `index.html`:
 - `LINER`: one fun fact per album for this week's cards, keyed by title. Facts only, no opinions. Replaced every Monday.
 - `BONUS`: holiday bonus albums for this week, same format as `R` plus the holiday as an 8th item (e.g. `"Thanksgiving"`). When the week ends they move into `R` with the holiday kept.
 - `picks`: each person's Show & Tell album.
-- `NOTES`: the release notes shown on the page, the two most recent versions only.
+- `NOTES`: the release notes shown on the page, the two most recent versions only, kept to about 4–6 short lines each (full detail goes in CHANGELOG.md).
 
 ## Weekly updates
 
