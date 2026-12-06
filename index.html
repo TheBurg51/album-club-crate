@@ -545,7 +545,7 @@ body:has(.bkn) .toast{bottom:calc(250px + env(safe-area-inset-bottom))!important
 <button type="button" class="xb" id="ahLock" hidden>Lock it on this device</button>
 </section>
 <section class="snt" aria-labelledby="sntH">
-<div class="sntTop"><div><div class="eyebrow" id="sntWhen"></div><h2 id="sntH"></h2></div><p>Show &amp; Tell: twice a month (the weeks of the 1st and 3rd Mondays), one album that isn't on the list. Turns go by seniority, and Nathan, as organizer, takes the first one in January and June.</p></div>
+<div class="sntTop"><div><div class="eyebrow" id="sntWhen"></div><h2 id="sntH"></h2></div><p>Show &amp; Tell: twice a month (the 1st and 3rd weeks), one album that isn't on the list. Turns go by seniority, and Nathan, as organizer, takes the first one in January and June.</p></div>
 <details><summary>See the next 12 months</summary><ol class="rot" id="rot" aria-label="Show and Tell rotation"></ol></details>
 </section>
 <section class="section rate" id="s-rate" aria-labelledby="rateH"><div class="head"><h2 id="rateH">Swipe your crate</h2><span class="eyebrow" id="rateSub"></span></div>
@@ -779,7 +779,7 @@ const R=[
 ];
 const row=([w,t,a,y,r,am,st,hol])=>({w,t,a,y,r:r>0?r:undefined,off:r<0,am,st:st||undefined,hol}), A=R.map(row);
 const NEXT=[[31,"Blonde","Frank Ocean",2016,79,"1146195596"],[31,"Off the Wall","Michael Jackson",1979,36,"186166282"]].map(row);
-// one fun fact per album on This week's cards, keyed by title. Facts only, never opinions; replaced every Monday.
+// one fun fact per album on This week's cards, keyed by title. Facts only, never opinions; replaced every Sunday.
 const LINER={"Blonde":"Frank Ocean released Blonde on Aug. 20, 2016, one day after Endless, a visual album that finished off his Def Jam deal. That let Blonde come out on his own label, Boys Don't Cry.","Off the Wall":"Michael Jackson's first album with producer Quincy Jones. The two met while making the movie musical The Wiz in 1978."};
 // holiday bonus albums for this week, on top of the regular two: same format as R plus the holiday as the 8th item
 const BONUS=[].map(row).filter(x=>x.w===NEXT[0].w);
@@ -791,18 +791,18 @@ const picks={Nathan:"Yumeno Garden",Devo:"Coming Home",Neil:"Petals for Armor","
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;"),Q=s=>document.querySelectorAll(s),H=(i,h)=>$(i).innerHTML=h,LF=a=>new Intl.ListFormat("en").format(a),MY={month:"long",year:"numeric"},N=A.length;
 const lastWeek=Math.max(...A.map(x=>x.w)),L=A.filter(x=>!x.off),snt=A.filter(x=>x.st),weeks=new Set(A.filter(x=>x.w).map(x=>x.w)).size;
 const RD=JSON.parse($("rotData").textContent),ROT=RD.rot,NI=RD.next,ORG=RD.jan||null,ORGM=(RD.orgMonths||[1]).map(n=>n-1),
-// nth Monday of a month; Show & Tell is the 1st Monday, and from twiceFrom ("YYYY-MM") also the 3rd Monday
+// nth Monday of a month; Show & Tell is the week of the 1st Monday (since Dec 2026 that week starts the Sunday before, and fmtD shows the Sunday), and from twiceFrom ("YYYY-MM") also the 3rd Monday
 nthMon=(y,m,n)=>{const d=new Date(y,m,1);d.setDate(1+(8-d.getDay())%7+7*(n-1));return d},[twY,twM]=(RD.twiceFrom||"9999-12").split("-").map(Number),twice=(y,m)=>y>twY||y===twY&&m+1>=twM,
 STD=(()=>{if(RD.nextDate)return new Date(RD.nextDate+"T00:00");const[y,m]=RD.nextMonth.split("-").map(Number);return nthMon(y,m-1,1)})(),
 // Show & Tell schedule: walk the Show & Tell Mondays from the next one. The 1st Monday of each month in orgMonths (1-12; January and June) goes to the organizer (jan);
 // every other slot goes to the next person in the rotation, skipping the organizer.
 SCH=(()=>{const o=[];let k=NI,y=STD.getFullYear(),m=STD.getMonth(),g=0;while(o.length<24&&g++<40){for(const n of twice(y,m)?[1,3]:[1]){const d=nthMon(y,m,n);if(d<STD||o.length>=24)continue;if(ORG&&ORGM.includes(m)&&n===1){o.push({p:ORG,d});continue}k%=ROT.length;if(ROT[k]===ORG){k=(k+1)%ROT.length}o.push({p:ROT[k],d});k++}if(++m>11){m=0;y++}}return o})(),
-when=p=>SCH.find(x=>x.p===p),NOWP=SCH.length?SCH[0].p:ROT[NI],fmtD=(d,yr)=>d.toLocaleDateString("en-US",yr?{month:"short",day:"numeric",year:"numeric"}:{month:"short",day:"numeric"});
+when=p=>SCH.find(x=>x.p===p),NOWP=SCH.length?SCH[0].p:ROT[NI],fmtD=(d,yr)=>(d>=new Date(2026,11,6)&&d.getDay()===1?new Date(d.getFullYear(),d.getMonth(),d.getDate()-1):d).toLocaleDateString("en-US",yr?{month:"short",day:"numeric",year:"numeric"}:{month:"short",day:"numeric"});
 $("sntWhen").textContent="Show & Tell · up next · "+fmtD(SCH[0]?SCH[0].d:STD,true);
 $("sntH").textContent=NOWP+"'s pick";
 const SCHV=(()=>{const f=SCH[0];if(!f||f.d.getDate()<=7||!twice(f.d.getFullYear(),f.d.getMonth()))return SCH.map(x=>({...x}));const y=f.d.getFullYear(),m=f.d.getMonth();let k=(NI-1+ROT.length)%ROT.length;if(ROT[k]===ORG)k=(k-1+ROT.length)%ROT.length;return[{p:ORG&&ORGM.includes(m)?ORG:ROT[k],d:nthMon(y,m,1),past:1},...SCH.slice(0,23)]})();
 H("rot",SCHV.map(({p,d,past},i)=>past?`<li class="done"><span class="when">${fmtD(d,true)}</span><span class="who">${esc(p)}</span></li>`:`<li class="${SCHV[0].past?i===1?"now":"":i?"":"now"}"><span class="when">${(SCHV[0].past?i===1:i===0)?"Up next · "+fmtD(d,true):fmtD(d,d.getMonth()===0&&d.getDate()<=7)}</span><span class="who">${esc(p)}${p===ORG?" <small>organizer</small>":""}</span></li>`).join(""));
-const ranked=L.filter(x=>x.r),wkStart=w=>new Date(2026,4,7*w-3),FIN=(()=>{let left=500-L.length,w=NEXT[0].w;left-=NEXT.filter(x=>!x.off).length;while(left>0){w++;const ws=wkStart(w),dt=ws.getDate();left-=dt<=7||dt>=15&&dt<=21&&twice(ws.getFullYear(),ws.getMonth())?1:2}return w})(),fD=wkStart(FIN);
+const ranked=L.filter(x=>x.r),wkStart=w=>new Date(2026,4,7*w-(w>=32?4:3)),FIN=(()=>{let left=500-L.length,w=NEXT[0].w;left-=NEXT.filter(x=>!x.off).length;while(left>0){w++;const ws=wkStart(w),dt=ws.getDate();left-=dt<=7||dt>=15&&dt<=21&&twice(ws.getFullYear(),ws.getMonth())?1:2}return w})(),fD=wkStart(FIN);
 const byR=new Map(ranked.map(x=>[x.r,x])),nR=new Map([...NEXT,...BONUS].map(x=>[x.r,x])),cellOf=new Map(),el=t=>document.createElement(t);
 let ART={},SRC={},REL={};try{ART=JSON.parse(localStorage.getItem("ac.art2"))||{};SRC=JSON.parse(localStorage.getItem("ac.src"))||{};REL=JSON.parse(localStorage.getItem("ac.rel"))||{}}catch(e){}
 const key=x=>x.t+"|"+x.a+"|"+(x.am||""),btn=(c,s,o,k)=>{const b=el("button");b.type="button";b.className=c;if(k)b.dataset.k=k;s?(b.setAttribute("aria-label",s),b.onclick=b.onmouseenter=b.onfocus=()=>{o.textContent=s;const u=k&&ART[k];u&&o.insertAdjacentHTML("afterbegin",`<img src="${u}" alt="">`)}):(b.tabIndex=-1,b.setAttribute("aria-hidden","true"));return b};
@@ -1017,7 +1017,7 @@ if("IntersectionObserver"in window)new IntersectionObserver(es=>{spinVis=es[0].i
 </script>
 <script>
 // album birthdays: Apple Music release dates, used only when the year matches the album's original year
-function bday(){const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),mon=new Date(t0);mon.setDate(t0.getDate()-(t0.getDay()+6)%7);const sun=new Date(mon);sun.setDate(mon.getDate()+6);
+function bday(){const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),mon=new Date(t0);mon.setDate(t0.getDate()-t0.getDay());const sun=new Date(mon);sun.setDate(mon.getDate()+6);
 const seen=new Set(),list=A.filter(x=>x.am&&REL[x.am]&&+REL[x.am].slice(0,4)===x.y&&!seen.has(x.am)&&seen.add(x.am)).map(x=>{const[,m,d]=REL[x.am].split("-").map(Number);let at=new Date(t0.getFullYear(),m-1,d);if(at<mon)at=new Date(t0.getFullYear()+1,m-1,d);return{x,at,age:at.getFullYear()-x.y}}).sort((a,b)=>a.at-b.at);
 if(!list.length)return;const wk=list.filter(o=>o.at<=sun),f=o=>o.at.toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"});
 const card=wk.length?["Album birthdays this week",wk.slice(0,2).map(o=>`${o.x.t} turns ${o.age}`).join(" · "),wk.slice(0,2).map(o=>`${o.x.a}, ${f(o)}`).join(" · ")]:["Next album birthday",`${list[0].x.t} turns ${list[0].age}`,`${list[0].x.a} · ${f(list[0])}`];
@@ -1160,7 +1160,7 @@ window.RB=()=>{try{rateBuild()}catch(e){$("s-rate").hidden=true;throw e}};safe("
 (()=>{const iosWeb=(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))&&!(matchMedia("(display-mode: standalone)").matches||navigator.standalone);
 const welcome=()=>{if(document.querySelector(".wel"))return;const o=el("div");o.className="wel";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-labelledby","welH");
 o.innerHTML=`<div class="welc"><img src="img/rocco-sit.webp" alt="Rocco sitting pretty"><h2 id="welH">Welcome to the Crate!</h2><p>We’re listening our way through Rolling Stone’s 500 Greatest Albums, together.</p><p class="welr"><b>Been here before?</b> If your ticks are gone, <button type="button" class="wlink" data-go="move">restore them from your crate link</button>.</p>
-<ol><li><b>Two albums every Monday.</b> They’re up top under This week’s albums, with links to listen. Twice a month it’s Show &amp; Tell: one member picks an album that’s not on the list.</li>
+<ol><li><b>Two albums every Sunday.</b> They’re up top under This week’s albums, with links to listen. Twice a month it’s Show &amp; Tell: one member picks an album that’s not on the list.</li>
 <li><b>Tell the Crate when you joined.</b> Pick your first week in My crate, and you get your own list of earlier albums to catch up on, at your own pace.</li>
 <li><b>Tick, rate, swipe.</b> Tick off albums as you hear them and give them a thumbs up, down or a ★. Only you see your ratings.</li>
 ${iosWeb?"<li><b>Add it to your home screen.</b> On iPhone this keeps your progress safe: Safari clears a site’s saved ticks and ratings after about a week away, and the home-screen app doesn’t.</li>":"<li><b>Add it to your home screen</b> so it’s one tap away, like an app.</li>"}</ol>
@@ -1327,7 +1327,7 @@ Q("#log .lm").forEach(h=>{let n=h.nextElementSibling,vis=false;while(n&&!n.class
 $("logCount").textContent=on?(hits?`${hits} album${hits===1?"":"s"}`:"Nothing in the log matches that."):""};
 q.oninput=run;lk.onchange=run;window.LS=run;run()})();
 // Album notes: The Vibe, Best Paired With, Why it's important, Who it influenced, from notes.json ("Album|Artist").
-// notes.json only ever holds albums whose week has started (the Monday update adds each week's when it goes live).
+// notes.json only ever holds albums whose week has started (the Sunday update adds each week's when it goes live).
 safe("album notes",()=>{const dl=$("ndlg");let NO=null;const all=[...A,...NEXT,...(typeof BONUS!=="undefined"?BONUS:[])],find=k=>all.find(x=>x.t+"|"+x.a===k);
 const load=()=>NO?Promise.resolve(NO):fetch("notes.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>NO=d);
 const F=[["v","The vibe"],["p","Best paired with"],["w","Why it\u2019s important"],["i","Who it influenced"]];let back=null,dismiss=()=>dl.close();

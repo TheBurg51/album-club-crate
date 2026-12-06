@@ -6,7 +6,7 @@ The Album of the Week Club's progress through Rolling Stone's 500 Greatest Album
 
 ## How the club works
 
-- Two albums a week from the list. Weeks start on Mondays, and Week 1 started May 4, 2026.
+- Two albums a week from the list. Weeks 1–31 started on Mondays (Week 1 was May 4, 2026); from Week 32 (Dec 6, 2026) weeks start on Sundays.
 - **Show & Tell:** the first week of each month, whoever's turn it is picks one album that isn't on the list, alongside one regular pick. Turns go by seniority.
 
 ## What's in the repo
@@ -32,19 +32,19 @@ The Album of the Week Club's progress through Rolling Stone's 500 Greatest Album
 
 Everything is near the bottom of `index.html`:
 
-- `rotData`: the Show & Tell rotation. `rot` is the seniority order, `next` the index of the next person due, `nextDate` the Monday of the next Show & Tell week, and `twiceFrom` ("2026-12") the month Show & Tell went to the 1st and 3rd Mondays (before it, 1st Monday only). `jan` names the organizer and `orgMonths` ([1,6]) the months whose 1st-Monday slot the organizer takes (January and June); every other slot goes to the rotation, which skips them. The page shows the next 24 slots, two per row so each row is one month (if the next slot is a 3rd Monday, that month's 1st-Monday slot is shown first, dimmed as done).
+- `rotData`: the Show & Tell rotation. `rot` is the seniority order, `next` the index of the next person due, `nextDate` the Monday inside the next Show & Tell week (the 1st or 3rd Monday; since Dec 2026 that week starts the Sunday before, which is the date the page shows), and `twiceFrom` ("2026-12") the month Show & Tell went to the 1st and 3rd Mondays (before it, 1st Monday only). `jan` names the organizer and `orgMonths` ([1,6]) the months whose 1st-Monday slot the organizer takes (January and June); every other slot goes to the rotation, which skips them. The page shows the next 24 slots, two per row so each row is one month (if the next slot is a 3rd Monday, that month's 1st-Monday slot is shown first, dimmed as done).
 - `R`: every album heard, one per line: `[week, "title", "artist", year, rank, "appleMusicId", "showTellPicker"]`.
   - `rank` is the 2023 list rank, or `-1` for an album that's not on the list.
   - `appleMusicId` must be a **US store** ID. It drives the cover, the Apple Music link and the turntable preview.
 - `NEXT`: this week's albums, shown big at the top of the page.
-- `LINER`: one fun fact per album for this week's cards, keyed by title. Facts only, no opinions. Replaced every Monday.
+- `LINER`: one fun fact per album for this week's cards, keyed by title. Facts only, no opinions. Replaced every Sunday.
 - `BONUS`: holiday bonus albums for this week, same format as `R` plus the holiday as an 8th item (e.g. `"Thanksgiving"`). When the week ends they move into `R` with the holiday kept.
 - `picks`: each person's Show & Tell album.
 - `NOTES`: the release notes shown on the page, the two most recent versions only, kept to about 4–6 short lines each (full detail goes in CHANGELOG.md).
 
 ## Weekly updates
 
-A scheduled Claude task runs every Monday morning. It picks and sends the albums of the week, moves last week's albums into the log, sets this week's albums, refreshes the link preview, and pushes to `main`. GitHub Pages republishes within a few minutes. An album never appears before its week starts.
+A scheduled Claude task runs every Sunday morning. It picks and sends the albums of the week, moves last week's albums into the log, sets this week's albums, refreshes the link preview, and pushes to `main`. GitHub Pages republishes within a few minutes. An album never appears before its week starts.
 
 ## Handy links
 
