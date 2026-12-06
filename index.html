@@ -423,9 +423,9 @@ html.hol nav.jump a{color:var(--ht)}}
 .llist .rk{font-family:var(--fm);font-size:12px;color:var(--mu);text-align:right;font-variant-numeric:tabular-nums}.llist .t{font-weight:600;line-height:1.3;overflow-wrap:anywhere}.llist .a{display:block;font-size:13px;color:var(--mu);font-weight:400}
 .llist li.hd .t{font-weight:500;color:var(--mu)}.llist .ck{display:block;font-family:var(--fm);font-size:11.5px;font-weight:700;color:var(--cot);white-space:nowrap;text-align:right}
 .llist .y{text-align:right;font-family:var(--fm);font-size:12px;color:var(--mu);font-variant-numeric:tabular-nums}.llist .tw2{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--sk);color:#2b211a;font-size:11px;font-weight:700;vertical-align:1px}
-#ndlg{border:0;padding:0;margin:auto;width:min(480px,calc(100vw - 24px));max-height:min(86vh,720px);border-radius:20px;background:var(--sh);color:var(--in);box-shadow:0 24px 60px rgba(0,0,0,.45)}#ndlg::backdrop{background:rgba(20,12,6,.55)}
+#ndlg{border:0;padding:0;margin:auto;width:min(480px,calc(100vw - 24px));max-height:min(86vh,720px);border-radius:20px;background:var(--sh);color:var(--in);box-shadow:0 24px 60px rgba(0,0,0,.45)}html.ndopen{overflow:hidden}html.ndopen body{overflow:hidden;touch-action:none}html.ndopen #ndlg{touch-action:pan-y}html.ndopen #jump,html.ndopen #chd{pointer-events:none}#ndlg::backdrop{background:rgba(20,12,6,.55)}
 #ndlg[open]{animation:ndIn .22s ease-out}@keyframes ndIn{from{opacity:0;transform:translateY(14px)}}
-.nd{position:relative;padding:22px 22px 20px;overflow-y:auto;max-height:inherit;box-sizing:border-box}.ndC{width:112px;margin:0 0 14px}.ndC .cv{width:112px!important;height:112px!important;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.nd{position:relative;padding:22px 22px 20px;overflow-y:auto;overscroll-behavior:contain;max-height:inherit;box-sizing:border-box}.ndC{width:112px;margin:0 0 14px}.ndC .cv{width:112px!important;height:112px!important;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
 .nd h3{font-family:var(--fs);font-size:26px;line-height:1.15;margin:4px 40px 2px 0}.ndA{margin:0 0 14px;color:var(--mu);font-size:15px}
 #ndL{display:flex;justify-content:center;align-items:center;min-height:48px;border-radius:999px;background:var(--in);color:var(--sh);text-decoration:none;font-weight:700;font-size:16px}#ndL:hover{filter:brightness(1.06)}#ndL:focus-visible{outline:2px solid var(--in);outline-offset:3px}
 .ndx{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:color-mix(in srgb,var(--in) 8%,transparent);color:var(--in);font-size:16px;cursor:pointer}
@@ -652,7 +652,7 @@ if(!SA)return;check();
 // pull to refresh: only from the very top, only for a mostly-downward pull (not sideways drags on the tab bar or swipe deck).
 // The spinner moves at about the same rate as iOS's own rubber-band and eases back if you let go early.
 let y0=null,x0=0,d=0,live=false;const pi=$("ptr"),PULL=110,ease="transform .3s cubic-bezier(.2,.9,.3,1),background .15s";
-addEventListener("touchstart",e=>{live=false;d=0;y0=scrollY<=0&&e.touches.length===1&&!e.target.closest(".rec,.deck,.rdeck,input,select,textarea,#jump,.wel,.wrov")?e.touches[0].clientY:null;x0=e.touches[0].clientX},{passive:true});
+addEventListener("touchstart",e=>{live=false;d=0;y0=scrollY<=0&&e.touches.length===1&&!e.target.closest(".rec,.deck,.rdeck,input,select,textarea,#jump,.wel,.wrov,dialog")&&!document.querySelector("dialog[open]")?e.touches[0].clientY:null;x0=e.touches[0].clientX},{passive:true});
 addEventListener("touchmove",e=>{if(y0==null)return;const t=e.touches[0],dy=t.clientY-y0,dx=t.clientX-x0;if(!live){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)||dy<-4||scrollY>0){y0=null;return}if(dy<8)return;live=true;pi.style.transition="background .15s"}
 d=Math.max(0,dy);const p=Math.min(d/PULL,1);pi.style.opacity=Math.max(0,Math.min(1,(d-16)/50));pi.style.transform=`translateY(${Math.round(p*18)}px) scale(${(.4+.6*p).toFixed(3)})`;pi.firstChild.style.rotate=Math.round(p*270)+"deg";pi.classList.toggle("ready",d>=PULL)},{passive:true});
 const back=()=>{pi.style.transition=ease+",opacity .25s";pi.style.transform="";pi.style.opacity="";pi.firstChild.style.rotate="";pi.classList.remove("ready")};
@@ -1289,13 +1289,17 @@ q.oninput=run;lk.onchange=run;window.LS=run;run()})();
 safe("album notes",()=>{const dl=$("ndlg");let NO=null;const all=[...A,...NEXT,...(typeof BONUS!=="undefined"?BONUS:[])],find=k=>all.find(x=>x.t+"|"+x.a===k);
 const load=()=>NO?Promise.resolve(NO):fetch("notes.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>NO=d);
 const F=[["v","The vibe"],["p","Best paired with"],["w","Why it\u2019s important"],["i","Who it influenced"]];let back=null;
+// while the sheet is open the page behind it can't scroll: html gets overflow:hidden, and touches on the backdrop (or past the ends of the sheet's own scroll) are cancelled for older iPhones
+const lock=()=>document.documentElement.classList.add("ndopen"),unlock2=()=>document.documentElement.classList.remove("ndopen");
+{const nd=dl.querySelector(".nd");let ty=0;dl.addEventListener("touchstart",e=>{ty=e.touches[0].clientY},{passive:true});
+dl.addEventListener("touchmove",e=>{if(!nd.contains(e.target))return e.preventDefault();const y=e.touches[0].clientY,dy=y-ty;ty=y;const top=nd.scrollTop<=0,end=nd.scrollTop+nd.clientHeight>=nd.scrollHeight-1;if(dy>0&&top||dy<0&&end)e.preventDefault()},{passive:false})}
 const open=async(k,btn)=>{back=btn;const x=find(k),[t,a]=k.split("|");$("ndT").textContent=t;$("ndA").textContent=a+(x&&x.y?" \u00b7 "+x.y:"");$("ndE").textContent=x?(x.r?`#${x.r} on the list`:x.st?`${x.st}\u2019s Show & Tell`:"Off the list")+(x.w?` \u00b7 Week ${x.w}`:x.w===0?" \u00b7 Warm-up":""):"";
-const L=$("ndL"),row=btn.closest(".twc,.la");L.href=row?.querySelector("a.ttl")?.href||"#";const cv=row?.querySelector(".cv");$("ndC").replaceChildren(...(cv?[cv.cloneNode(true)]:[]));$("ndB").innerHTML='<dd>Loading\u2026</dd>';if(!dl.open)dl.showModal();
+const L=$("ndL"),row=btn.closest(".twc,.la");L.href=row?.querySelector("a.ttl")?.href||"#";const cv=row?.querySelector(".cv");$("ndC").replaceChildren(...(cv?[cv.cloneNode(true)]:[]));$("ndB").innerHTML='<dd>Loading\u2026</dd>';if(!dl.open){lock();dl.showModal()}
 try{const n=(await load())[k];$("ndB").innerHTML=n?F.filter(([f])=>n[f]).map(([f,l])=>`<div><dt>${l}</dt><dd>${esc(n[f])}</dd></div>`).join(""):"<dd>No notes for this one yet.</dd>"}catch(e){$("ndB").innerHTML="<dd>Couldn\u2019t load the notes. Pull down to refresh and try again.</dd>"}};
 // tap an album's cover or title (this week's cards and the log) to open its notes; the sheet has the Listen link. Ctrl/cmd-click still opens the stream.
 document.addEventListener("click",e=>{const a=e.target.closest(".twc a.cvl,.twc a.ttl,.la a.lac,.la a.ttl");if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const row=a.closest("[data-n]");if(!row)return;e.preventDefault();open(row.dataset.n,row.querySelector("a.ttl")||a)});
 Q(".twc a.ttl,.la a.ttl").forEach(a=>{a.setAttribute("aria-haspopup","dialog");a.removeAttribute("target")});
-$("ndX").onclick=()=>dl.close();dl.addEventListener("click",e=>{if(e.target===dl)dl.close()});dl.addEventListener("close",()=>{back&&back.focus({preventScroll:true})})});
+$("ndX").onclick=()=>dl.close();dl.addEventListener("click",e=>{if(e.target===dl)dl.close()});dl.addEventListener("close",()=>{unlock2();back&&back.focus({preventScroll:true})})});
 // The whole list: all 500 albums in rank order. Played ones get a check and their week; this week's are tagged. Search box plus "Hide ones we've heard". Names come from list.json.
 safe("whole list",()=>{const q=$("leftQ"),hd=$("leftH2"),ol=$("leftL"),heard=typeof byR!=="undefined"?byR:new Map(),now=typeof nR!=="undefined"?nR:new Map();
 const fold=t=>String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[\u2018\u2019']/g,"'");let ALL=[];hd.checked=!!store.get("ac.lhide",false);
