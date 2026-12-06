@@ -18,7 +18,7 @@ The Album of the Week Club's progress through Rolling Stone's 500 Greatest Album
 | `fonts/` | The page's fonts (Fraunces, Instrument Sans), trimmed woff2 files. |
 | `tools/check.cjs` | Syntax-checks every script block in `index.html`: `node tools/check.cjs`. Run it after any edit. |
 | `preview.png` | The image shown when the link is shared in a chat. |
-| `tools/preview.cjs` | Rebuilds `preview.png` and the preview text from the page's data. Run `node tools/preview.cjs` from the repo root (needs Playwright). |
+| `tools/preview.cjs` | Rebuilds `preview.png` and the preview text from the page's data. Run `node tools/preview.cjs` from the repo root (needs Playwright). Run it by hand when you want a fresh image; the weekly task no longer does. |
 | `tools/fonts/` | Fonts used to render the preview image. |
 | `img/wood.jpg`, `img/rocco.png`, `img/rocco-*.webp` | The turntable's walnut wood grain, Rocco on the default record label, and the Rocco stickers for cheers and milestones. |
 | `manifest.webmanifest`, `icons/` | App name and icons for Add to Home Screen. |
@@ -44,7 +44,7 @@ Everything is near the bottom of `index.html`:
 
 ## Weekly updates
 
-A scheduled Claude task runs every Sunday morning. It picks and sends the albums of the week, moves last week's albums into the log, sets this week's albums, refreshes the link preview, and pushes to `main`. GitHub Pages republishes within a few minutes. An album never appears before its week starts.
+A scheduled Claude task runs every Sunday morning. It picks and sends the albums of the week, moves last week's albums into the log, sets this week's albums, and pushes to `main`. GitHub Pages republishes within a few minutes. An album never appears before its week starts.
 
 ## Handy links
 
