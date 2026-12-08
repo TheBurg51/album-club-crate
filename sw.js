@@ -1,9 +1,9 @@
 // The Crate's service worker: keeps a copy of the page and its files on the phone so repeat visits are instant
 // and it opens offline. The page always tries the network first, so people get the newest version; the saved
 // copy is only used when the network is slow or down. Open the site with ?reset to wipe everything this saves.
-const V = 'crate-v3';
+const V = 'crate-v4';
 const SHELL = ['./', 'manifest.webmanifest', 'fonts/fraunces.woff2', 'fonts/fraunces-italic.woff2', 'fonts/instrument-sans.woff2',
-  'img/wood.jpg', 'img/rocco.png', 'img/rocco-sit.webp', 'img/rocco-peek.webp', 'img/rocco-sleep.webp', 'img/rocco-party.webp', 'img/rocco-side.webp', 'img/rocco-face.webp',
+  'img/wood.jpg', 'img/rocco.png', 'img/rocco-sit.webp', 'img/rocco-peek.webp', 'img/rocco-sleep.webp', 'img/rocco-party.webp', 'img/rocco-side.webp',
   'icons/icon-192.png', 'icons/apple-touch-icon-v5.png'];
 
 self.addEventListener('install', e => {

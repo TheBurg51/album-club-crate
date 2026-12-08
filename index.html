@@ -503,13 +503,14 @@ html,body{overflow-x:clip}
 .bsd>div{position:absolute;top:0;bottom:0;width:min(46vw,260px);background:#2b1d14 url(img/wood.jpg) center/cover;color:#f5ede0;padding:calc(env(safe-area-inset-top) + 70px) 16px 20px;display:flex;flex-direction:column;gap:8px;box-shadow:0 0 40px rgba(0,0,0,.55);transition:transform .35s cubic-bezier(.2,.9,.3,1);font-size:14px;line-height:1.35}
 .bsd.drag>div{transition:none}
 .bsl{left:0;transform:translateX(calc(-100% + var(--o) * 100%));align-items:center;text-align:center}.bsr{right:0;transform:translateX(calc(100% - var(--o) * 100%))}
-.bsl img{width:min(36vw,150px);aspect-ratio:1;border-radius:50%;filter:drop-shadow(0 6px 12px rgba(0,0,0,.55))}.bsl b{font-family:var(--fs);font-size:30px}.bsd small{font-family:var(--fm);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-top:auto}
+.bsd .bsl img{width:min(38vw,170px);height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}.bsl b{font-family:var(--fs);font-size:30px}.bsd small{font-family:var(--fm);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-top:auto}
 .bst{font-family:var(--fs);font-size:30px;font-weight:700;color:#eeb03b}.bsr ol{margin:4px 0 0;padding-left:20px;display:grid;gap:7px}.bsr i{opacity:.75}
 .bsd::before{content:"";position:absolute;inset:0;background:rgba(10,6,3,calc(var(--o) * .45))}
 @media (prefers-reduced-motion:reduce){.bsd>div{transition:none}}
-/* Rocco's pictures are round close-ups now: keep the one in toasts inside the toast and clear of the text */
-#toast .rk{height:54px!important;width:54px;left:10px;top:50%;bottom:auto!important;margin-top:-27px;transform-origin:50% 50%}
-#toast.hasrk{padding-left:76px!important}
+/* Rocco's pictures are poster-style cutouts in the page's own colors (like the record label). A thin cream edge keeps the dark parts from melting into dark backgrounds. */
+img[src*="img/rocco-"]{filter:drop-shadow(0 0 .6px #f5ede0) drop-shadow(0 0 .6px #f5ede0) drop-shadow(0 3px 5px rgba(0,0,0,.3))}
+@media (max-width:640px){#toast.hasrk:not(.rkw){padding-left:98px!important}}
+#toast.hasrk:not(.rkw){padding-left:104px}
 .lcount{font-size:13px;color:var(--mu);font-style:italic;font-family:var(--fs)}
 body:has(.bkn) .toast{bottom:calc(250px + env(safe-area-inset-bottom))!important}
 .cred{display:grid;justify-items:center;gap:12px;margin-bottom:18px}.cred p{margin:0}
@@ -681,7 +682,7 @@ body:has(.bkn) .toast{bottom:calc(250px + env(safe-area-inset-bottom))!important
 </main>
 <dialog id="ndlg" aria-labelledby="ndT"><div class="ndh"><span class="ndg" aria-hidden="true"></span><button type="button" class="ndx" id="ndX" aria-label="Close album notes">✕</button></div><div class="nd" tabindex="0" aria-label="Album notes"><button type="button" class="ndC" id="ndC" aria-label="Zoom in on the cover"></button><p class="eyebrow" id="ndE"></p><h3 id="ndT"></h3><p class="ndA" id="ndA"></p><div class="ndR" id="ndR"></div><dl id="ndB"></dl></div><div class="ndF"><a class="go" id="ndL" target="_blank" rel="noopener">Listen ↗</a><div class="ndP" id="ndP" hidden><button type="button" class="ndp" id="ndPd">✓ Mark as heard</button><button type="button" class="ndp" id="ndPa">🎲 Pick another</button></div></div></dialog>
 <dialog id="zdlg" aria-label="Album cover"><img id="zImg" alt=""><button type="button" class="zx" aria-label="Close cover">✕</button></dialog>
-<div class="bsd" id="bsd" aria-hidden="true"><div class="bsl"><img src="img/rocco-face.webp" alt=""><b>Shh.</b><p>Rocco’s on break back here.</p><small>Staff only beyond this point</small></div>
+<div class="bsd" id="bsd" aria-hidden="true"><div class="bsl"><img src="img/rocco-sleep.webp" alt=""><b>Shh.</b><p>Rocco’s on break back here.</p><small>Staff only beyond this point</small></div>
 <div class="bsr"><span class="bst">Side B</span><p>Rare cuts the club will never pick:</p><ol><li>Bark at the Moon <i>(Rocco’s Squirrel Mix)</i></li><li>Untitled Kazoo Demo <i>— The Crate</i></li><li>Hold Music <i>(Extended Version)</i></li><li>Your Ringtone From 2007</li><li>Skip Intro <i>(Live)</i></li></ol><small>Pinch in or tap to put the page back</small></div></div>
 <footer class="cred"><p>Brought to you by <b>Nathan Schomburg</b></p><button type="button" class="wlink" id="howBtn">New here? How it works</button>
 <div class="seg thm" role="group" aria-label="Light or dark look"><span class="eyebrow">Look</span><button type="button" data-thm="auto" aria-pressed="true">Auto</button><button type="button" data-thm="light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>Light</button><button type="button" data-thm="dark" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>Dark</button></div>
@@ -942,7 +943,7 @@ $("spDone").onclick=()=>{caught.add(x.t);save();redo();cheer(x.t);lastPick=null;
 $("catch").onchange=e=>{const t=e.target.dataset.t;if(t){e.target.checked?caught.add(t):caught.delete(t);save();redo();e.target.checked&&cheer(t)}};
 $("sinceList").onchange=e=>{const t=e.target.dataset.t;if(!t)return;if(e.target.checked){caught.add(t);save();redo();cheer(t)}else{skip.add(t);caught.delete(t);save();redo();toast(`<b>${esc(t)}</b> is on your catch-up list now. No rush.`,"peek")}};
 // motivation when someone ticks off a catch-up album
-let tT=0;const toast=(h,rk)=>{const e=$("toast");e.innerHTML=(rk?`<span>${h}</span>`:h)+(rk?`<img class="rk" src="img/rocco-${rk}.webp" alt="">`:"");e.classList.toggle("hasrk",!!rk);e.classList.toggle("rkw",false);e.classList.remove("on");void e.offsetWidth;e.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>e.classList.remove("on"),rk?4300:3800)};
+let tT=0;const toast=(h,rk)=>{const e=$("toast");e.innerHTML=(rk?`<span>${h}</span>`:h)+(rk?`<img class="rk" src="img/rocco-${rk}.webp" alt="">`:"");e.classList.toggle("hasrk",!!rk);e.classList.toggle("rkw",rk==="side");e.classList.remove("on");void e.offsetWidth;e.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>e.classList.remove("on"),rk?4300:3800)};
 // Rocco stickers: load them early so the first cheer shows him straight away
 setTimeout(()=>["sit","peek","sleep","party","side"].forEach(n=>{new Image().src=`img/rocco-${n}.webp`}),2500);
 function cheer(t){cheer0(t);const e=$("toast");e.insertAdjacentHTML("beforeend",`<button type="button" class="tundo" data-t="${esc(t)}">Undo</button>`);clearTimeout(tT);tT=setTimeout(()=>e.classList.remove("on"),6500)}
