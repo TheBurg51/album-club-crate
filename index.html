@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{const t=JSON.parse(localStorage.getItem("ac.theme"));if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t}}catch(e){}</script>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover">
 <title>Album Club Crate</title>
 <meta name="description" content="The Album of the Week Club's trip through Rolling Stone's 500 Greatest Albums, two a week. See what we've heard, what's on this week and what's left.">
 <meta property="og:type" content="website">
@@ -494,6 +494,9 @@ a.lac,
 .spc a.tt{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 /* stop accidental zoom on phones: no double-tap zoom anywhere, and text boxes at 16px so iPhones don't zoom in when you tap them. Pinch zoom stays on for people who need it. */
 html{touch-action:manipulation}
+/* nothing may stick out past the screen edge, so the page can't be pinched smaller than its normal size */
+html,body{overflow-x:clip}
+@media (max-width:350px){.svc.twsvc{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:640px){input,select,textarea{font-size:16px!important}}
 .lcount{font-size:13px;color:var(--mu);font-style:italic;font-family:var(--fs)}
 body:has(.bkn) .toast{bottom:calc(250px + env(safe-area-inset-bottom))!important}
