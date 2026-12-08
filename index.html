@@ -498,6 +498,15 @@ html{touch-action:manipulation}
 html,body{overflow-x:clip}
 @media (max-width:350px){.svc.twsvc{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:640px){input,select,textarea{font-size:16px!important}}
+/* B-sides easter egg: pinch out past normal size and the curtains part */
+.bsd{position:fixed;inset:0;z-index:60;pointer-events:none;--o:0}.bsd.lock{pointer-events:auto}
+.bsd>div{position:absolute;top:0;bottom:0;width:min(46vw,260px);background:#2b1d14 url(img/wood.jpg) center/cover;color:#f5ede0;padding:calc(env(safe-area-inset-top) + 70px) 16px 20px;display:flex;flex-direction:column;gap:8px;box-shadow:0 0 40px rgba(0,0,0,.55);transition:transform .35s cubic-bezier(.2,.9,.3,1);font-size:14px;line-height:1.35}
+.bsd.drag>div{transition:none}
+.bsl{left:0;transform:translateX(calc(-100% + var(--o) * 100%));align-items:center;text-align:center}.bsr{right:0;transform:translateX(calc(100% - var(--o) * 100%))}
+.bsl img{width:78%;max-width:170px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}.bsl b{font-family:var(--fs);font-size:30px}.bsd small{font-family:var(--fm);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-top:auto}
+.bst{font-family:var(--fs);font-size:30px;font-weight:700;color:#eeb03b}.bsr ol{margin:4px 0 0;padding-left:20px;display:grid;gap:7px}.bsr i{opacity:.75}
+.bsd::before{content:"";position:absolute;inset:0;background:rgba(10,6,3,calc(var(--o) * .45))}
+@media (prefers-reduced-motion:reduce){.bsd>div{transition:none}}
 .lcount{font-size:13px;color:var(--mu);font-style:italic;font-family:var(--fs)}
 body:has(.bkn) .toast{bottom:calc(250px + env(safe-area-inset-bottom))!important}
 .cred{display:grid;justify-items:center;gap:12px;margin-bottom:18px}.cred p{margin:0}
@@ -669,6 +678,8 @@ body:has(.bkn) .toast{bottom:calc(250px + env(safe-area-inset-bottom))!important
 </main>
 <dialog id="ndlg" aria-labelledby="ndT"><div class="ndh"><span class="ndg" aria-hidden="true"></span><button type="button" class="ndx" id="ndX" aria-label="Close album notes">✕</button></div><div class="nd" tabindex="0" aria-label="Album notes"><button type="button" class="ndC" id="ndC" aria-label="Zoom in on the cover"></button><p class="eyebrow" id="ndE"></p><h3 id="ndT"></h3><p class="ndA" id="ndA"></p><div class="ndR" id="ndR"></div><dl id="ndB"></dl></div><div class="ndF"><a class="go" id="ndL" target="_blank" rel="noopener">Listen ↗</a><div class="ndP" id="ndP" hidden><button type="button" class="ndp" id="ndPd">✓ Mark as heard</button><button type="button" class="ndp" id="ndPa">🎲 Pick another</button></div></div></dialog>
 <dialog id="zdlg" aria-label="Album cover"><img id="zImg" alt=""><button type="button" class="zx" aria-label="Close cover">✕</button></dialog>
+<div class="bsd" id="bsd" aria-hidden="true"><div class="bsl"><img src="img/rocco-sleep.webp" alt=""><b>Shh.</b><p>Rocco’s on break back here.</p><small>Staff only beyond this point</small></div>
+<div class="bsr"><span class="bst">Side B</span><p>Rare cuts the club will never pick:</p><ol><li>Bark at the Moon <i>(Rocco’s Squirrel Mix)</i></li><li>Untitled Kazoo Demo <i>— The Crate</i></li><li>Hold Music <i>(Extended Version)</i></li><li>Your Ringtone From 2007</li><li>Skip Intro <i>(Live)</i></li></ol><small>Pinch in or tap to put the page back</small></div></div>
 <footer class="cred"><p>Brought to you by <b>Nathan Schomburg</b></p><button type="button" class="wlink" id="howBtn">New here? How it works</button>
 <div class="seg thm" role="group" aria-label="Light or dark look"><span class="eyebrow">Look</span><button type="button" data-thm="auto" aria-pressed="true">Auto</button><button type="button" data-thm="light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>Light</button><button type="button" data-thm="dark" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>Dark</button></div>
 <details class="help"><summary>Something not working?</summary><div><button type="button" class="wlink" id="resetBtn">Reset it</button><span>Clears the saved copy of the page. Your ticks and ratings stay.</span><button type="button" class="wlink" id="covBtn">Check covers</button><span>Finds album covers that won’t load on this phone.</span></div></details></footer>
@@ -1402,6 +1413,19 @@ sc.addEventListener("scroll",()=>requestAnimationFrame(draw),{passive:true});new
 safe("no menus on controls",()=>{const Z="#crate,.crate,.mag,.deck,.rdeck,.rec,#arm,.cv,a.cvl,a.lac,.ndC,.vt,.svc,.lgsw,.ndP,.ndR,.lgo,#chd,.holbar svg,.shr,.wrapd .wrb,#spin,#spDone,.rfb,.dots,.la a.ttl,.twc a.ttl,.spc a.tt";
 document.addEventListener("contextmenu",e=>{if(e.target.closest(Z)&&!e.target.closest("input,textarea,#zdlg"))e.preventDefault()});
 document.addEventListener("dragstart",e=>{if(e.target.closest&&e.target.closest(Z))e.preventDefault()})});
+// B-sides: pinching OUT while the page is already at normal size slides two hidden panels in from the sides.
+// Pinch far enough and they stay open until you tap. Works with Safari's gesture events and plain two-finger touches.
+safe("b-sides",()=>{const B=$("bsd");let d0=0,on=false,lock=false;const vv=()=>window.visualViewport?visualViewport.scale:1;
+const set=o=>{o=Math.max(0,Math.min(1,o));B.style.setProperty("--o",o);return o};
+const shut=()=>{lock=false;B.classList.remove("lock");set(0)};
+const go=sc=>{if(lock&&sc>1.05)return shut();if(document.querySelector("dialog[open]")||vv()>1.02)return;if(sc>=1&&!on)return;on=true;B.classList.add("drag");set((1-sc)/.3)};
+const end=()=>{if(!on)return;on=false;B.classList.remove("drag");const o=+B.style.getPropertyValue("--o");if(o>.7){set(1);lock=true;B.classList.add("lock");if(!store.get("ac.bside",0)){store.set("ac.bside",1);toast("You found the B-sides \u{1F575}\uFE0F")}}else set(0)};
+document.addEventListener("gesturechange",e=>go(e.scale));document.addEventListener("gestureend",end);
+const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+document.addEventListener("touchstart",e=>{if(e.touches.length===2&&!("ongesturechange" in window))d0=dist(e.touches)},{passive:true});
+document.addEventListener("touchmove",e=>{if(d0&&e.touches.length===2)go(dist(e.touches)/d0)},{passive:true});
+document.addEventListener("touchend",e=>{if(d0&&e.touches.length<2){d0=0;end()}},{passive:true});
+B.addEventListener("click",()=>{if(lock)shut()})});
 // The log / All 500 switch: All 500 swaps the log for the whole list in the same spot (no extra section on the page)
 safe("log switch",()=>{const B=Q("#s-log .lgsw button"),lb=$("logBody"),wl=$("s-left"),h=$("logH"),n=$("logN");
 const set=v=>{const all=v==="all";B.forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));lb.hidden=all;wl.hidden=!all;h.textContent=all?"All 500":"The log";n.textContent=all?$("leftN").textContent:""};
