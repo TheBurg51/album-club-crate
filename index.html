@@ -380,7 +380,8 @@ html:root.hol{--jbg:color-mix(in srgb,var(--hc) 58%,#000);--jbgp:color-mix(in sr
 html:root.hol-easter{--jbg:color-mix(in srgb,var(--hc) 64%,#c98aa6);--jbgp:color-mix(in srgb,var(--hc) 54%,#c98aa6)}
 @media (max-width:640px){html.hol nav.jump{background:color-mix(in srgb,var(--hc) 94%,transparent);border-color:color-mix(in srgb,var(--hs) 60%,transparent)}
 html.hol nav.jump a{color:var(--ht)}}
-.holbar p{margin:0;font-size:15px;line-height:1.4}.holbar b{font-family:var(--fd);font-size:18px}
+.holbar p{margin:0;font-size:15px;line-height:1.4;flex:1}
+.hsw{display:flex;flex-direction:column;gap:6px;flex:none;margin-left:2px}.hsw button{width:40px;height:40px;border-radius:50%;border:1.5px solid color-mix(in srgb,currentColor 35%,transparent);background:none;font-size:19px;line-height:1;cursor:pointer;opacity:.55;transition:opacity .2s,background .2s}.hsw button[aria-pressed="true"]{opacity:1;background:color-mix(in srgb,currentColor 18%,transparent);border-color:currentColor}.hsw button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.holbar b{font-family:var(--fd);font-size:18px}
 .hbi{font-size:30px;flex:none;line-height:1}.holbar .men{width:112px;height:auto}.holbar .tree{width:58px;height:auto;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
 .tree .tw{transform-origin:center;transform-box:fill-box;animation:tw 1.6s ease-in-out infinite alternate}.tree .star.on{filter:drop-shadow(0 0 3px #f4c84a)}@keyframes tw{from{opacity:.55;transform:scale(.85)}to{opacity:1;transform:scale(1.12)}}
 .men .fl{transform-origin:center bottom;transform-box:fill-box;animation:fl 1.1s ease-in-out infinite alternate}
@@ -489,6 +490,7 @@ a.lac,
 #spDone,
 .rfb,
 .dots,
+.hsw,
 .la a.ttl,
 .twc a.ttl,
 .spc a.tt{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
@@ -837,7 +839,7 @@ const LINER={"Conditions":"Producer Jim Abbiss (Arctic Monkeys, Adele) finished 
 // holiday bonus albums for this week, on top of the regular two: same format as R plus the holiday as the 8th item
 const BONUS=[].map(row).filter(x=>x.w===NEXT[0].w);
 const $=id=>document.getElementById(id);
-const NOTES=[{v:"2.7",d:"Dec 6, 2026",items:["A shorter page: Your crate now sits right under this week\u2019s albums, Wrapped folds into a slim bar after you\u2019ve seen it, and the deeper stats live under More stats.", "Tap any album\u2019s cover or title for its details: the vibe, what to pair it with, why it matters and who it influenced. Swipe down to close, tap the cover to zoom.", "\ud83c\udfb2 Pick one for me opens the album\u2019s details, with Mark as heard and Pick another right there.", "All 500: switch the log to the full list, with the ones we\u2019ve played checked off. Search it, or hide what we\u2019ve heard.", "Turntable: scratch the record with the needle up, songs fade out at the end, and it no longer stops your Spotify.", "YouTube and Amazon join the Listen on switch. Rate albums right in their details. The log shows your rating at a glance. Plus a Share button, links to Rolling Stone\u2019s list, and holiday looks with a Hanukkah menorah and a 12-day Christmas tree."]},
+const NOTES=[{v:"2.7",d:"Dec 6, 2026",items:["A shorter page: Your crate now sits right under this week\u2019s albums, Wrapped folds into a slim bar after you\u2019ve seen it, and the deeper stats live under More stats.", "Tap any album\u2019s cover or title for its details: the vibe, what to pair it with, why it matters and who it influenced. Swipe down to close, tap the cover to zoom.", "\ud83c\udfb2 Pick one for me opens the album\u2019s details, with Mark as heard and Pick another right there.", "All 500: switch the log to the full list, with the ones we\u2019ve played checked off. Search it, or hide what we\u2019ve heard.", "Turntable: scratch the record with the needle up, songs fade out at the end, and it no longer stops your Spotify.", "YouTube and Amazon join the Listen on switch. Rate albums right in their details. The log shows your rating at a glance. Plus a Share button, links to Rolling Stone\u2019s list, and holiday looks with a Hanukkah menorah and a 12-day Christmas tree (tap \ud83d\udd4e or \ud83c\udf84 to pick your countdown)."]},
 {v:"2.6",d:"Nov 30, 2026",items:["On phones: a tab bar at the bottom, and \u201cThe Crate\u201d stays at the top as you scroll.","Pick Spotify, Apple Music or TIDAL above this week\u2019s albums. Every Listen link follows it.","Bigger rating buttons, an Auto/Light/Dark switch, and a Wrapped you can hide.","Slide your finger across Every slot on the list to see each album.","Missing covers show the album\u2019s initials, and Cover check at the bottom shows why.","Safer progress: a warning if your phone can\u2019t save, and restore from your crate link."]}
 ];
 const picks={Nathan:"Yumeno Garden",Devo:"Coming Home",Neil:"Petals for Armor","George Price":"E. 1999 Eternal","Bryan Bland":"Peripheral Vision",Jerry:"Abandoned Luncheonette",Arianne:"Conditions"};
@@ -1287,7 +1289,16 @@ juneteenth:()=>d.getDate()===19?["\u2605","<b>Happy Juneteenth.</b> On June 19, 
 july4:()=>{const m=d.getMonth(),dt=d.getDate();return m===6&&dt===4?["\u{1F386}","<b>Happy Fourth of July!</b> Fireworks optional, turntable mandatory."]:m===6&&dt===5?["\u{1F386}","<b>Hope you had a great Fourth!</b>"]:["\u{1F386}",`<b>Fourth of July week on the Crate.</b> ${until(new Date(Y,6,4),"the Fourth")}`]},
 halloween:()=>d.getDate()===31?["\u{1F383}","<b>Happy Halloween!</b> Something spooky on the turntable tonight?"]:["\u{1F383}",`<b>Spooky season on the Crate.</b> ${until(new Date(Y,9,31),"Halloween")}`],
 thanksgiving:()=>{const n=left(H.tg);return n===0?["\u{1F983}","<b>Happy Thanksgiving</b> from Rocco and the Crate!"]:n<0?["\u{1F983}","<b>Hope you had a great Thanksgiving!</b> Leftovers and a record?"]:["\u{1F983}",`<b>Thanksgiving week on the Crate.</b> ${n===1?"It\u2019s tomorrow.":`Thanksgiving is Thursday, Nov ${H.tg.getDate()}.`}`]}};
-const [ic,msg]=G[k]();const hb=$("holbar");hb.innerHTML=`<span class="hbi">${ic}</span><p>${msg}</p>`;hb.hidden=false;
+// December: when Christmas and Hanukkah share the month, people can pick which countdown the strip shows (remembered per phone, ac.holv)
+const both=(k==="christmas"||k==="hanukkah")&&d.getMonth()===11&&!!H.hkNext,dt0=d.getDate(),hkS=H.hkNext,bc=k==="hanukkah"?undefined:"#eeb03b";
+const V={hk:()=>{if(H.night)return[men(H.night,bc),`<b>Happy Hanukkah!</b> ${H.end?"Last day of the festival of lights.":`Tonight is the ${ord[H.night-1]} night.`} Chag sameach from the Crate.`];
+ if(d<hkS){const n=Math.round((hkS-new Date(Y,d.getMonth(),dt0))/864e5);return[men(0,bc),`<b>${n===1?"Hanukkah starts tonight":`${n} days till Hanukkah`}.</b> ${n===1?"The first candle goes on at sundown.":`The first candle goes on ${DAY[hkS.getDay()]} night, Dec ${hkS.getDate()}.`}`]}
+ return[men(8,bc),"<b>Hanukkah wrapped up</b> for this year. Chag sameach from the Crate."]},
+ xm:()=>{if(dt0>=13||dt0>25)return G.christmas();const n=25-dt0;return[tree(0),`<b>${n} days till Christmas.</b> The tree goes up Dec 13, with a new ornament every day after.`]}};
+let view=both?store.get("ac.holv",null):null;if(view&&!V[view])view=null;
+const draw=()=>{const [ic,msg]=view?V[view]():G[k]();const hb=$("holbar"),auto=view||(/class="men"/.test(ic)?"hk":"xm");
+hb.innerHTML=`<span class="hbi">${ic}</span><p>${msg}</p>${both?`<span class="hsw" role="group" aria-label="Countdown"><button type="button" data-v="hk" aria-pressed="${auto==="hk"}" aria-label="Show the Hanukkah countdown">\u{1F54E}</button><button type="button" data-v="xm" aria-pressed="${auto==="xm"}" aria-label="Show the Christmas countdown">\u{1F384}</button></span>`:""}`;hb.hidden=false;
+hb.querySelectorAll(".hsw button").forEach(b=>b.onclick=()=>{view=b.dataset.v;store.set("ac.holv",view);draw()})};draw();
 // the slim "The Crate" bar that shows once you scroll gets the same theme
 const IC={christmas:["\u{1F384}","\u2744\uFE0F"],hanukkah:["\u{1F54E}","\u2728"],newyear:["\u{1F942}","\u2728"],stpat:["\u2618\uFE0F","\u2618\uFE0F"],easter:["\u{1F423}","\u{1F337}"],juneteenth:["\u2605","\u2605"],july4:["\u{1F386}","\u{1F387}"],halloween:["\u{1F383}","\u{1F987}"],thanksgiving:["\u{1F983}","\u{1F342}"]}[k];
 const ch=$("chd");if(ch)ch.innerHTML=`<span class="chi" aria-hidden="true">${IC[0]}</span>The Crate<span class="chi" aria-hidden="true">${IC[1]}</span>`})();
@@ -1415,7 +1426,7 @@ const draw=()=>{const n=Math.ceil((sc.scrollWidth-4)/Math.max(1,sc.clientWidth))
 sc.addEventListener("scroll",()=>requestAnimationFrame(draw),{passive:true});new ResizeObserver(draw).observe(sc);setTimeout(draw,600)})});
 // long-press / right-click menus are off on controls, covers, the grid, the turntable and the swipe deck, where a menu only gets in the way.
 // Text you might want to copy (album notes, the log text, the whole list, release notes) and the zoomed cover (so you can save it) keep theirs.
-safe("no menus on controls",()=>{const Z="#crate,.crate,.mag,.deck,.rdeck,.rec,#arm,.cv,a.cvl,a.lac,.ndC,.vt,.svc,.lgsw,.ndP,.ndR,.lgo,#chd,.holbar svg,.shr,.wrapd .wrb,#spin,#spDone,.rfb,.dots,.la a.ttl,.twc a.ttl,.spc a.tt";
+safe("no menus on controls",()=>{const Z="#crate,.crate,.mag,.deck,.rdeck,.rec,#arm,.cv,a.cvl,a.lac,.ndC,.vt,.svc,.lgsw,.ndP,.ndR,.lgo,#chd,.holbar svg,.shr,.wrapd .wrb,#spin,#spDone,.rfb,.dots,.hsw,.la a.ttl,.twc a.ttl,.spc a.tt";
 document.addEventListener("contextmenu",e=>{if(e.target.closest(Z)&&!e.target.closest("input,textarea,#zdlg"))e.preventDefault()});
 document.addEventListener("dragstart",e=>{if(e.target.closest&&e.target.closest(Z))e.preventDefault()})});
 // B-sides: pinching OUT while the page is already at normal size slides two hidden panels in from the sides.
