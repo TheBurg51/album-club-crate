@@ -502,7 +502,7 @@ html,body{overflow-x:clip}
 @media (max-width:350px){.svc.twsvc{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:640px){input,select,textarea{font-size:16px!important}}
 /* B-sides easter egg: pinch out past normal size and the curtains part */
-.bsd{position:fixed;inset:0;z-index:60;pointer-events:none;--o:0}.bsd.lock{pointer-events:auto}
+.bsd{position:fixed;inset:0;z-index:60;pointer-events:none;--o:0}.bsd:not(.awake){display:none}.bsd.lock{pointer-events:auto}
 .bsd>div{position:absolute;top:0;bottom:0;width:min(46vw,260px);color:#2b211a;background:repeating-linear-gradient(90deg,rgba(80,50,20,.07) 0 2px,transparent 2px 7px),radial-gradient(120% 60% at 30% 20%,rgba(255,240,210,.22),transparent 60%),linear-gradient(180deg,#c99d66,#b9894f);padding:calc(env(safe-area-inset-top) + 70px) 16px 20px;display:flex;flex-direction:column;gap:8px;box-shadow:0 0 40px rgba(0,0,0,.55);transition:transform .35s cubic-bezier(.2,.9,.3,1);font-size:14px;line-height:1.35}
 .bsd.drag>div{transition:none}
 .bsl{left:0;transform:translateX(calc(-100% + var(--o) * 100%));align-items:center;text-align:center;box-shadow:inset -10px 0 14px -8px rgba(60,35,10,.45),0 0 40px rgba(0,0,0,.55)!important}.bsr{right:0;transform:translateX(calc(100% - var(--o) * 100%));box-shadow:inset 10px 0 14px -8px rgba(60,35,10,.45),0 0 40px rgba(0,0,0,.55)!important}
@@ -691,7 +691,7 @@ body:has(.bkn) .toast{bottom:calc(250px + env(safe-area-inset-bottom))!important
 </main>
 <dialog id="ndlg" aria-labelledby="ndT"><div class="ndh"><span class="ndg" aria-hidden="true"></span><button type="button" class="ndx" id="ndX" aria-label="Close album notes">✕</button></div><div class="nd" tabindex="0" aria-label="Album notes"><button type="button" class="ndC" id="ndC" aria-label="Zoom in on the cover"></button><p class="eyebrow" id="ndE"></p><h3 id="ndT"></h3><p class="ndA" id="ndA"></p><div class="ndR" id="ndR"></div><dl id="ndB"></dl></div><div class="ndF"><a class="go" id="ndL" target="_blank" rel="noopener">Listen ↗</a><div class="ndP" id="ndP" hidden><button type="button" class="ndp" id="ndPd">✓ Mark as heard</button><button type="button" class="ndp" id="ndPa">🎲 Pick another</button></div></div></dialog>
 <dialog id="zdlg" aria-label="Album cover"><img id="zImg" alt=""><button type="button" class="zx" aria-label="Close cover">✕</button></dialog>
-<div class="bsd" id="bsd" aria-hidden="true"><div class="bsl"><span class="stamp">This side up ↑</span><img src="img/rocco-sleep.webp?v=2" alt=""><b>Shh.</b><p>Rocco’s on break back here.</p><small>Staff only beyond this point</small></div>
+<div class="bsd" id="bsd" aria-hidden="true"><div class="bsl"><span class="stamp">This side up ↑</span><img data-src="img/rocco-sleep.webp?v=3" alt=""><b>Shh.</b><p>Rocco’s on break back here.</p><small>Staff only beyond this point</small></div>
 <div class="bsr"><span class="stamp red">Fragile · Vinyl</span><span class="bst">Side B</span><p>Rare cuts the club will never pick:</p><ol><li>Bark at the Moon <i>(Rocco’s Squirrel Mix)</i></li><li>Untitled Kazoo Demo <i>— The Crate</i></li><li>Hold Music <i>(Extended Version)</i></li><li>Your Ringtone From 2007</li><li>Skip Intro <i>(Live)</i></li></ol><small>Pinch in or tap to put the page back</small></div></div>
 <footer class="cred"><p>Brought to you by <b>Nathan Schomburg</b></p><button type="button" class="wlink" id="howBtn">New here? How it works</button>
 <div class="seg thm" role="group" aria-label="Light or dark look"><span class="eyebrow">Look</span><button type="button" data-thm="auto" aria-pressed="true">Auto</button><button type="button" data-thm="light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>Light</button><button type="button" data-thm="dark" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>Dark</button></div>
@@ -895,7 +895,9 @@ function setSvc(s){SVC[s]||(s="spotify");store.set("ac.svc",s);sb.forEach(b=>b.s
 sb.forEach(b=>b.onclick=()=>setSvc(b.dataset.svc));setSvc(store.get("ac.svc","spotify"));
 const sel=$("joinSel"),NW=NEXT[0].w;
 sel.innerHTML='<option value="">Pick a week</option>'+Array.from({length:NW},(_,i)=>{i=NW-i;return`<option value="${i}">Week ${i} · ${wkStart(i).toLocaleDateString("en-US",{month:"short",day:"numeric"})}${i==NW?" (this week)":""}</option>`}).join("")+'<option value="0">Day one (I did the April warm-up)</option>';
-let DUR=store.get("ac.dur",{});
+// LEN: each album's running time in minutes (songs only), saved by the Sunday update so phones skip the Apple lookups.
+const LEN={};
+let DUR=Object.assign(store.get("ac.dur",{}),LEN);
 let join=store.get("ac.join",null),caught=new Set(store.get("ac.caught",[])),skip=new Set(store.get("ac.skip",[]));
 // heard it after all: an album you unticked since joining and then ticked off goes back to plain "heard"
 const unskip=()=>caught.forEach(t=>{if(skip.has(t)){skip.delete(t);caught.delete(t)}});unskip();
@@ -917,7 +919,9 @@ Q("#sv button").forEach(b=>b.onclick=()=>{sv=b.dataset.v;store.set("ac.sv",sv);r
 // Albums without a known length count as the average of the rest.
 function hrs(S){const k=S.filter(x=>x.am&&DUR[x.am]>0),t=k.reduce((s,x)=>s+DUR[x.am],0);return k.length?(t+t/k.length*(S.length-k.length))/60:null}
 setTimeout(async()=>{if(LITE){window.HRS_DONE=1;return renderStats()}const todo=[...new Set(A.filter(x=>x.am&&!(x.am in DUR)).map(x=>x.am))];if(!todo.length){window.HRS_DONE=1;return renderStats()}let n=0;const done=()=>{store.set("ac.dur",DUR);renderStats()};
-await Promise.all([0,1].map(async()=>{while(todo.length){if(document.hidden)await new Promise(r=>document.addEventListener("visibilitychange",r,{once:true}));const id=todo.shift();try{const d=await jsonp(`https://itunes.apple.com/lookup?id=${id}&entity=song&limit=200`);DUR[id]=Math.round(d.results.filter(r=>r.wrapperType==="track"&&r.kind==="song").reduce((s,r)=>s+(r.trackTimeMillis||0),0)/60000)}catch(e){}if(++n%10===0)done()}}));window.HRS_DONE=1;done()},4500);
+// Lengths still unknown are looked up four albums per request (one request used to cover one album).
+const tl=r=>r.wrapperType==="track"&&r.kind==="song",sum=(d,id)=>Math.round(d.results.filter(r=>tl(r)&&String(r.collectionId)===id).reduce((s,r)=>s+(r.trackTimeMillis||0),0)/60000);
+while(todo.length){if(document.hidden)await new Promise(r=>document.addEventListener("visibilitychange",r,{once:true}));const g=todo.splice(0,4);try{const d=await jsonp(`https://itunes.apple.com/lookup?id=${g.join(",")}&entity=song&limit=200`);for(const id of g){const m=sum(d,id);if(m)DUR[id]=m;else if(g.length>1)try{DUR[id]=sum(await jsonp(`https://itunes.apple.com/lookup?id=${id}&entity=song&limit=200`),id)}catch(e){}else DUR[id]=0}}catch(e){}if(++n%3===0)done()}window.HRS_DONE=1;done()},4500);
 const nope=t=>{const T=`<b>${esc(t)}</b>`,l=[`Rocco gives ${T} the side-eye too.`,`Not for you? Rocco\u2019s side-eye agrees.`,`Noted. Rocco wasn\u2019t feeling ${T} either.`];toast(l[Math.random()*l.length|0],"side")};
 
 // personal badges, worked out from what you've heard and rated (private, like everything in My crate)
@@ -952,9 +956,8 @@ $("spDone").onclick=()=>{caught.add(x.t);save();redo();cheer(x.t);lastPick=null;
 $("catch").onchange=e=>{const t=e.target.dataset.t;if(t){e.target.checked?caught.add(t):caught.delete(t);save();redo();e.target.checked&&cheer(t)}};
 $("sinceList").onchange=e=>{const t=e.target.dataset.t;if(!t)return;if(e.target.checked){caught.add(t);save();redo();cheer(t)}else{skip.add(t);caught.delete(t);save();redo();toast(`<b>${esc(t)}</b> is on your catch-up list now. No rush.`,"peek")}};
 // motivation when someone ticks off a catch-up album
-let tT=0;const toast=(h,rk)=>{const e=$("toast");e.innerHTML=(rk?`<span>${h}</span>`:h)+(rk?`<img class="rk" src="img/rocco-${rk}.webp?v=2" alt="">`:"");e.classList.toggle("hasrk",!!rk);e.classList.toggle("rkw",rk==="side");e.classList.remove("on");void e.offsetWidth;e.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>e.classList.remove("on"),rk?4300:3800)};
+let tT=0;const toast=(h,rk)=>{const e=$("toast");e.innerHTML=(rk?`<span>${h}</span>`:h)+(rk?`<img class="rk" src="img/rocco-${rk}.webp?v=3" alt="">`:"");e.classList.toggle("hasrk",!!rk);e.classList.toggle("rkw",rk==="side");e.classList.remove("on");void e.offsetWidth;e.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>e.classList.remove("on"),rk?4300:3800)};
 // Rocco stickers: load them early so the first cheer shows him straight away
-setTimeout(()=>["sit","peek","sleep","party","side"].forEach(n=>{new Image().src=`img/rocco-${n}.webp?v=2`}),2500);
 function cheer(t){cheer0(t);const e=$("toast");e.insertAdjacentHTML("beforeend",`<button type="button" class="tundo" data-t="${esc(t)}">Undo</button>`);clearTimeout(tT);tT=setTimeout(()=>e.classList.remove("on"),6500)}
 function cheer0(t){const m=missedAll(),left=m.filter(x=>!caught.has(x.t)).length,done=m.length-left,pick=a=>a[Math.random()*a.length|0],T=`<b>${esc(t)}</b>`;
 if(!left){toast(`\ud83c\udf89 <b>You're all caught up!</b> All ${m.length} albums heard. Rocco put on his party hat for this one.`,"party");confetti(140);return}
@@ -978,7 +981,10 @@ function renderReview(){if(!RV)return;const all=[...A,...NEXT,...BONUS];$("revie
 H("rv",all.map(a=>{const k=key(a),st=SRC[k]==="id"?["","Apple Music ID"]:SRC[k]==="pin"?["","Saved backup cover"]:ART[k]?(q++,["q",a.am?"ID not in US store, matched by search":"Matched by search"]):(x++,["x",k in ART?(a.am?"ID not in US store, no cover":"No cover found"):"Looking…"]);return`<div><i class="cv" data-k="${esc(k)}"></i><b>${esc(a.t)}</b><span>${esc(a.a)} · ${a.w?"wk "+a.w:"April"}</span><span class="s ${st[0]}">${st[1]}</span></div>`}).join(""));
 $("rvSum").textContent=`${all.length} albums · ${q} to check · ${x} missing`}
 const ini=k=>{const w=k.split("|")[0].replace(/[^\p{L}\p{N}\s]/gu,"").split(/\s+/).filter(Boolean),m=w.filter(x=>!/^(a|an|the|and|of|in|on|to|for)$/i.test(x));return((m.length?m:w).slice(0,2).map(x=>x[0]).join("")||"\u266a").toUpperCase()};
-function paintArt(){Q("[data-k]").forEach(e=>{const k=e.dataset.k,u=ART[k];e.dataset.ini||(e.dataset.ini=ini(k));if(u&&!e.classList.contains("art")){e.style.backgroundImage=`url("${u}")`;e.classList.add("art");checkArt(k,u)}})}
+// Covers load as they come near the screen, so a phone only downloads the ones someone scrolls to.
+const artIO="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;artIO.unobserve(en.target);showArt(en.target)}),{rootMargin:"600px 0px"}):null;
+function showArt(e){const k=e.dataset.k,u=ART[k];if(u&&!e.classList.contains("art")){e.style.backgroundImage=`url("${u}")`;e.classList.add("art");checkArt(k,u)}}
+function paintArt(){Q("[data-k]").forEach(e=>{const k=e.dataset.k;e.dataset.ini||(e.dataset.ini=ini(k));if(ART[k]&&!e.classList.contains("art"))artIO?artIO.observe(e):showArt(e)})}
 // in-page cover check (footer link): works in the home-screen app, which has no address bar for ?covers
 async function coverCheck(){RV=true;renderReview();paintArt();const sec=$("review"),sub=sec.querySelector(".sub");sub.textContent="Checking every cover on this device…";sec.scrollIntoView({behavior:"smooth",block:"start"});
 const all=[...A,...NEXT,...BONUS],bad=[],rows=new Map([...$("rv").children].map(d=>[d.querySelector("[data-k]").dataset.k,d]));
@@ -1095,7 +1101,7 @@ H("ms",done.map(t=>`<span class="on">${esc(t)}</span>`).join("")+(nxt?`<span cla
 if(nxt){const lo=[0,...MS[0][1]].filter(m=>m<nxt[0]).pop();$("msBar").style.width=(N-lo)/(nxt[0]-lo)*100+"%";$("msNext").textContent=`${nxt[0]-N} album${nxt[0]-N===1?"":"s"} to ${nxt[0]}`}
 function confetti(n=90){if(LITE||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=el("div");c.className="cf";const cols=window.HOL?HOL.cols:["#eeb03b","#c4552a","#ee8a55","#f2e7d8","#e07a3e"];
 for(let i=0;i<n;i++){const p=el("i");p.style.left=Math.random()*100+"%";p.style.background=cols[i%5];p.style.setProperty("--dx",(Math.random()*160-80)+"px");p.style.setProperty("--r",(Math.random()*900-450)+"deg");p.style.animationDuration=2.2+Math.random()*2+"s";p.style.animationDelay=Math.random()*.6+"s";c.append(p)}document.body.append(c);setTimeout(()=>c.remove(),5200)}
-if(fresh.length){const m=fresh[fresh.length-1];$("mscel").hidden=false;H("mscel",`<div class="bd" aria-hidden="true"><div>${m.match(/^[\d.]+%?/)?.[0]||"★"}<small>${/album/.test(m)?"ALBUMS":"CLUB"}</small></div></div><div><b>Milestone: ${esc(m)}!</b><p>Week ${lastWeek} got us there. Nice work, everybody.</p></div><img class="msrk" id="msRk" src="img/rocco-party.webp?v=2" alt="Rocco in a party hat"><button type="button" id="msAgain">Confetti!</button>`);
+if(fresh.length){const m=fresh[fresh.length-1];$("mscel").hidden=false;H("mscel",`<div class="bd" aria-hidden="true"><div>${m.match(/^[\d.]+%?/)?.[0]||"★"}<small>${/album/.test(m)?"ALBUMS":"CLUB"}</small></div></div><div><b>Milestone: ${esc(m)}!</b><p>Week ${lastWeek} got us there. Nice work, everybody.</p></div><img class="msrk" id="msRk" src="img/rocco-party.webp?v=3" alt="Rocco in a party hat"><button type="button" id="msAgain">Confetti!</button>`);
 $("msAgain").onclick=()=>{confetti();const r=$("msRk");r.classList.remove("wig");void r.offsetWidth;r.classList.add("wig")};if(store.get("ac.ms","")!==m){store.set("ac.ms",m);setTimeout(confetti,400)}}
 </script>
 <script>
@@ -1121,10 +1127,10 @@ function buildWrapped(anim){if(!WR.on)return;const d=wrData();if(!d.W.length&&!d
 // Wrapped folds to its slim bar on later visits once you've seen it (or right away if you hid it); "Show" opens it for this visit
 const wrS=v=>{try{return v===undefined?sessionStorage.getItem("ac.wrnow"):sessionStorage.setItem("ac.wrnow",v)}catch(e){return null}};
 if(store.get("ac.wrseen",0)===d.Y&&store.get("ac.wrhide",0)!==d.Y&&!wrS()&&!WR.seen)store.set("ac.wrhide",d.Y);
-if(store.get("ac.wrhide",0)===d.Y&&location.hash!=="#wrapped"&&!wrS()){sec.classList.add("mini");sec.classList.remove("in");sec.innerHTML=`<button type="button" class="wrmini" id="wrOpen"><img src="img/rocco-party.webp?v=2" alt=""><span><b id="wrH">${esc(d.who)} Wrapped ${d.Y}</b><small>Tap to open your year in review</small></span><em>Show</em></button>`;$("wrOpen").onclick=()=>{wrS("1");sec.classList.remove("mini");buildWrapped(true);sec.scrollIntoView({behavior:"smooth",block:"start"})};return}
+if(store.get("ac.wrhide",0)===d.Y&&location.hash!=="#wrapped"&&!wrS()){sec.classList.add("mini");sec.classList.remove("in");sec.innerHTML=`<button type="button" class="wrmini" id="wrOpen"><img src="img/rocco-party.webp?v=3" alt=""><span><b id="wrH">${esc(d.who)} Wrapped ${d.Y}</b><small>Tap to open your year in review</small></span><em>Show</em></button>`;$("wrOpen").onclick=()=>{wrS("1");sec.classList.remove("mini");buildWrapped(true);sec.scrollIntoView({behavior:"smooth",block:"start"})};return}
 sec.classList.remove("mini");
 const fmt=v=>v===null||v===undefined?(window.HRS_DONE?"\u2014":"…"):Math.round(v).toLocaleString("en-US");
-sec.innerHTML=`<img class="wrrk" src="img/rocco-party.webp?v=2" alt="Rocco in a party hat">${join!==null?`<div class="wrsw" role="group" aria-label="Whose Wrapped"><button type="button" data-v="me" aria-pressed="${d.me}">Yours</button><button type="button" data-v="club" aria-pressed="${!d.me}">The club</button></div>`:""}
+sec.innerHTML=`<img class="wrrk" src="img/rocco-party.webp?v=3" alt="Rocco in a party hat">${join!==null?`<div class="wrsw" role="group" aria-label="Whose Wrapped"><button type="button" data-v="me" aria-pressed="${d.me}">Yours</button><button type="button" data-v="club" aria-pressed="${!d.me}">The club</button></div>`:""}
 <div class="eyebrow">${d.me?`Year in review · you heard ${d.W.length} of the club’s ${d.all} albums`:"Album of the Week Club · Year in review"}</div><h2 id="wrH">${esc(d.who)} Wrapped <em>${d.Y}</em></h2>
 <div class="wg">${wrNums(d).map(([v,l],i)=>`<div><b${i===1?' id="wrHrs"':""}>${fmt(v)}</b><span>${l}</span></div>`).join("")}</div>
 ${d.W.length?`<div class="wg wf">${wrFacts(d).map(([l,v])=>`<div><span>${l}</span><strong>${esc(v)}</strong></div>`).join("")}</div>`:`<p class="wrnone">Nothing ticked off yet this year. Mark the albums you've heard in My crate and your Wrapped fills in.</p>`}
@@ -1149,7 +1155,7 @@ function wrPrep(){clearTimeout(WR.t);WR.blob=null;WR.t=setTimeout(()=>wrCard().t
 const wrImg=u=>new Promise(r=>{const i=new Image();i.crossOrigin="anonymous";i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
 async function wrCard(){const d=wrData(),C=el("canvas");C.width=1080;C.height=1350;const g=C.getContext("2d"),F='Fraunces,Georgia,serif',S='"Instrument Sans",system-ui,sans-serif';
 try{await Promise.all([`700 150px Fraunces`,`italic 400 34px Fraunces`,`700 38px "Instrument Sans"`,`600 32px "Instrument Sans"`].map(f=>document.fonts.load(f)))}catch(e){}
-const row=d.fav.length?d.fav:d.liked.length?d.liked:d.st,[rk,...cov]=await Promise.all([wrImg("img/rocco-party.webp?v=2"),...row.slice(0,6).map(x=>ART[key(x)]?wrImg(ART[key(x)]):null)]);
+const row=d.fav.length?d.fav:d.liked.length?d.liked:d.st,[rk,...cov]=await Promise.all([wrImg("img/rocco-party.webp?v=3"),...row.slice(0,6).map(x=>ART[key(x)]?wrImg(ART[key(x)]):null)]);
 const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
 const wrap=(t,x,y,w,lh,max)=>{const ws=String(t).split(" ");let ln="",n=0;for(let i=0;i<ws.length;i++){const tr=ln?ln+" "+ws[i]:ws[i];if(g.measureText(tr).width>w&&ln){if(++n===max){let s=ln;while(g.measureText(s+"…").width>w&&s.length)s=s.slice(0,-1);g.fillText(s+"…",x,y);return y}g.fillText(ln,x,y);y+=lh;ln=ws[i]}else ln=tr}g.fillText(ln,x,y);return y};
 const Wd=1080,Ht=1350,P=64;
@@ -1195,10 +1201,10 @@ function rateBuild(){if(RT.busy)return;const L=rateList(),d=$("rDeck"),liked=Obj
 $("s-rate").classList.toggle("tonly",tonly);$("rateH").textContent=tonly?"Your taste":"Swipe your crate";const jl0=document.querySelector('#jump a[href="#s-rate"]');jl0&&(jl0.querySelectorAll("span").forEach(x=>x.textContent=tonly?"Taste":"Swipe"),jl0.setAttribute("aria-label",tonly?"Taste":"Swipe"));
 $("s-rate").hidden=!show;$("s-rate").classList.toggle("alldone",!L.length);const jl=document.querySelector('#jump a[href="#s-rate"]');jl&&(jl.hidden=!show);if(!show)return;
 $("rateSub").textContent=L.length?`${L.length} to rate`:"All rated";
-if(join===null){$("rateSub").textContent="";d.classList.add("done");d.innerHTML=`<div class="rdone"><img src="img/rocco-peek.webp?v=2" alt="Rocco peeking over a pillow"><b>Which albums have you heard?</b><span>Pick the week you joined in My crate (and untick anything you missed), then the albums you\u2019ve heard show up here to swipe.</span><a class="xb" href="#s-crate">Go to My crate</a></div>`;$("s-rate").classList.add("alldone");$("rUndo").disabled=true;return}
+if(join===null){$("rateSub").textContent="";d.classList.add("done");d.innerHTML=`<div class="rdone"><img src="img/rocco-peek.webp?v=3" alt="Rocco peeking over a pillow"><b>Which albums have you heard?</b><span>Pick the week you joined in My crate (and untick anything you missed), then the albums you\u2019ve heard show up here to swipe.</span><a class="xb" href="#s-crate">Go to My crate</a></div>`;$("s-rate").classList.add("alldone");$("rUndo").disabled=true;return}
 const anyHeard=A.some(x=>!missedAll().includes(x)||caught.has(x.t));
 d.classList.toggle("done",!L.length);
-d.innerHTML=L.length?L.slice(0,3).reverse().map((x,j,a)=>rateCard(x,a.length-1-j)).join(""):`<div class="rdone"><img src="img/rocco-sit.webp?v=2" alt="Rocco sitting pretty"><b>${anyHeard?"Every album you’ve heard is rated.":"Nothing to rate yet."}</b><span>${anyHeard?`${favs?`${favs} favorite${favs===1?"":"s"} · `:""}${liked} liked · ${nope} not for you. New ones show up here as you listen.`:"Tick off albums you’ve heard in My crate and they’ll show up here."}</span></div>`;
+d.innerHTML=L.length?L.slice(0,3).reverse().map((x,j,a)=>rateCard(x,a.length-1-j)).join(""):`<div class="rdone"><img src="img/rocco-sit.webp?v=3" alt="Rocco sitting pretty"><b>${anyHeard?"Every album you’ve heard is rated.":"Nothing to rate yet."}</b><span>${anyHeard?`${favs?`${favs} favorite${favs===1?"":"s"} · `:""}${liked} liked · ${nope} not for you. New ones show up here as you listen.`:"Tick off albums you’ve heard in My crate and they’ll show up here."}</span></div>`;
 $("rNo").disabled=$("rYes").disabled=$("rFav").disabled=!L.length;$("rUndo").disabled=!RT.hist.length;paintArt();const top=d.querySelector(".rc[data-top]");top&&rateDrag(top)}
 function rateVote(t,v,el){if(RT.busy)return;RT.busy=true;VOTE[t]=v;v===-1&&nope(t);store.set("ac.vote",VOTE);RT.hist.push(t);syncVotes();navigator.vibrate?.(12);
 $("rLive").textContent=`${v===2?"Favorite":v>0?"Liked":"Not for you"}: ${t}`;const c=el||$("rDeck").querySelector(".rc[data-top]");
@@ -1220,7 +1226,7 @@ window.RB=()=>{try{rateBuild()}catch(e){$("s-rate").hidden=true;throw e}};safe("
 // first visit on this device (nothing saved yet): a short welcome with what to do first. "How it works" in the footer brings it back.
 (()=>{const iosWeb=(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))&&!(matchMedia("(display-mode: standalone)").matches||navigator.standalone);
 const welcome=()=>{if(document.querySelector(".wel"))return;const o=el("div");o.className="wel";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-labelledby","welH");
-o.innerHTML=`<div class="welc"><img src="img/rocco-sit.webp?v=2" alt="Rocco sitting pretty"><h2 id="welH">Welcome to the Crate!</h2><p>We’re listening our way through Rolling Stone’s 500 Greatest Albums, together.</p><p class="welr"><b>Been here before?</b> If your ticks are gone, <button type="button" class="wlink" data-go="move">restore them from your crate link</button>.</p>
+o.innerHTML=`<div class="welc"><img src="img/rocco-sit.webp?v=3" alt="Rocco sitting pretty"><h2 id="welH">Welcome to the Crate!</h2><p>We’re listening our way through Rolling Stone’s 500 Greatest Albums, together.</p><p class="welr"><b>Been here before?</b> If your ticks are gone, <button type="button" class="wlink" data-go="move">restore them from your crate link</button>.</p>
 <ol><li><b>Two albums every Sunday.</b> They’re up top under This week’s albums, with links to listen. Twice a month it’s Show &amp; Tell: one member picks an album that’s not on the list.</li>
 <li><b>Tell the Crate when you joined.</b> Pick your first week in My crate, and you get your own list of earlier albums to catch up on, at your own pace.</li>
 <li><b>Tick, rate, swipe.</b> Tick off albums as you hear them and give them a thumbs up, down or a ★. Only you see your ratings.</li>
@@ -1418,7 +1424,7 @@ if(!nd.contains(e.target))return e.preventDefault();const top=nd.scrollTop<=0,en
 dl.addEventListener("touchend",e=>{if(!drag)return;drag=false;const v=dy/Math.max(1,e.timeStamp-t0);dy>Math.min(140,dl.offsetHeight*.25)||v>.55&&dy>40?dismiss():snap()},{passive:true});
 dl.addEventListener("touchcancel",()=>{if(drag){drag=false;snap()}},{passive:true})}
 const open=async(k,btn,pk)=>{back=btn;const P=$("ndP");P.hidden=!pk;if(pk){$("ndPd").onclick=()=>{dismiss();pk.done()};$("ndPa").onclick=()=>{dismiss();setTimeout(pk.again,240)}}const x=find(k),[t,a]=k.split("|");$("ndT").textContent=t;$("ndA").textContent=a+(x&&x.y?" \u00b7 "+x.y:"");$("ndE").textContent=x?(x.r?`#${x.r} on the list`:x.st?`${x.st}\u2019s Show & Tell`:"Off the list")+(x.w?` \u00b7 Week ${x.w}`:x.w===0?" \u00b7 Warm-up":""):"";
-$("ndR").innerHTML=x&&typeof vt==="function"?vt(x):"";const L=$("ndL"),row=btn.closest(".twc,.la,.spc");L.href=(row?.querySelector("a.ttl")||row?.querySelector("a.tt"))?.href||"#";const cv=row?.querySelector(".cv"),C=$("ndC");C.replaceChildren(...(cv?[cv.cloneNode(true)]:[]));const u=(x&&typeof ART!=="undefined"&&ART[key(x)])||(cv&&cv.classList.contains("art")&&(cv.style.backgroundImage.match(/url\("?([^")]+)/)||[])[1]);C.dataset.u=u||"";C.disabled=!u;C.dataset.alt=`Cover of ${t} by ${a}`;$("ndB").innerHTML='<dd>Loading\u2026</dd>';if(!dl.open){lock();dl.showModal()}
+$("ndR").innerHTML=x&&typeof vt==="function"?vt(x):"";const L=$("ndL"),row=btn.closest(".twc,.la,.spc");L.href=(row?.querySelector("a.ttl")||row?.querySelector("a.tt"))?.href||"#";const cv=row?.querySelector(".cv"),C=$("ndC");C.replaceChildren(...(cv?[cv.cloneNode(true)]:[]));typeof showArt==="function"&&C.querySelectorAll("[data-k]").forEach(showArt);const u=(x&&typeof ART!=="undefined"&&ART[key(x)])||(cv&&cv.classList.contains("art")&&(cv.style.backgroundImage.match(/url\("?([^")]+)/)||[])[1]);C.dataset.u=u||"";C.disabled=!u;C.dataset.alt=`Cover of ${t} by ${a}`;$("ndB").innerHTML='<dd>Loading\u2026</dd>';if(!dl.open){lock();dl.showModal()}
 try{const n=(await load())[k];const ln=x&&NEXT.concat(typeof BONUS!=="undefined"?BONUS:[]).includes(x)&&typeof LINER!=="undefined"&&LINER[t];$("ndB").innerHTML=(ln?`<div class="ndln"><dt>Liner note</dt><dd>${esc(ln)}</dd></div>`:"")+(n?F.filter(([f])=>n[f]).map(([f,l])=>`<div><dt>${l}</dt><dd>${esc(n[f])}</dd></div>`).join(""):ln?"":"<dd>No notes for this one yet.</dd>")}catch(e){$("ndB").innerHTML="<dd>Couldn\u2019t load the notes. Pull down to refresh and try again.</dd>"}};
 // tap an album's cover or title (this week's cards and the log) to open its notes; the sheet has the Listen link. Ctrl/cmd-click still opens the stream.
 window.openNotes=open;document.addEventListener("click",e=>{const a=e.target.closest(".twc a.cvl,.twc a.ttl,.la a.lac,.la a.ttl,.spc a.tt,.spc .cv")||(!e.target.closest(".vt,button,input,a,label")&&e.target.closest(".la")?.querySelector("a.ttl"));if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const row=a.closest("[data-n]");if(!row)return;e.preventDefault();open(row.dataset.n,row.querySelector("a.ttl")||row.querySelector("a.tt")||a,row.classList.contains("spc")&&$("spDone")?{done:()=>$("spDone").click(),again:()=>$("spin").click()}:null)});
@@ -1442,18 +1448,20 @@ document.addEventListener("dragstart",e=>{if(e.target.closest&&e.target.closest(
 // Pinch far enough and they stay open until you tap. Works with Safari's gesture events and plain two-finger touches.
 safe("b-sides",()=>{const B=$("bsd");let d0=0,on=false,lock=false;const vv=()=>window.visualViewport?visualViewport.scale:1;
 const set=o=>{o=Math.max(0,Math.min(1,o));B.style.setProperty("--o",o);return o};
+// The B-sides stay out of the page (so their picture and lettering aren't downloaded) until someone starts a pinch.
+const wake=()=>{if(B.classList.contains("awake"))return;B.classList.add("awake");B.querySelectorAll("img[data-src]").forEach(i=>{i.src=i.dataset.src;i.removeAttribute("data-src")})};document.addEventListener("gesturestart",wake);
 const shut=()=>{lock=false;B.classList.remove("lock");set(0)};
 const go=sc=>{if(lock&&sc>1.05)return shut();if(document.querySelector("dialog[open]")||vv()>1.02)return;if(sc>=1&&!on)return;on=true;B.classList.add("drag");set((1-sc)/.3)};
 const end=()=>{if(!on)return;on=false;B.classList.remove("drag");const o=+B.style.getPropertyValue("--o");if(o>.7){set(1);lock=true;B.classList.add("lock");if(!store.get("ac.bside",0)){store.set("ac.bside",1);toast("You found the B-sides \u{1F575}\uFE0F")}}else set(0)};
 document.addEventListener("gesturechange",e=>go(e.scale));document.addEventListener("gestureend",end);
 const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
-document.addEventListener("touchstart",e=>{if(e.touches.length===2&&!("ongesturechange" in window))d0=dist(e.touches)},{passive:true});
+document.addEventListener("touchstart",e=>{if(e.touches.length===2){wake();if(!("ongesturechange" in window))d0=dist(e.touches)}},{passive:true});
 document.addEventListener("touchmove",e=>{if(d0&&e.touches.length===2)go(dist(e.touches)/d0)},{passive:true});
 document.addEventListener("touchend",e=>{if(d0&&e.touches.length<2){d0=0;end()}},{passive:true});
 B.addEventListener("click",()=>{if(lock)shut()})});
 // The log / All 500 switch: All 500 swaps the log for the whole list in the same spot (no extra section on the page)
 safe("log switch",()=>{const B=Q("#s-log .lgsw button"),lb=$("logBody"),wl=$("s-left"),h=$("logH"),n=$("logN");
-const set=v=>{const all=v==="all";B.forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));lb.hidden=all;wl.hidden=!all;h.textContent=all?"All 500":"The log";n.textContent=all?$("leftN").textContent:""};
+const set=v=>{const all=v==="all";all&&window.loadAll&&loadAll();B.forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));lb.hidden=all;wl.hidden=!all;h.textContent=all?"All 500":"The log";n.textContent=all?$("leftN").textContent:""};
 B.forEach(b=>b.onclick=()=>set(b.dataset.v));new MutationObserver(()=>{if(!wl.hidden)n.textContent=$("leftN").textContent}).observe($("leftN"),{childList:true,characterData:true,subtree:true})});
 // The whole list: all 500 albums in rank order. Played ones get a check and their week; this week's are tagged. Search box plus "Hide ones we've heard". Names come from list.json.
 safe("whole list",()=>{const q=$("leftQ"),hd=$("leftH2"),ol=$("leftL"),heard=typeof byR!=="undefined"?byR:new Map(),now=typeof nR!=="undefined"?nR:new Map();
@@ -1462,8 +1470,9 @@ const mt=(x,v,ws)=>{const wm=v.match(/^(?:wk|week)\s*(\d+)$/);return wm?x.w==+wm
 const draw=()=>{const v=fold(q.value.trim()).replace(/\s+/g," "),ws=v.split(" ").filter(Boolean),hide=hd.checked,hit=ALL.filter(x=>!(hide&&x.h)&&mt(x,v,ws));
 ol.innerHTML=hit.length?hit.map(x=>`<li${x.h?' class="hd"':""}><span class="rk">#${x.r}</span><span class="t">${esc(x.t)}${x.now?'<span class="tw2">This week</span>':""}<span class="a">${esc(x.a)}</span></span><span class="y">${x.h?`<span class="ck">\u2713 ${x.w?"Wk "+x.w:"Warm-up"}</span>`:""}${x.y}</span></li>`).join(""):`<li class="lmsg">${hide&&ws.length&&ALL.some(x=>x.h&&mt(x,v,ws))?"We\u2019ve already heard that one. Turn off \u201cHide ones we\u2019ve heard\u201d to see it.":"Nothing on the list matches that."}</li>`;
 $("leftC").textContent=ws.length&&hit.length?`${hit.length} match${hit.length===1?"":"es"}`:"";ol.scrollTop=0};
-fetch("list.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{ALL=d.map(([r,t,a,y])=>{const x=heard.get(r),h=!!x;return{r,t,a,y,h,w:x&&x.w,now:!h&&now.has(r),s:fold(`${t} ${a} ${y}${h?" heard":""}`)}});
-const nh=ALL.filter(x=>x.h).length;$("leftN").textContent=`${nh} heard \u00b7 ${500-nh} to go`;draw()}).catch(()=>{ol.innerHTML='<li class="lmsg">Couldn\u2019t load the list. Pull down to refresh and try again.</li>'});
+// list.json is only fetched (and the 500 rows only built) the first time someone opens All 500.
+let asked=0;window.loadAll=()=>{if(asked)return;asked=1;ol.innerHTML='<li class="lmsg">Loading the list\u2026</li>';fetch("list.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{ALL=d.map(([r,t,a,y])=>{const x=heard.get(r),h=!!x;return{r,t,a,y,h,w:x&&x.w,now:!h&&now.has(r),s:fold(`${t} ${a} ${y}${h?" heard":""}`)}});
+const nh=ALL.filter(x=>x.h).length;$("leftN").textContent=`${nh} heard \u00b7 ${500-nh} to go`;draw()}).catch(()=>{asked=0;ol.innerHTML='<li class="lmsg">Couldn\u2019t load the list. Check your connection and tap All 500 again.</li>'})};
 let tm;q.oninput=()=>{clearTimeout(tm);tm=setTimeout(draw,90)};hd.onchange=()=>{store.set("ac.lhide",hd.checked);draw()}});</script>
 <script>
 // battery: pause decorations that are off screen, and go easy on data savers
