@@ -4,6 +4,7 @@ Changes to how the Album Club Crate site works. Weekly album updates, correction
 
 ## v2.7 · Dec 6, 2026
 
+- **Covers for albums with no Apple Music ID (Dec 8):** `PIN` can now hold a cover keyed by `"Title|Artist"` for an album with no Apple Music ID, as an Apple or Spotify 300px cover address. `tools/check.cjs` accepts those keys.
 - **Backend cleanup (Dec 8):**
   - Code and styles moved out of `index.html` into `app/` (one file per feature plus `app.css`). `index.html` keeps the markup and the album data block (`R`, `NEXT`, `LINER`, `BONUS`, `picks`, `LEN`, `PIN`), so a weekly update is a small change. Each link carries a content stamp (`?v=…`, set by `node tools/stamp.cjs`); the service worker (`crate-v8`) keeps each stamped file until it changes.
   - `tools/check.cjs` now also checks the album data: repeats, week order, ranks and names against `list.json`, Apple IDs, every album having notes, nothing extra in `notes.json` (an upcoming album would be a leak), `PIN`/`LEN`, the rotation, an encrypted `ahead.json`, and stale `?v=` stamps.

@@ -91,7 +91,10 @@ if (D) {
   });
   Object.keys(notes).forEach(key => { if (!seen.has(key)) bad(`notes.json has "${key}", which isn't on the site yet (upcoming albums must not be in public files)`); });
   // saved covers and lengths
+  const noId = new Set(all.filter(x => !x.am).map(x => x.t + '|' + x.a));
   Object.entries(PIN).forEach(([id, u]) => {
+    // albums with no Apple Music ID can pin a cover by "Title|Artist" (an Apple or Spotify 300px cover)
+    if (noId.has(id)) { if (!/^https:\/\/(is\d-ssl\.mzstatic\.com\/image\/thumb\/.+\/300x300bb\.jpg|i\.scdn\.co\/image\/ab67616d00001e02[0-9a-f]+)$/.test(u)) bad(`PIN ${id} doesn't look like a 300px Apple or Spotify cover address`); return; }
     if (!ids.has(id)) bad(`PIN has ${id}, which no album uses`);
     if (!/^https:\/\/is\d-ssl\.mzstatic\.com\/image\/thumb\/.+\/300x300bb\.jpg$/.test(u)) bad(`PIN ${id} doesn't look like an mzstatic 300x300bb.jpg address`);
   });
