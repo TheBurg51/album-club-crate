@@ -1,6 +1,11 @@
 // jump menu: highlight the section on screen
 // keep the bottom menu's height and the home-screen bar's height in CSS variables so nothing hides behind them
 (()=>{const r=document.documentElement.style,j=$("jump"),b=$("a2b"),set=()=>{r.setProperty("--jh",j.offsetHeight+"px");r.setProperty("--a2h",(b&&!b.hidden?b.offsetHeight:0)+"px")};set();if(window.ResizeObserver){const o=new ResizeObserver(set);o.observe(j);b&&o.observe(b)}if(b)new MutationObserver(set).observe(b,{attributes:true,attributeFilter:["hidden"]});addEventListener("resize",set)})();
+// iPhone keyboard: after typing in a box (passphrase, log or list search) the keyboard can leave the page shifted,
+// so the bottom tab bar floats halfway up the screen until the next scroll. Once the keyboard is gone, nudge the
+// page back into place (scrolling to where it already is resets it).
+(()=>{const typing=()=>document.activeElement?.matches("input,textarea,select"),fix=()=>{const v=window.visualViewport;if(v&&v.scale<1.01&&!typing()&&(v.offsetTop>1||innerHeight-v.height>1))scrollTo(scrollX,scrollY)};
+document.addEventListener("focusout",e=>{if(e.target.matches&&e.target.matches("input,textarea,select"))[60,350,700].forEach(t=>setTimeout(fix,t))})})();
 // highlight the tab for the section you're in: the last section whose top has passed about a third of the way down the screen.
 // A section whose tab is hidden (the turntable on phones) keeps the tab before it lit.
 (()=>{const links=[...Q(".jump a")],secs=links.map(a=>$(a.hash.slice(1))),nav=$("jump"),phone=()=>innerWidth<=640;let cur=null,raf=0,lock=null,lockT=0;

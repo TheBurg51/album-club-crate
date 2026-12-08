@@ -10,6 +10,6 @@ $("ahM").textContent=wk.length?"Only on this device, and only with the passphras
 H("ahL",wk.map(w=>`<div class="ahw"><div class="eyebrow">Week ${w.w} · from ${wkStart(w.w).toLocaleDateString("en-US",{month:"short",day:"numeric"})}</div><div class="tw">${w.albums.map(a=>twCard(row(a))).join("")}</div>${w.note?`<p class="sub">${esc(w.note)}</p>`:""}</div>`).join(""));
 setSvc(store.get("ac.svc","spotify"));const xs=wk.flatMap(w=>w.albums.map(row)).filter(x=>x.am&&!ART[key(x)]);paintArt();
 if(xs.length)try{const d=await jsonp("https://itunes.apple.com/lookup?id="+xs.map(x=>x.am).join(","));const m={};d.results.forEach(r=>r.artworkUrl100&&(m[r.collectionId]=r.artworkUrl100));xs.forEach(x=>{if(m[x.am])ART[key(x)]=big(m[x.am])});paintArt()}catch(e){}}
-$("ahF").onsubmit=e=>{e.preventDefault();$("ahM").textContent="Unlocking…";unlock($("ahP").value)};
+$("ahF").onsubmit=e=>{e.preventDefault();$("ahP").blur();$("ahM").textContent="Unlocking…";unlock($("ahP").value)};
 $("ahLock").onclick=()=>{try{localStorage.removeItem("ac.ahead")}catch(e){}$("ahP").value="";$("ahF").hidden=false;$("ahLock").hidden=true;H("ahL","");$("ahM").textContent="Locked."};
 const saved=store.get("ac.ahead","");saved?unlock(saved,true):$("ahM").textContent="Enter the passphrase to see what’s coming up.";setTimeout(()=>sec.scrollIntoView(),60)})();
