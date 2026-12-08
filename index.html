@@ -28,6 +28,7 @@
 <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Marker";src:url("fonts/permanent-marker.woff2") format("woff2");font-display:swap}@font-face{font-family:"Stencil";src:url("fonts/stardos-stencil-bold.woff2") format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Fraunces";src:url("fonts/fraunces.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Fraunces";src:url("fonts/fraunces-italic.woff2") format("woff2");font-weight:400 600;font-style:italic;font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url("fonts/instrument-sans.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
@@ -507,7 +508,12 @@ html,body{overflow-x:clip}
 .bsl{left:0;transform:translateX(calc(-100% + var(--o) * 100%));align-items:center;text-align:center;box-shadow:inset -10px 0 14px -8px rgba(60,35,10,.45),0 0 40px rgba(0,0,0,.55)!important}.bsr{right:0;transform:translateX(calc(100% - var(--o) * 100%));box-shadow:inset 10px 0 14px -8px rgba(60,35,10,.45),0 0 40px rgba(0,0,0,.55)!important}
 .bsd .stamp{align-self:center;font-family:var(--fm);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#3a2a1c;border:2px solid currentColor;border-radius:3px;padding:3px 8px;transform:rotate(-4deg);opacity:.7;margin-bottom:6px}.bsd .stamp.red{color:#a3301a;transform:rotate(3deg)}
 .bsd .bsl img{width:min(38vw,170px);height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}.bsl b{font-family:var(--fs);font-size:30px}.bsd small{font-family:var(--fm);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-top:auto}
-.bst{font-family:var(--fs);font-size:30px;font-weight:700;color:#8a2f14}.bsr ol{margin:4px 0 0;padding-left:20px;display:grid;gap:7px}.bsr i{opacity:.75}
+/* box-label lettering: a stencil for the big label, Sharpie for everything written on the box */
+.bsd>div{font-family:"Marker",var(--fb,sans-serif);color:#1f1712;font-size:15px;line-height:1.35}
+.bst{font-family:"Stencil",var(--fs);font-size:clamp(26px,8.4vw,38px);white-space:nowrap;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7a2a12;opacity:.88;line-height:1}
+.bsl b{font-family:"Marker",var(--fs)!important;font-weight:400;font-size:34px!important;transform:rotate(-3deg)}.bsr ol{gap:9px!important}.bsr i{opacity:.7;font-style:normal}
+.bsd small{font-family:"Stencil",var(--fm)!important;font-weight:700;font-size:13px!important;letter-spacing:.1em!important}
+.bsd .stamp{font-family:"Stencil",var(--fm)!important;font-size:12px!important;letter-spacing:.1em!important;white-space:nowrap}.bsr ol{margin:4px 0 0;padding-left:20px;display:grid;gap:7px}.bsr i{opacity:.75}
 .bsd::before{content:"";position:absolute;inset:0;background:rgba(10,6,3,calc(var(--o) * .45))}
 @media (prefers-reduced-motion:reduce){.bsd>div{transition:none}}
 /* Rocco's pictures are poster-style cutouts in the page's own colors (like the record label). A thin cream edge keeps the dark parts from melting into dark backgrounds. */
