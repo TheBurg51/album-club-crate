@@ -4,8 +4,15 @@
 // iPhone keyboard: after typing in a box (passphrase, log or list search) the keyboard can leave the page shifted,
 // so the bottom tab bar floats halfway up the screen until the next scroll. Once the keyboard is gone, nudge the
 // page back into place (scrolling to where it already is resets it).
-(()=>{const typing=()=>document.activeElement?.matches("input,textarea,select"),fix=()=>{const v=window.visualViewport;if(v&&v.scale<1.01&&!typing()&&(v.offsetTop>1||innerHeight-v.height>1))scrollTo(scrollX,scrollY)};
-document.addEventListener("focusout",e=>{if(e.target.matches&&e.target.matches("input,textarea,select"))[60,350,700].forEach(t=>setTimeout(fix,t))})})();
+// Sometimes iPhone also leaves what's on screen out of step with the page after a pinch, which drags the bars
+// pinned to the top and bottom into the middle of the screen. At normal zoom, the bars follow what's actually on
+// screen (--vvt / --vvb), so they stay put whatever iPhone does.
+(()=>{const v=window.visualViewport,r=document.documentElement.style,typing=()=>document.activeElement?.matches("input,textarea,select");
+const fix=()=>{if(v&&v.scale<1.01&&!typing()&&(v.offsetTop>1||innerHeight-v.height>1))scrollTo(scrollX,scrollY)};
+document.addEventListener("focusout",e=>{if(e.target.matches&&e.target.matches("input,textarea,select"))[60,350,700].forEach(t=>setTimeout(fix,t))});
+if(!v)return;let raf=0;const follow=()=>{raf=0;let t=0,b=0;if(v.scale<1.01&&!typing()){t=Math.round(v.offsetTop);b=Math.round(v.offsetTop+v.height-innerHeight);if(Math.abs(t)<2)t=0;if(Math.abs(b)<2)b=0}
+r.setProperty("--vvt",t+"px");r.setProperty("--vvb",b+"px")};const q=()=>{raf||(raf=requestAnimationFrame(follow))};
+v.addEventListener("scroll",q);v.addEventListener("resize",q);addEventListener("scroll",q,{passive:true});document.addEventListener("focusout",()=>setTimeout(q,400));q()})();
 // highlight the tab for the section you're in: the last section whose top has passed about a third of the way down the screen.
 // A section whose tab is hidden (the turntable on phones) keeps the tab before it lit.
 (()=>{const links=[...Q(".jump a")],secs=links.map(a=>$(a.hash.slice(1))),nav=$("jump"),phone=()=>innerWidth<=640;let cur=null,raf=0,lock=null,lockT=0;

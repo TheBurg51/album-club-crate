@@ -514,3 +514,5 @@ body:has(.bkn) .toast{bottom:calc(250px + env(safe-area-inset-bottom))!important
 :root[data-theme=dark] .st:not(.hl){background:color-mix(in srgb,var(--sk) 24%,var(--sh));color:var(--in)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .swt{background:color-mix(in srgb,var(--sk) 24%,var(--sh));color:var(--in)}}
 :root[data-theme=dark] .swt{background:color-mix(in srgb,var(--sk) 24%,var(--sh));color:var(--in)}
+/* keep pinned bars on screen if iPhone leaves the visible area out of step with the page (see jump.js) */
+nav.jump,.a2b{translate:0 var(--vvb,0px)}.chd,body::before{translate:0 var(--vvt,0px)}
