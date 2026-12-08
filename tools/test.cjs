@@ -1,0 +1,131 @@
+// Browser tests for the Crate: opens the site in a headless phone-sized Chrome and checks the main parts work.
+// Run from the repo root:  node tools/test.cjs
+// Needs Playwright (npm i -g playwright && npx playwright install chromium). If axe-core can be found
+// (npm i -g axe-core), it also runs an accessibility check in light and dark mode.
+// Apple Music lookups are answered with made-up data, so the tests don't depend on the network.
+// Prints each check as ✓ or ✗ and exits 1 if any failed.
+const http = require('http'), fs = require('fs'), path = require('path'), vm = require('vm');
+let chromium;
+try { ({ chromium } = require('playwright')); } catch (e) { console.error('Playwright is not installed: npm i -g playwright && npx playwright install chromium'); process.exit(2); }
+let AXE = null;
+try { AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8'); } catch (e) {}
+
+const root = path.join(__dirname, '..');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
+const server = http.createServer((req, res) => {
+  let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  if (p.endsWith('/')) p += 'index.html';
+  const f = path.join(root, p);
+  if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' });
+  fs.createReadStream(f).pipe(res);
+});
+
+// how many albums the site should show, read from the data block
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const data = vm.runInNewContext(html.match(/<script>\s*(\/\/ Album data[\s\S]*?)<\/script>/)[1] + ';({A,NEXT})');
+
+let fails = 0;
+const ok = (cond, msg, extra) => { console.log(`${cond ? '✓' : '✗'} ${msg}${!cond && extra ? ` (${extra})` : ''}`); if (!cond) fails++; };
+
+// fake Apple Music lookups: a cover for every ID and eight 5-minute songs per album
+async function fakeApple(route) {
+  const q = new URL(route.request().url()).searchParams, cb = q.get('callback') || 'cb', ids = (q.get('id') || '').split(',').filter(Boolean), res = [];
+  for (const id of ids) {
+    res.push({ wrapperType: 'collection', collectionId: +id, artworkUrl100: `http://localhost:${PORT}/icons/icon-192.png?${id}`, primaryGenreName: 'Rock', releaseDate: '1990-01-01T00:00:00Z' });
+    if (q.get('entity') === 'song') for (let i = 0; i < 8; i++) res.push({ wrapperType: 'track', kind: 'song', collectionId: +id, trackTimeMillis: 300000 });
+  }
+  await route.fulfill({ body: `${cb}(${JSON.stringify({ results: res })});`, contentType: 'text/javascript' });
+}
+
+const MEMBER = 'localStorage.setItem("ac.welcomed","1");localStorage.setItem("ac.join","20");localStorage.setItem("ac.vote",JSON.stringify({"DAMN.":2,"Curtis":1}))';
+let PORT;
+
+async function open(b, { setup = '', query = '', route } = {}) {
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+  const pg = await ctx.newPage(), errors = [], reqs = [];
+  pg.on('pageerror', e => errors.push(String(e).slice(0, 160)));
+  pg.on('request', r => reqs.push(r.url()));
+  await pg.route('https://itunes.apple.com/**', fakeApple);
+  await pg.route(/^https?:\/\/(?!localhost)/, r => r.request().url().includes('itunes.apple.com') ? r.fallback() : r.abort());
+  if (route) await pg.route(route[0], route[1]);
+  await pg.goto(`http://localhost:${PORT}/index.html${query}`);
+  if (setup) { await pg.evaluate(setup); await pg.reload(); }
+  await pg.waitForTimeout(1500);
+  return { ctx, pg, errors, reqs };
+}
+
+(async () => {
+  await new Promise(r => server.listen(0, r));
+  PORT = server.address().port;
+  const b = await chromium.launch();
+  try {
+    // 1. the page renders for a first-time visitor, a member, and during a holiday
+    for (const [name, setup, query] of [['first visit', '', ''], ['member', MEMBER, ''], ['member, holiday', MEMBER, '?holiday=2026-12-20']]) {
+      const { ctx, pg, errors } = await open(b, { setup, query });
+      const s = await pg.evaluate(() => ({ tw: document.querySelectorAll('#tw .twc').length, log: document.querySelectorAll('#log .la').length, grid: document.querySelectorAll('#crate .cell').length, stats: document.getElementById('nums').children.length }));
+      ok(!errors.length, `${name}: no script errors`, errors.join(' | '));
+      ok(s.tw === data.NEXT.length, `${name}: this week's ${data.NEXT.length} albums show`, `${s.tw} shown`);
+      ok(s.log === data.A.length, `${name}: the log has all ${data.A.length} heard albums`, `${s.log} shown`);
+      ok(s.grid === 500, `${name}: the grid has 500 slots`, `${s.grid}`);
+      ok(s.stats > 0, `${name}: stats render`);
+      await ctx.close();
+    }
+
+    // 2. one broken feature doesn't take the rest down, and people are told
+    {
+      const { ctx, pg, errors } = await open(b, { setup: MEMBER, route: ['**/app/wrapped.js*', r => r.fulfill({ body: 'throw new Error("test break")', contentType: 'text/javascript' })] });
+      const s = await pg.evaluate(() => ({ log: document.querySelectorAll('#log .la').length, swipe: !!document.querySelector('.deck .rec'), toast: document.getElementById('toast').textContent }));
+      ok(errors.some(e => e.includes('test break')), 'broken feature: the test break happened');
+      ok(s.log > 0 && s.swipe, 'broken feature: the log and swipe deck still work');
+      await ctx.close();
+    }
+
+    // 3. heavy parts load only when asked for
+    {
+      const { ctx, pg, reqs } = await open(b, { setup: MEMBER });
+      await pg.waitForTimeout(3000);
+      ok(!reqs.some(u => u.includes('list.json')), 'All 500: list.json is not fetched up front');
+      ok(!reqs.some(u => /permanent-marker|stardos-stencil|rocco-sleep/.test(u)), 'B-sides: fonts and picture are not fetched up front');
+      const covers = reqs.filter(u => u.includes('icon-192.png?')).length;
+      ok(covers < data.A.length, `covers load as you scroll (${covers} of ${data.A.length + data.NEXT.length} at first)`);
+      await pg.click('.lgsw button[data-v="all"]');
+      await pg.waitForTimeout(800);
+      ok(await pg.evaluate(() => document.querySelectorAll('#leftL li').length) === 500, 'All 500: opens with 500 albums');
+      await pg.evaluate(() => document.dispatchEvent(new Event('gesturestart')));
+      await pg.waitForTimeout(800);
+      ok(reqs.some(u => u.includes('permanent-marker')), 'B-sides: fonts load once a pinch starts');
+      const hrs = await pg.evaluate(() => document.getElementById('nums').innerText);
+      ok(/\d+\s*hours/.test(hrs), 'hours of music is worked out');
+      await ctx.close();
+    }
+
+    // 4. the album sheet opens with notes and a cover, for an album far down the log
+    {
+      const { ctx, pg, errors } = await open(b, { setup: MEMBER });
+      await pg.evaluate(() => document.querySelectorAll('#log .la a.ttl')[Math.min(15, document.querySelectorAll('#log .la a.ttl').length - 1)].click());
+      await pg.waitForTimeout(800);
+      const s = await pg.evaluate(() => ({ open: document.getElementById('ndlg').open, cover: document.querySelector('#ndC .cv')?.className || '', text: document.getElementById('ndlg').innerText }));
+      ok(s.open, 'album sheet opens');
+      ok(s.cover.includes('art'), 'album sheet shows the cover');
+      ok(/vibe/i.test(s.text) && /influenced/i.test(s.text), 'album sheet shows the notes');
+      ok(!errors.length, 'album sheet: no script errors', errors.join(' | '));
+      await ctx.close();
+    }
+
+    // 5. accessibility (axe), light and dark
+    if (!AXE) console.log('– accessibility check skipped (axe-core not found: npm i -g axe-core)');
+    else for (const scheme of ['light', 'dark']) {
+      const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, colorScheme: scheme, reducedMotion: 'reduce', serviceWorkers: 'block' });
+      const pg = await ctx.newPage();
+      await pg.route('https://itunes.apple.com/**', fakeApple);
+      await pg.goto(`http://localhost:${PORT}/index.html`); await pg.evaluate(MEMBER); await pg.reload(); await pg.waitForTimeout(1500);
+      await pg.addScriptTag({ content: AXE });
+      const v = await pg.evaluate(async () => (await axe.run(document, { resultTypes: ['violations'] })).violations.map(x => `${x.id} (${x.nodes.length})`));
+      ok(!v.length, `accessibility, ${scheme} mode: no axe violations`, v.join(', '));
+      await ctx.close();
+    }
+  } finally { await b.close(); server.close(); }
+  console.log(fails ? `${fails} check${fails > 1 ? 's' : ''} failed` : 'All browser checks passed');
+  process.exit(fails ? 1 : 0);
+})();

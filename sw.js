@@ -1,8 +1,8 @@
 // The Crate's service worker: keeps a copy of the page and its files on the phone so repeat visits are instant
 // and it opens offline. The page always tries the network first, so people get the newest version; the saved
 // copy is only used when the network is slow or down. Open the site with ?reset to wipe everything this saves.
-const V = 'crate-v7';
-const SHELL = ['./', 'manifest.webmanifest', 'fonts/fraunces.woff2', 'fonts/fraunces-italic.woff2', 'fonts/instrument-sans.woff2',
+const V = 'crate-v8';
+const SHELL = ['./', 'manifest.webmanifest', 'fonts/fraunces.woff2', 'fonts/fraunces-italic-sm.woff2', 'fonts/instrument-sans.woff2',
   'img/wood.jpg', 'img/rocco.png',
   'icons/icon-192.png', 'icons/apple-touch-icon-v5.png'];
 
@@ -32,6 +32,22 @@ self.addEventListener('fetch', e => {
         return (await caches.match('./', { cacheName: V })) || Response.error();
       }
     })());
+    return;
+  }
+
+  // the page's code and styles (app/…?v=<hash>): each version never changes, so the saved copy is used as is.
+  // When a new version is saved, older versions of the same file are dropped.
+  if (u.origin === location.origin && /\/app\/[\w.-]+\.(js|css)$/.test(u.pathname)) {
+    e.respondWith(caches.open(V).then(async c => {
+      const hit = await c.match(r);
+      if (hit) return hit;
+      const res = await fetch(r);
+      if (res.ok && u.search) {
+        await c.put(r, res.clone());
+        (await c.keys()).forEach(k => { const o = new URL(k.url); if (o.pathname === u.pathname && o.search !== u.search) c.delete(k); });
+      }
+      return res;
+    }));
     return;
   }
 

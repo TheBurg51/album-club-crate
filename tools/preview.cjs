@@ -26,9 +26,9 @@ const VERSION = 'e1'; // bump to make chat apps fetch a new image
   await page.route(/^https?:/, r => r.abort());
   await page.goto('file://' + path.join(__dirname, 'fonts'));
   await page.setContent(`<!doctype html><meta charset="utf-8"><style>
-@font-face{font-family:BS;src:url("${font('Fraunces.ttf')}");font-weight:100 900}
-@font-face{font-family:IS;src:url("${font('InstrumentSans.ttf')}");font-weight:400 700}
-@font-face{font-family:PM;src:url("${font('IBMPlexMono-Medium.ttf')}")}
+@font-face{font-family:BS;src:url("${font('Fraunces.woff2')}");font-weight:100 900}
+@font-face{font-family:IS;src:url("${font('InstrumentSans.woff2')}");font-weight:400 700}
+@font-face{font-family:PM;src:url("${font('IBMPlexMono-Medium.woff2')}")}
 *{box-sizing:border-box;margin:0}
 body{width:1200px;height:630px;background:#f5ede0;color:#2b211a;font-family:IS;display:grid;grid-template-columns:1fr 540px;gap:44px;padding:56px 60px;overflow:hidden}
 .ey{font-family:PM;font-size:16px;white-space:nowrap;letter-spacing:.12em;text-transform:uppercase;color:#7a6858}
