@@ -463,6 +463,35 @@ html.hol nav.jump a{color:var(--ht)}}
 .rc .cv:not(.art),.ndC .cv:not(.art){overflow:hidden;background:radial-gradient(circle at 50% 50%,transparent 0 9%,color-mix(in srgb,var(--co) 70%,#000) 9.5% 15%,#151010 15.5% 16.5%,#231b17 17% 47%,transparent 47.5%) 78% 50%/118% 118% no-repeat,linear-gradient(145deg,color-mix(in srgb,var(--in) 9%,var(--em)),var(--em))}
 .rc .cv:not(.art)[data-ini]::after,.ndC .cv:not(.art)[data-ini]::after{inset:0 auto 0 0;width:62%;background:linear-gradient(160deg,color-mix(in srgb,var(--in) 10%,var(--em)),var(--em));box-shadow:6px 0 14px rgba(0,0,0,.25);font-size:22cqw}
 .wsec{display:block;width:100%;min-height:48px;margin-top:10px;border:1.5px solid var(--ru);border-radius:999px;background:none;color:var(--in);font:inherit;font-weight:600;font-size:16px;cursor:pointer}.wsec:hover{border-color:var(--co)}.wsec:focus-visible{outline:2px solid var(--co);outline-offset:2px}
+/* app-like controls: no long-press menu, text callout or image drag (text elsewhere stays copyable) */
+#crate,
+.crate,
+.mag,
+.deck,
+.rdeck,
+.rec,
+#arm,
+.cv,
+a.cvl,
+a.lac,
+.ndC,
+.vt,
+.svc,
+.lgsw,
+.ndP,
+.ndR,
+.lgo,
+#chd,
+.holbar svg,
+.shr,
+.wrapd .wrb,
+#spin,
+#spDone,
+.rfb,
+.dots,
+.la a.ttl,
+.twc a.ttl,
+.spc a.tt{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 .lcount{font-size:13px;color:var(--mu);font-style:italic;font-family:var(--fs)}
 body:has(.bkn) .toast{bottom:calc(250px + env(safe-area-inset-bottom))!important}
 .cred{display:grid;justify-items:center;gap:12px;margin-bottom:18px}.cred p{margin:0}
@@ -1362,6 +1391,11 @@ safe("grid hint",()=>{if(matchMedia("(pointer:coarse)").matches){const r=$("read
 safe("swipe dots",()=>{["supers","stg"].forEach(id=>{const sc=$(id);if(!sc)return;const d=el("div");d.className="dots";d.setAttribute("aria-hidden","true");sc.after(d);
 const draw=()=>{const n=Math.ceil((sc.scrollWidth-4)/Math.max(1,sc.clientWidth)),on=Math.min(n-1,Math.round(sc.scrollLeft/Math.max(1,sc.clientWidth*.85)));d.hidden=n<2;if(d.childElementCount!==n)d.innerHTML="<i></i>".repeat(Math.max(0,n));[...d.children].forEach((x,i)=>x.classList.toggle("on",i===(sc.scrollLeft+sc.clientWidth>=sc.scrollWidth-4?n-1:on)))};
 sc.addEventListener("scroll",()=>requestAnimationFrame(draw),{passive:true});new ResizeObserver(draw).observe(sc);setTimeout(draw,600)})});
+// long-press / right-click menus are off on controls, covers, the grid, the turntable and the swipe deck, where a menu only gets in the way.
+// Text you might want to copy (album notes, the log text, the whole list, release notes) and the zoomed cover (so you can save it) keep theirs.
+safe("no menus on controls",()=>{const Z="#crate,.crate,.mag,.deck,.rdeck,.rec,#arm,.cv,a.cvl,a.lac,.ndC,.vt,.svc,.lgsw,.ndP,.ndR,.lgo,#chd,.holbar svg,.shr,.wrapd .wrb,#spin,#spDone,.rfb,.dots,.la a.ttl,.twc a.ttl,.spc a.tt";
+document.addEventListener("contextmenu",e=>{if(e.target.closest(Z)&&!e.target.closest("input,textarea,#zdlg"))e.preventDefault()});
+document.addEventListener("dragstart",e=>{if(e.target.closest&&e.target.closest(Z))e.preventDefault()})});
 // The log / All 500 switch: All 500 swaps the log for the whole list in the same spot (no extra section on the page)
 safe("log switch",()=>{const B=Q("#s-log .lgsw button"),lb=$("logBody"),wl=$("s-left"),h=$("logH"),n=$("logN");
 const set=v=>{const all=v==="all";B.forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));lb.hidden=all;wl.hidden=!all;h.textContent=all?"All 500":"The log";n.textContent=all?$("leftN").textContent:""};
