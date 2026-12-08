@@ -492,6 +492,9 @@ a.lac,
 .la a.ttl,
 .twc a.ttl,
 .spc a.tt{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+/* stop accidental zoom on phones: no double-tap zoom anywhere, and text boxes at 16px so iPhones don't zoom in when you tap them. Pinch zoom stays on for people who need it. */
+html{touch-action:manipulation}
+@media (max-width:640px){input,select,textarea{font-size:16px!important}}
 .lcount{font-size:13px;color:var(--mu);font-style:italic;font-family:var(--fs)}
 body:has(.bkn) .toast{bottom:calc(250px + env(safe-area-inset-bottom))!important}
 .cred{display:grid;justify-items:center;gap:12px;margin-bottom:18px}.cred p{margin:0}
@@ -851,7 +854,7 @@ wk=(c,n,s,a)=>`<div class="wk${c}"><div class="n">${n}<small>${s}</small></div><
 fmt=d=>d.toLocaleDateString("en-US",{month:"short",day:"numeric"});let lastM="",h="";
 Object.keys(groups).sort((a,b)=>b-a).forEach((w,i)=>{w=+w;const st=wkStart(w),m=w?st.toLocaleDateString("en-US",{month:"long",year:"numeric"}):"April 2026",old=i>3?" old":"",sw=groups[w].some(x=>x.st);
 if(m!==lastM){h+=`<div class="lm${old}"><span>${m}</span></div>`;lastM=m}
-const end=new Date(st);end.setDate(st.getDate()+6);
+const end=w?wkStart(w+1):new Date(st);end.setDate(end.getDate()-1);
 h+=`<article class="lwk${old}${sw?" lsw":""}"><header class="lwh"><b>${w?"Week "+w:"Warm-up"}</b><span>${w?fmt(st)+"–"+(end.getMonth()===st.getMonth()?end.getDate():fmt(end)):"before Week 1"}</span>${sw?'<em class="swt">Show &amp; Tell</em>':""}</header><div class="lwa">${groups[w].map(la).join("")}</div></article>`});
 H("log",h)}{const n=Object.keys(groups).length,lb=$("logMore");lb.hidden=n<=4;lb.textContent=`Show all ${n} weeks`;lb.onclick=()=>{const all=$("log").classList.toggle("all");lb.textContent=all?"Show fewer weeks":`Show all ${n} weeks`;lb.setAttribute("aria-expanded",all);all||$("s-log").scrollIntoView()}}
 $("twWhen").textContent=`Week ${NEXT[0].w} · from ${wkStart(NEXT[0].w).toLocaleDateString("en-US",{month:"short",day:"numeric"})}`;
