@@ -68,14 +68,18 @@ safe("b-sides",()=>{const B=$("bsd");let d0=0,on=false,lock=false;const vv=()=>w
 const set=o=>{o=Math.max(0,Math.min(1,o));B.style.setProperty("--o",o);return o};
 // The B-sides stay out of the page (so their picture and lettering aren't downloaded) until someone starts a pinch.
 const wake=()=>{if(B.classList.contains("awake"))return;B.classList.add("awake");B.querySelectorAll("img[data-src]").forEach(i=>{i.src=i.dataset.src;i.removeAttribute("data-src")})};document.addEventListener("gesturestart",wake);
+// Pinching in to close the B-sides never zooms the page: while they're open the pinch is kept from the browser
+// (hold, until the fingers lift), and if the page did end up zoomed in it snaps back to normal size.
+let hold=false;const vp=document.querySelector('meta[name="viewport"]'),vp0=vp&&vp.content;
+const unzoom=()=>{if(!vp||vv()<=1.01)return;vp.content=vp0.replace(/maximum-scale=[\d.]+,?\s*/,"")+", maximum-scale=1";setTimeout(()=>{vp.content=vp0},400)};
 const shut=()=>{lock=false;B.classList.remove("lock");set(0)};
-const go=sc=>{if(lock&&sc>1.05)return shut();if(document.querySelector("dialog[open]")||vv()>1.02)return;if(sc>=1&&!on)return;on=true;B.classList.add("drag");set((1-sc)/.3)};
+const go=sc=>{if(lock&&sc>1.05)return shut();if(document.querySelector("dialog[open]")||vv()>1.02)return;if(sc>=1&&!on)return;on=true;hold=true;B.classList.add("drag");set((1-sc)/.3)};
 const end=()=>{if(!on)return;on=false;B.classList.remove("drag");const o=+B.style.getPropertyValue("--o");if(o>.7){set(1);lock=true;B.classList.add("lock");if(!store.get("ac.bside",0)){store.set("ac.bside",1);toast("You found the B-sides \u{1F575}\uFE0F")}}else set(0)};
-document.addEventListener("gesturechange",e=>go(e.scale));document.addEventListener("gestureend",end);
+document.addEventListener("gesturestart",e=>{if(lock){hold=true;e.preventDefault()}});document.addEventListener("gesturechange",e=>{if(hold)e.preventDefault();go(e.scale)});document.addEventListener("gestureend",e=>{if(hold){e.preventDefault();hold=false;setTimeout(unzoom,50)}end()});
 const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
-document.addEventListener("touchstart",e=>{if(e.touches.length===2){wake();if(!("ongesturechange" in window))d0=dist(e.touches)}},{passive:true});
-document.addEventListener("touchmove",e=>{if(d0&&e.touches.length===2)go(dist(e.touches)/d0)},{passive:true});
-document.addEventListener("touchend",e=>{if(d0&&e.touches.length<2){d0=0;end()}},{passive:true});
+document.addEventListener("touchstart",e=>{if(e.touches.length===2){wake();if(lock){hold=true;e.preventDefault()}if(!("ongesturechange" in window))d0=dist(e.touches)}},{passive:false});
+document.addEventListener("touchmove",e=>{if(hold&&e.touches.length>1)e.preventDefault();if(d0&&e.touches.length===2)go(dist(e.touches)/d0)},{passive:false});
+document.addEventListener("touchend",e=>{if(e.touches.length<2&&hold){hold=false;setTimeout(unzoom,50)}if(d0&&e.touches.length<2){d0=0;end()}},{passive:true});
 B.addEventListener("click",()=>{if(lock)shut()})});
 // The log / All 500 switch: All 500 swaps the log for the whole list in the same spot (no extra section on the page)
 safe("log switch",()=>{const B=Q("#s-log .lgsw button"),lb=$("logBody"),wl=$("s-left"),h=$("logH"),n=$("logN");
