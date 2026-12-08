@@ -267,9 +267,9 @@ const R=[
 const row=([w,t,a,y,r,am,st,hol])=>({w,t,a,y,r:r>0?r:undefined,off:r<0,am,st:st||undefined,hol}), A=R.map(row);
 const NEXT=[[32,"Conditions","The Temper Trap",2009,-1,"1771693599","Arianne"],[32,"Funeral","Arcade Fire",2004,500,"1249417623"]].map(row);
 // one fun fact per album on This week's cards, keyed by title. Facts only, never opinions; replaced every Sunday.
-const LINER={"Conditions":"Producer Jim Abbiss (Arctic Monkeys, Adele) finished it with the band in London in March 2009. That summer, “Sweet Disposition” landed in the trailer and soundtrack of (500) Days of Summer.","Funeral":"Named for the deaths of several band members’ relatives while it was made, including Win and Will Butler’s grandfather, bandleader Alvino Rey. It cost about $10,000 to make."};
+const LINER={"Conditions":"Producer Jim Abbiss (Arctic Monkeys, Adele) finished it with the band in London in March 2009. That summer, “Sweet Disposition” landed in the trailer and soundtrack of (500) Days of Summer.","Funeral":"Named for the deaths of several band members’ relatives while it was made, including Win and Will Butler’s grandfather, bandleader Alvino Rey. It cost about $10,000 to make.","WOR$T GIRL IN AMERICA":"Slayyyter’s third album and her major-label debut, released March 27, 2026 on RECORDS/Columbia. A companion album, wor$t man in america, followed on December 4."};
 // holiday bonus albums for this week, on top of the regular two: same format as R plus the holiday as the 8th item
-const BONUS=[].map(row).filter(x=>x.w===NEXT[0].w);
+const BONUS=[[32,"WOR$T GIRL IN AMERICA","Slayyyter",2026,-1,"","","Best of 2026"]].map(row).filter(x=>x.w===NEXT[0].w);
 const picks={Nathan:"Yumeno Garden",Devo:"Coming Home",Neil:"Petals for Armor","George Price":"E. 1999 Eternal","Bryan Bland":"Peripheral Vision",Jerry:"Abandoned Luncheonette",Arianne:"Conditions"};
 // LEN: each album's running time in minutes (songs only), saved by the Sunday update so phones skip the Apple lookups.
 const LEN={};
