@@ -516,3 +516,6 @@ body:has(.bkn) .toast{bottom:calc(250px + env(safe-area-inset-bottom))!important
 :root[data-theme=dark] .swt{background:color-mix(in srgb,var(--sk) 24%,var(--sh));color:var(--in)}
 /* keep pinned bars on screen if iPhone leaves the visible area out of step with the page (see jump.js) */
 nav.jump,.a2b{translate:0 var(--vvb,0px)}.chd,body::before{translate:0 var(--vvt,0px)}
+/* small phones (320px wide): the join-week picker and the holiday strip used to push the page wider than the screen */
+.catch{grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr))}.mine-top .field{min-width:0;max-width:100%}.field select{max-width:100%;min-width:0;text-overflow:ellipsis}.holbar p{min-width:0;overflow-wrap:anywhere}
+@media (max-width:360px){.holbar{gap:10px;padding:12px 12px 12px 14px}.holbar .men{width:84px}.holbar .tree{width:56px}}

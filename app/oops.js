@@ -25,7 +25,9 @@ addEventListener("load",()=>{let a=null;try{a=sessionStorage.getItem("ac.after")
 const msg=a==="reset"?"<b>Fresh start.</b> The saved copy was cleared and the Crate reloaded from scratch. Your ticks and ratings are safe.":"<b>\u21bb Refreshed.</b> You\u2019re on the latest Crate. Still acting up? \u201cSomething not working?\u201d at the very bottom has a reset.";
 setTimeout(()=>{try{toast(msg,a==="reset"?"sit":undefined)}catch(e){const d=document.createElement("div");d.className="toast on";d.innerHTML=msg;document.body.append(d);setTimeout(()=>d.remove(),5000)}},400)});
 // fresh content: home-screen apps on iPhone have no reload button and can show a saved copy, so give them ways to refresh
-(()=>{const $=id=>document.getElementById(id),SA=matchMedia("(display-mode: standalone)").matches||navigator.standalone,me=[...document.scripts].find(x=>x.textContent.includes("const NEXT"+"=["))?.textContent||"";
+(()=>{const $=id=>document.getElementById(id),SA=matchMedia("(display-mode: standalone)").matches||navigator.standalone,me=[...document.scripts].find(x=>x.textContent.includes("const NEXT"+"=["))?.textContent||"",
+// the code and styles are separate files now, so a new version of any of them (a new ?v= stamp) also counts as an update
+mine=[...document.querySelectorAll('script[src^="app/"],link[href^="app/"]')].map(e=>e.getAttribute("src")||e.getAttribute("href"));
 const spin=()=>{$("ptr").style.opacity=1;$("ptr").classList.add("ready","go");$("ptr").style.transition="transform .3s cubic-bezier(.2,.9,.3,1),background .15s";$("ptr").style.transform="translateY(18px) scale(1)"},
 // a real reload: fade the page out first so the swap doesn't flicker
 hardReload=()=>{try{sessionStorage.setItem("ac.after","refresh")}catch(e){}document.documentElement.classList.add("leaving");setTimeout(()=>location.reload(),180);setTimeout(()=>document.documentElement.classList.remove("leaving"),4000)},
@@ -37,7 +39,7 @@ try{const c=await caches.match("./");saved=c?await c.text():null}catch(e){}
 if(fresh&&saved&&fresh===saved){await new Promise(r=>setTimeout(r,Math.max(0,650-(Date.now()-t0))));const pi=$("ptr");pi.classList.remove("go","ready");pi.style.transition="transform .35s cubic-bezier(.2,.9,.3,1),opacity .25s,background .15s";pi.style.transform="";pi.style.opacity="";pi.firstChild.style.rotate="";try{toast("<b>\u21bb You\u2019re up to date.</b> Nothing new on the Crate since you opened it.")}catch(e){}return}
 hardReload()};
 $("updGo").onclick=reload;$("rfb").onclick=reload;
-let last=Date.now();const check=async()=>{if(!me||!/^https?:/.test(location.protocol))return;if(document.hidden)return;try{const r=await fetch(location.pathname,{cache:"no-cache"});if(r.ok&&!(await r.text()).includes(me))$("upd").hidden=false}catch(e){}};
+let last=Date.now();const check=async()=>{if(!me||!/^https?:/.test(location.protocol))return;if(document.hidden)return;try{const r=await fetch(location.pathname,{cache:"no-cache"});if(r.ok){const t=await r.text();if(!t.includes(me)||mine.some(u=>!t.includes(u)))$("upd").hidden=false}}catch(e){}};
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-last>30000){last=Date.now();check()}});setInterval(check,600000);
 if(!SA)return;check();
 // pull to refresh: only from the very top, only for a mostly-downward pull (not sideways drags on the tab bar or swipe deck).

@@ -33,7 +33,7 @@
 @font-face{font-family:"Fraunces";src:url("fonts/fraunces-italic-sm.woff2") format("woff2");font-weight:400 600;font-style:italic;font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url("fonts/instrument-sans.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 </style>
-<link rel="stylesheet" href="app/app.css?v=5c037b35">
+<link rel="stylesheet" href="app/app.css?v=cfba5e72">
 </head>
 <body>
 <div class="wrap">
@@ -187,7 +187,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="a2b" id="a2b" role="region" aria-label="Add to home screen" hidden><img src="icons/icon-192.png?v=5" alt="" width="30" height="30"><button type="button" class="a2h" id="a2h" aria-expanded="false"><b>Add the Crate to your home screen</b><span>How</span></button><button type="button" class="a2i" id="a2i" hidden>Install</button><div class="a2x" id="a2t" hidden></div></div>
 <script type="application/json" id="rotData">{"rot":["Nathan","Devo","Neil","George Price","Bryan Bland","Jerry","Arianne","Noah","Murt","Peter","Eric Sanford","Curtis","Emmit","Genevieve","Cole","Maggie","Anissa","Eric R","Sara R","Justin S","David M","Rob K","Cena","Terrence","Walt"],"next":7,"nextDate":"2026-12-21","twiceFrom":"2026-12","jan":"Nathan","orgMonths":[1,6]}</script>
-<script src="app/oops.js?v=406de746"></script>
+<script src="app/oops.js?v=c51dd5a3"></script>
 <script>
 // Album data: the only part of the page the Sunday update edits.
 // album rows: [week,title,artist,year,rank (0 = rank unknown, -1 = off the list),appleMusicId,showTellPicker]
@@ -264,7 +264,7 @@ const R=[
 [31,"Blonde","Frank Ocean",2016,79,"1146195596"],
 [31,"Off the Wall","Michael Jackson",1979,36,"186166282"]
 ];
-const row=([w,t,a,y,r,am,st,hol])=>({w,t,a,y,r:r>0?r:undefined,off:r<0,am,st:st||undefined,hol}), A=R.map(row);
+const row=([w,t,a,y,r,am,st,hol])=>({w,t,a,y,r:r>0?r:undefined,off:!(r>0),am,st:st||undefined,hol}), A=R.map(row);
 const NEXT=[[32,"Conditions","The Temper Trap",2009,-1,"1771693599","Arianne"],[32,"Funeral","Arcade Fire",2004,500,"1249417623"]].map(row);
 // one fun fact per album on This week's cards, keyed by title. Facts only, never opinions; replaced every Sunday.
 const LINER={"Conditions":"Producer Jim Abbiss (Arctic Monkeys, Adele) finished it with the band in London in March 2009. That summer, “Sweet Disposition” landed in the trailer and soundtrack of (500) Days of Summer.","Funeral":"Named for the deaths of several band members’ relatives while it was made, including Win and Will Butler’s grandfather, bandleader Alvino Rey. It cost about $10,000 to make.","WOR$T GIRL IN AMERICA":"Slayyyter’s third album and her major-label debut, released March 27, 2026 on RECORDS/Columbia. A companion album, wor$t man in america, followed on December 4."};
@@ -276,7 +276,7 @@ const LEN={};
 // pinned covers: used when Apple's lookup comes back empty for an album on some phones (Apple Music ID -> cover address)
 const PIN={"WOR$T GIRL IN AMERICA|Slayyyter":"https://i.scdn.co/image/ab67616d00001e024c6a0c9499470002aa8ba96f","1440788438":"https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/eb/1f/12/eb1f12ec-474c-63aa-43af-09282f423b9d/00602537004737.rgb.jpg/300x300bb.jpg","1771693599":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/71/12/6f/71126f46-82f3-65ce-4cbe-5a4f1afa6667/0044003198685_Cover.jpg/300x300bb.jpg","1249417623":"https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/2b/09/6e/2b096e8c-ae65-fc42-a4b1-19abb4100433/886446576442.jpg/300x300bb.jpg"};
 </script>
-<script src="app/core.js?v=f9034671"></script>
+<script src="app/core.js?v=2300bb84"></script>
 <script src="app/turntable.js?v=892938c1"></script>
 <script src="app/birthdays.js?v=2ecce5cd"></script>
 <script src="app/milestones.js?v=900272fc"></script>
