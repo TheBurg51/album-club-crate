@@ -33,9 +33,13 @@ const V={hk:()=>{if(H.night)return[men(H.night,bc),`<b>Happy Hanukkah!</b> ${H.e
  return[men(8,bc),"<b>Hanukkah wrapped up</b> for this year. Chag sameach from the Crate."]},
  xm:()=>XM()};
 let view=both?store.get("ac.holv",null):null;if(view&&!V[view])view=null;
+// once Hanukkah is over, a Hanukkah pick doesn't hold the strip on "wrapped up" all the way to Christmas
+if(view==="hk"&&!H.hk&&d>hkS)view=null;
 const draw=()=>{const [ic,msg]=view?V[view]():G[k]();const hb=$("holbar"),auto=view||(/class="men"/.test(ic)?"hk":"xm");
 hb.innerHTML=`<span class="hbi">${ic}</span><p>${msg}</p>${both?`<span class="hsw" role="group" aria-label="Countdown"><button type="button" data-v="hk" aria-pressed="${auto==="hk"}" aria-label="Show the Hanukkah countdown">\u{1F54E}</button><button type="button" data-v="xm" aria-pressed="${auto==="xm"}" aria-label="Show the Christmas countdown">\u{1F384}</button></span>`:""}`;hb.hidden=false;
-hb.querySelectorAll(".hsw button").forEach(b=>b.onclick=()=>{view=b.dataset.v;store.set("ac.holv",view);draw()})};draw();
+hb.querySelectorAll(".hsw button").forEach(b=>b.onclick=()=>{view=b.dataset.v;store.set("ac.holv",view);
+// in Hanukkah's blue days the choice also sets the page's colors, so redraw the whole page in the new look
+if(view==="xm"&&k==="hanukkah"||view==="hk"&&k==="christmas"&&H.hk&&H.night<=3)return location.reload();draw()})};draw();
 // the slim "The Crate" bar that shows once you scroll gets the same theme
 const IC={christmas:["\u{1F384}","\u2744\uFE0F"],hanukkah:["\u{1F54E}","\u2728"],newyear:["\u{1F942}","\u2728"],stpat:["\u2618\uFE0F","\u2618\uFE0F"],easter:["\u{1F423}","\u{1F337}"],juneteenth:["\u2605","\u2605"],july4:["\u{1F386}","\u{1F387}"],halloween:["\u{1F383}","\u{1F987}"],thanksgiving:["\u{1F983}","\u{1F342}"]}[k];
 const ch=$("chd");if(ch)ch.innerHTML=`<span class="chi" aria-hidden="true">${IC[0]}</span>The Crate<span class="chi" aria-hidden="true">${IC[1]}</span>`})();

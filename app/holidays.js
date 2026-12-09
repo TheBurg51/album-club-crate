@@ -11,7 +11,10 @@ const hk=[Y,Y-1].map(y=>HK[y]&&D(y,HK[y][0],HK[y][1])).find(s=>s&&inR(s,new Date
 const e=easter(Y),tg=thanks(Y),nyY=now.getMonth()===0?Y:Y+1;let k=null,x={};
 if(inR(D(Y,11,31),D(Y,11,31))||inR(D(Y,0,1),D(Y,0,2)))k="newyear";
 if(hk){x.night=Math.min(8,dd(hk,day)+1);x.end=dd(hk,day)===8}
-if(k);else if(hk&&dd(hk,day)<3&&!inR(D(Y,11,24),D(Y,11,25)))k="hanukkah";
+// The first three days of Hanukkah get the blue look, unless this phone picked the Christmas countdown on the
+// December switch (ac.holv): that choice sticks every day, so the page stays in Christmas colors.
+let holv=null;try{holv=JSON.parse(localStorage.getItem("ac.holv"))}catch(e){}
+if(k);else if(hk&&dd(hk,day)<3&&!inR(D(Y,11,24),D(Y,11,25))&&!(holv==="xm"&&inR(D(Y,11,1),D(Y,11,26))))k="hanukkah";
 else if(inR(D(Y,11,1),D(Y,11,26)))k="christmas";
 else if(inR(D(Y,11,27),D(Y,11,30)))k="newyear";
 else if(inR(new Date(tg-7*864e5),new Date(+tg+864e5)))k="thanksgiving";
@@ -20,7 +23,7 @@ else if(inR(D(Y,5,28),D(Y,6,5)))k="july4";
 else if(inR(D(Y,5,13),D(Y,5,19)))k="juneteenth";
 else if(inR(D(Y,2,10),D(Y,2,17)))k="stpat";
 else if(inR(new Date(e-7*864e5),new Date(+e+864e5)))k="easter";
-if(!k&&hk)k="hanukkah";if(!k)return null;x.hkNext=k==="christmas"&&HK[Y]&&HK[Y][0]===11?D(Y,11,HK[Y][1]):null;
+if(!k&&hk)k="hanukkah";if(!k)return null;x.hkNext=(k==="christmas"||k==="hanukkah")&&now.getMonth()===11&&HK[Y]&&HK[Y][0]===11?D(Y,11,HK[Y][1]):null;
 const COLS={christmas:["#c62f26","#2f8a4a","#eeb03b","#fff8ec","#9e1f18"],hanukkah:["#2f6fd6","#c9d4e3","#eeb03b","#fff8ec","#173a7a"],newyear:["#eeb03b","#f4d27a","#c9d4e3","#fff8ec","#8a6bd6"],stpat:["#2f8a4a","#5fb86a","#eeb03b","#fff8ec","#1f5d33"],easter:["#f2a7c3","#a8d8f0","#f7e08a","#b9e3a8","#cdb6f0"],juneteenth:["#c62f26","#1f6b3a","#eeb03b","#111111","#fff8ec"],july4:["#c62f26","#2f5fb8","#fff8ec","#9e1f18","#1b3f86"],halloween:["#f07f1d","#7b3fb8","#1a1410","#9ccb4a","#f4b43a"],thanksgiving:["#c4552a","#e09a2b","#8a4b1f","#c9a227","#6b3a1a"]};
 return{k,now,day,Y,e,tg,hk,nyY,cols:COLS[k],...x}})();
 // Christmas season decorations: snow on the turntable, a Santa hat on Rocco, holly and lights (also through Hanukkah in December)
