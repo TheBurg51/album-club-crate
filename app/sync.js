@@ -3,7 +3,7 @@
 // albums they've heard, and their ratings. It sends when something changes (a few seconds later) and once a day
 // on opening the Crate. Turning it off sends a removal, so the Sheet drops their row and ratings.
 // Nothing is sent until someone taps Share, and nothing shows at all while SHEET_URL is empty.
-const SHEET_URL="";
+const SHEET_URL="https://script.google.com/macros/s/AKfycbz6iz2D6WgRlusc8flDTJp3tdHrH1fPowAGRkz8aGy5-wdbUi6FNwLdOthgUAmkmnAo/exec";
 window.crateShareOn=!!SHEET_URL;
 safe("share progress",()=>{if(!SHEET_URL)return;
 const SA=matchMedia("(display-mode: standalone)").matches||navigator.standalone,IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
