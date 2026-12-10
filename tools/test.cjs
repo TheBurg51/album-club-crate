@@ -153,6 +153,7 @@ async function open(b, { setup = '', query = '', route } = {}) {
       const pg = await ctx.newPage();
       await pg.route('https://itunes.apple.com/**', fakeApple);
       await pg.goto(`http://localhost:${PORT}/index.html`); await pg.evaluate(MEMBER); await pg.reload(); await pg.waitForTimeout(1500);
+      await pg.evaluate(() => document.querySelectorAll('details').forEach(d => { d.open = true; })); // check what's folded away too
       await pg.addScriptTag({ content: AXE });
       const v = await pg.evaluate(async () => (await axe.run(document, { resultTypes: ['violations'] })).violations.map(x => `${x.id} (${x.nodes.length})`));
       ok(!v.length, `accessibility, ${scheme} mode: no axe violations`, v.join(', '));
