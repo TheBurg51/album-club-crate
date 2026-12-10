@@ -5,6 +5,15 @@
 // Nothing is sent until someone taps Share, and nothing shows at all while SHEET_URL is empty.
 const SHEET_URL="https://script.google.com/macros/s/AKfycbz6iz2D6WgRlusc8flDTJp3tdHrH1fPowAGRkz8aGy5-wdbUi6FNwLdOthgUAmkmnAo/exec";
 window.crateShareOn=!!SHEET_URL;
+// Rotation tab: Nathan adds people to the Show & Tell rotation in the sheet. This only reads that list (nothing is sent),
+// at most every 10 minutes, and keeps it for the next visit; core.js uses it in place of the built-in list.
+safe("rotation from sheet",()=>{if(!SHEET_URL||LITE)return;
+ const t=+localStorage.getItem("ac.rotAt")||0;if(Date.now()-t<6e5)return;
+ fetch(SHEET_URL+"?rot=1",{cache:"no-store"}).then(r=>r.json()).then(j=>{
+  const r=Array.isArray(j&&j.rot)?j.rot.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.trim().slice(0,40)).slice(0,200):[];
+  try{localStorage.setItem("ac.rotAt",String(Date.now()));if(r.length>1)localStorage.setItem("ac.rot",JSON.stringify({rot:[...new Set(r)]}))}catch(e){}
+ }).catch(()=>{});
+});
 safe("share progress",()=>{if(!SHEET_URL)return;
 const SA=matchMedia("(display-mode: standalone)").matches||navigator.standalone,IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 let id=store.get("ac.did",null);if(!id||!/^[a-z0-9]{12,32}$/.test(id)){id=(crypto.randomUUID?crypto.randomUUID().replace(/-/g,""):Math.random().toString(36).slice(2)+Date.now().toString(36)).slice(0,20);store.set("ac.did",id)}

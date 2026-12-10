@@ -13,7 +13,9 @@ const NOTES=[{v:"2.8",d:"Dec 9, 2026",items:["Questions? Help & FAQ at the botto
 ];
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;"),Q=s=>document.querySelectorAll(s),H=(i,h)=>$(i).innerHTML=h,LF=a=>new Intl.ListFormat("en").format(a),MY={month:"long",year:"numeric"},N=A.length;
 const lastWeek=Math.max(...A.map(x=>x.w)),L=A.filter(x=>!x.off),snt=A.filter(x=>x.st),weeks=new Set(A.filter(x=>x.w).map(x=>x.w)).size;
-const RD=JSON.parse($("rotData").textContent),ROT=RD.rot,NI=RD.next,ORG=RD.jan||null,ORGM=(RD.orgMonths||[1]).map(n=>n-1),
+// Show & Tell rotation: built into the page, swapped for the copy last fetched from the Rotation tab of Nathan's sheet
+// (see sync.js). The sheet list is used only if it still has whoever is up next, so the schedule can't jump.
+const RD=(()=>{const d=JSON.parse($("rotData").textContent);try{const c=JSON.parse(localStorage.getItem("ac.rot")),k=c&&Array.isArray(c.rot)?c.rot.indexOf(d.rot[d.next]):-1;if(k>=0&&c.rot.length>1){d.rot=c.rot;d.next=k}}catch(e){}return d})(),ROT=RD.rot,NI=RD.next,ORG=RD.jan||null,ORGM=(RD.orgMonths||[1]).map(n=>n-1),
 // nth Monday of a month; Show & Tell is the week of the 1st Monday (since Dec 2026 that week starts the Sunday before, and fmtD shows the Sunday), and from twiceFrom ("YYYY-MM") also the 3rd Monday
 nthMon=(y,m,n)=>{const d=new Date(y,m,1);d.setDate(1+(8-d.getDay())%7+7*(n-1));return d},[twY,twM]=(RD.twiceFrom||"9999-12").split("-").map(Number),twice=(y,m)=>y>twY||y===twY&&m+1>=twM,
 STD=(()=>{if(RD.nextDate)return new Date(RD.nextDate+"T00:00");const[y,m]=RD.nextMonth.split("-").map(Number);return nthMon(y,m-1,1)})(),

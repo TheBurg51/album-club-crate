@@ -50,8 +50,18 @@ function doPost(e) {
   }
 }
 
-// opening the web app link in a browser just says it's running
-function doGet() { return reply('The Crate progress sheet is running.'); }
+// ?rot=1: the Show & Tell rotation from the Rotation tab (column A, from row 2, top to bottom), for the site to read.
+// Opening the web app link in a browser without it just says it's running.
+function doGet(e) {
+  if (e && e.parameter && e.parameter.rot) {
+    const sh = SpreadsheetApp.getActive().getSheetByName('Rotation');
+    const n = sh ? sh.getLastRow() - 1 : 0;
+    const names = n > 0 ? sh.getRange(2, 1, n, 1).getDisplayValues().map(r => String(r[0]).trim()).filter(Boolean) : [];
+    return ContentService.createTextOutput(JSON.stringify({ rot: names.slice(0, 200) }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  return reply('The Crate progress sheet is running.');
+}
 
 function reply(s) { return ContentService.createTextOutput(s).setMimeType(ContentService.MimeType.TEXT); }
 
