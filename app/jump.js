@@ -22,8 +22,10 @@ v.addEventListener("scroll",q);v.addEventListener("resize",q);addEventListener("
 (()=>{const links=[...Q(".jump a")],secs=links.map(a=>$(a.hash.slice(1))),nav=$("jump"),phone=()=>innerWidth<=640;let cur=null,raf=0,lock=null,lockT=0;
 const setCur=a=>{if(!a||a===cur)return;cur&&cur.classList.remove("on");cur=a;a.classList.add("on");if(!phone())a.scrollIntoView({inline:"nearest",block:"nearest"})};
 const secAt=()=>{const y=innerHeight*.35;let i=0;secs.forEach((x,k)=>{if(x&&x.offsetParent!==null&&x.getBoundingClientRect().top<y)i=k});return i};
-const hd=$("chd"),h1=document.querySelector(".mast h1"),head=()=>hd.classList.toggle("on",phone()&&!!h1&&h1.getBoundingClientRect().bottom<40);
-hd.addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
+const hd=$("chd"),h1=document.querySelector(".mast h1"),head=()=>{const on=phone()&&!!h1&&h1.getBoundingClientRect().bottom<40;hd.classList.toggle("on",on);hd.inert=!on};
+// the ? and Share in the bar do the same as the ones at the top of the page
+$("chdHelp").onclick=()=>window.crateFaq?.();$("chdShare").onclick=()=>$("shareBtn").click();
+hd.addEventListener("click",e=>!e.target.closest(".chb")&&scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
 const pick=()=>{raf=0;head();if(lock)return;let i=secAt();while(i>0&&!links[i].offsetParent)i--;setCur(links[i]);slide()};
 // tapping a tab: light it straight away and hold it while the page scrolls there, so the highlight doesn't walk through every section on the way
 const hold=a=>{lock=a;setCur(a);slide();clearTimeout(lockT);lockT=setTimeout(()=>{lock=null;pick()},1200)};

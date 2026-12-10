@@ -591,3 +591,8 @@ html.welopen .welc{touch-action:none}
 .welbd{padding:14px 20px calc(22px + env(safe-area-inset-bottom))}
 .welbd>img{top:58px;right:58px;height:76px}}
 .welbd>img{right:60px}.welbd>h2:first-of-type{padding-right:40px}
+/* the slim top bar on phones: ? on the left, Share on the right, title (and holiday icons) centered */
+.chd .cht{display:inline-flex;align-items:center;gap:10px}
+.chb{position:absolute;bottom:2px;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;padding:0}
+.chb svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#chdHelp{left:8px}#chdShare{right:8px}.chb:focus-visible{outline:2px solid var(--co);outline-offset:-2px}.chb:active{background:color-mix(in srgb,currentColor 12%,transparent)}

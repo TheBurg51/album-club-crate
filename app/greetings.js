@@ -42,4 +42,4 @@ hb.querySelectorAll(".hsw button").forEach(b=>b.onclick=()=>{view=b.dataset.v;st
 if(view==="xm"&&k==="hanukkah"||view==="hk"&&k==="christmas"&&H.hk&&H.night<=3)return location.reload();draw()})};draw();
 // the slim "The Crate" bar that shows once you scroll gets the same theme
 const IC={christmas:["\u{1F384}","\u2744\uFE0F"],hanukkah:["\u{1F54E}","\u2728"],newyear:["\u{1F942}","\u2728"],stpat:["\u2618\uFE0F","\u2618\uFE0F"],easter:["\u{1F423}","\u{1F337}"],juneteenth:["\u2605","\u2605"],july4:["\u{1F386}","\u{1F387}"],halloween:["\u{1F383}","\u{1F987}"],thanksgiving:["\u{1F983}","\u{1F342}"]}[k];
-const ch=$("chd");if(ch)ch.innerHTML=`<span class="chi" aria-hidden="true">${IC[0]}</span>The Crate<span class="chi" aria-hidden="true">${IC[1]}</span>`})();
+const ch=$("chd")?.querySelector(".cht");if(ch)ch.innerHTML=`<span class="chi" aria-hidden="true">${IC[0]}</span>The Crate<span class="chi" aria-hidden="true">${IC[1]}</span>`})();
