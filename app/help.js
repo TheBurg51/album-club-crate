@@ -87,7 +87,7 @@ const QA=[
 ["snt","How does Show & Tell work, and when’s my turn?","Twice a month (the 1st and 3rd weeks), one member picks an album that <i>isn’t</i> on Rolling Stone’s list. Turns go by when you joined, and Nathan takes the first one in January and June. Pick your name under Show & Tell and the Crate shows your next turn, reminds you two weeks out, and helps you send your pick.",[["Find my turn","turn"]]],
 ["svc","I don’t use Spotify","Use the <b>Listen on</b> switch above this week’s albums: Spotify, Apple Music, TIDAL, YouTube Music or Amazon Music. Every Listen button follows your choice."],
 ["priv","Can anyone see my ratings?","No. Your ticks, ratings and Wrapped stay on your phone. Nothing is sent anywhere unless you share a backup link or your Wrapped picture yourself."],
-["broke","Something looks broken","Pull down from the top to refresh (in the home-screen app), or tap <b>Something not working? → Reset it</b> at the very bottom. Your ticks and ratings stay. Still stuck? Text Nathan a screenshot."]];
+["broke","Something looks broken","Pull down from the top to refresh (in the home-screen app), or tap <b>Fix a problem → Reset it</b> at the very bottom. Your ticks and ratings stay. Still stuck? Text Nathan a screenshot."]];
 function faq(open){const {o,close}=sheet("faqH",`<h2 id="faqH">Questions?</h2><p class="faqs">Quick answers to the usual ones.</p><div class="faq">${QA.map(([id,q,a,acts])=>`<details data-q="${id}"><summary>${q}</summary><div><p>${a}</p>${(acts||[]).map(([t,g])=>`<button type="button" class="wlink" data-go="${g}">${t}</button>`).join(" ")}</div></details>`).join("")}</div>
  <button type="button" class="wsec" id="faqLink">Copy a link to this page</button><p class="spt">Send it to anyone in the group with a question.</p>`);
  if(open){const d=o.querySelector(`[data-q="${open}"]`);if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:"start"}),60)}}
@@ -98,6 +98,6 @@ function faq(open){const {o,close}=sheet("faqH",`<h2 id="faqH">Questions?</h2><p
   if(g==="join"){$("s-crate").scrollIntoView({behavior:"smooth",block:"start"});return setTimeout(()=>$("joinSel").focus({preventScroll:true}),500)}
   if(g==="turn"){document.querySelector(".snt").scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>($("mySel")||$("myChg"))?.focus({preventScroll:true}),500)}}}
 window.crateFaq=faq;
-safe("help",()=>{const b=el("button");b.type="button";b.className="wlink";b.id="faqBtn";b.textContent="Questions? Help & FAQ";$("howBtn").before(b);b.onclick=()=>faq();
+safe("help",()=>{$("faqBtn").onclick=()=>faq();$("fixBtn").onclick=e=>{const p=$("fixP"),o=p.hidden;p.hidden=!o;e.currentTarget.setAttribute("aria-expanded",o)};
  if(/[?&]help\b/.test(location.search)){const m=location.search.match(/[?&]help=([a-z]+)/);setTimeout(()=>faq(m&&m[1]),700)}});
 })();

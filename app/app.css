@@ -548,3 +548,19 @@ nav.jump,.a2b{translate:0 var(--vvb,0px)}.chd,body::before{translate:0 var(--vvt
 .spgo.xb,.mystb .xb,.myt .xb{background:var(--co);color:#fff;border:0;border-radius:999px;font-weight:700}
 .spgo.xb{font-size:16px;padding:13px 16px;min-height:48px;display:grid;place-items:center}.mystb .xb,.myt .xb{padding:8px 16px;font-size:14px}
 .welc #spH{font-size:28px;line-height:1.1}
+/* footer: one card with the help buttons and the Look switch, then the credit as a quiet sign-off */
+.cred{margin-top:0;gap:14px;font-family:var(--fb);letter-spacing:0}
+.fcard{display:grid;justify-items:center;gap:14px;width:min(560px,100%);padding:18px 16px;background:var(--sh);border:1px solid var(--ru);border-radius:16px}
+.fbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.fbt{display:inline-flex;align-items:center;gap:7px;font:600 14px var(--fb);padding:9px 14px;min-height:40px;border-radius:999px;border:1.5px solid var(--ru);background:var(--pa);color:var(--in);cursor:pointer}
+.fbt svg{width:16px;height:16px;fill:none;stroke:var(--cot);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fbt:hover{border-color:var(--co)}.fbt:focus-visible{outline:2px solid var(--co);outline-offset:2px}.fbt[aria-expanded=true]{border-color:var(--co)}
+.fixp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:baseline;text-align:left;width:100%;max-width:400px;padding:12px 14px;border:1px solid var(--ru);border-radius:12px;background:var(--pa)}
+.fixp[hidden]{display:none}.fixp .wlink{font-weight:600;color:var(--cot);justify-self:start}.fixp span{color:var(--mu);font-size:13px;line-height:1.4}
+.flook{display:flex;align-items:center;gap:10px;padding-top:12px;border-top:1px solid var(--ru);width:100%;justify-content:center}
+.flook .eyebrow{color:var(--mu)}
+.cred .thm{display:inline-flex;flex-wrap:nowrap;gap:2px;padding:3px;border:1.5px solid var(--ru);border-radius:999px;background:var(--pa)}
+.cred .thm button{border:0;background:none;padding:6px 12px}.cred .thm button[aria-pressed=true]{background:var(--in);color:var(--pa)}
+.sig{margin:0;font-family:var(--fm);font-size:12px;letter-spacing:.08em;color:var(--mu)}.sig b{font-weight:500;color:var(--in)}
+.fbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+.fbt{flex-direction:column;justify-content:center;gap:5px;border-radius:14px;padding:11px 6px;font-size:13px;line-height:1.2;text-align:center}.fbt svg{width:20px;height:20px}

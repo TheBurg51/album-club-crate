@@ -33,7 +33,7 @@
 @font-face{font-family:"Fraunces";src:url("fonts/fraunces-italic-sm.woff2") format("woff2");font-weight:400 600;font-style:italic;font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url("fonts/instrument-sans.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 </style>
-<link rel="stylesheet" href="app/app.css?v=aa56f642">
+<link rel="stylesheet" href="app/app.css?v=0b7b594d">
 </head>
 <body>
 <div class="wrap">
@@ -178,9 +178,18 @@
 <dialog id="zdlg" aria-label="Album cover"><img id="zImg" alt=""><button type="button" class="zx" aria-label="Close cover">✕</button></dialog>
 <div class="bsd" id="bsd" aria-hidden="true"><div class="bsl"><span class="stamp">This side up ↑</span><img data-src="img/rocco-sleep.webp?v=3" alt=""><b>Shh.</b><p>Rocco’s on break back here.</p><small>Staff only beyond this point</small></div>
 <div class="bsr"><span class="stamp red">Fragile · Vinyl</span><span class="bst">Side B</span><p>Rare cuts the club will never pick:</p><ol><li>Bark at the Moon <i>(Rocco’s Squirrel Mix)</i></li><li>Untitled Kazoo Demo <i>— The Crate</i></li><li>Hold Music <i>(Extended Version)</i></li><li>Your Ringtone From 2007</li><li>Skip Intro <i>(Live)</i></li></ol><small>Pinch in or tap to put the page back</small></div></div>
-<footer class="cred"><p>Brought to you by <b>Nathan Schomburg</b></p><button type="button" class="wlink" id="howBtn">New here? How it works</button>
-<div class="seg thm" role="group" aria-label="Light or dark look"><span class="eyebrow">Look</span><button type="button" data-thm="auto" aria-pressed="true">Auto</button><button type="button" data-thm="light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>Light</button><button type="button" data-thm="dark" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>Dark</button></div>
-<details class="help"><summary>Something not working?</summary><div><button type="button" class="wlink" id="resetBtn">Reset it</button><span>Clears the saved copy of the page. Your ticks and ratings stay.</span><button type="button" class="wlink" id="covBtn">Check covers</button><span>Finds album covers that won’t load on this phone.</span></div></details></footer>
+<footer class="cred">
+<div class="fcard">
+<div class="fbtns">
+<button type="button" class="fbt" id="faqBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.9.7c0 1.7-2.5 2.2-2.5 3.7"/><path d="M12 17h.01"/></svg>Questions</button>
+<button type="button" class="fbt" id="howBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 5.3 5.6.6-4.2 3.8 1.2 5.6L12 15.5 7 18.3l1.2-5.6L4 8.9l5.6-.6z"/></svg>How it works</button>
+<button type="button" class="fbt" id="fixBtn" aria-expanded="false" aria-controls="fixP"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Fix a problem</button>
+</div>
+<div class="fixp" id="fixP" hidden><button type="button" class="wlink" id="resetBtn">Reset it</button><span>Clears the saved copy of the page. Your ticks and ratings stay.</span><button type="button" class="wlink" id="covBtn">Check covers</button><span>Finds album covers that won’t load on this phone.</span></div>
+<div class="flook"><span class="eyebrow">Look</span><div class="seg thm" role="group" aria-label="Light or dark look"><button type="button" data-thm="auto" aria-pressed="true">Auto</button><button type="button" data-thm="light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>Light</button><button type="button" data-thm="dark" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>Dark</button></div></div>
+</div>
+<p class="sig">Brought to you by <b>Nathan Schomburg</b></p>
+</footer>
 </div>
 <div class="upd" id="upd" role="status" hidden><span>New on the Crate</span><button type="button" id="updGo">Refresh</button></div>
 <div class="ptr" id="ptr" aria-hidden="true"><svg class="ptri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></div>
@@ -295,7 +304,7 @@ const PIN={"WOR$T GIRL IN AMERICA|Slayyyter":"https://i.scdn.co/image/ab67616d00
 <script src="app/battery.js?v=323cf7a4"></script>
 <script src="app/jump.js?v=1cc9edcd"></script>
 <script src="app/magnifier.js?v=f7b2d0f9"></script>
-<script src="app/help.js?v=3bf13813"></script>
+<script src="app/help.js?v=0901c8fa"></script>
 
 </body>
 </html>
