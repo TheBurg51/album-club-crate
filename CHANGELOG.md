@@ -4,6 +4,7 @@ Changes to how the Album Club Crate site works. Weekly album updates, correction
 
 ## v2.8 · Dec 9, 2026
 
+- **Pop-up cards are phone sheets** (`app/sheets.js`): welcome, Questions?, Send my pick and Restore your crate rise from the bottom with a grabber and a pinned close button, lock the page behind, and close when dragged down. Any new `.wel` card gets this automatically. A ? button next to Share opens Questions?. Footer tidied into one card.
 - **Fewer questions** (`app/help.js`):
   - Questions? Help & FAQ (footer button, or open straight from a link: `?help`, or `?help=home` etc. to open one answer). Ten short answers with buttons that jump to the right spot, plus "Copy a link to this page".
   - Find my turn under Show & Tell: pick your name once (`ac.me`) to see your next turn (looked up across about four years with `mkSch`), your row highlighted in the rotation, a banner above This week's albums two weeks out (Later hides it for three days), and Send my pick: album, artist and a note, checked against `list.json` and what the club has heard, then sent as a ready-made text (`sms:`) or copied.

@@ -98,6 +98,6 @@ function faq(open){const {o,close}=sheet("faqH",`<h2 id="faqH">Questions?</h2><p
   if(g==="join"){$("s-crate").scrollIntoView({behavior:"smooth",block:"start"});return setTimeout(()=>$("joinSel").focus({preventScroll:true}),500)}
   if(g==="turn"){document.querySelector(".snt").scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>($("mySel")||$("myChg"))?.focus({preventScroll:true}),500)}}}
 window.crateFaq=faq;
-safe("help",()=>{$("faqBtn").onclick=()=>faq();$("fixBtn").onclick=e=>{const p=$("fixP"),o=p.hidden;p.hidden=!o;e.currentTarget.setAttribute("aria-expanded",o)};
+safe("help",()=>{$("faqBtn").onclick=()=>faq();$("hlpBtn").onclick=()=>faq();$("fixBtn").onclick=e=>{const p=$("fixP"),o=p.hidden;p.hidden=!o;e.currentTarget.setAttribute("aria-expanded",o)};
  if(/[?&]help\b/.test(location.search)){const m=location.search.match(/[?&]help=([a-z]+)/);setTimeout(()=>faq(m&&m[1]),700)}});
 })();

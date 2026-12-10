@@ -66,3 +66,7 @@ A scheduled Claude task runs every Sunday morning. It picks and sends the albums
 - Release notes, here and on the page, cover changes to how the site works, never album, people or data updates.
 - Visitors' own progress (join week, catch-up ticks, likes and dislikes, streaming service, Wrapped name) stays in their browser. Nothing is sent anywhere, and no one's likes are ever shown to anyone else.
 - `ac.theme` (localStorage): "light" or "dark" when someone picks a look in the footer; absent means Auto (follow the phone).
+
+## Conventions for new UI
+
+- **Pop-up cards:** build them as `<div class="wel"><div class="welc">…</div></div>` and close them when the backdrop (`.wel`) is clicked. `app/sheets.js` then makes every one a phone sheet automatically: it rises from the bottom, has a grabber and a pinned close button, the page behind can't scroll, and dragging it down closes it, like the album sheet.
