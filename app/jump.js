@@ -22,7 +22,13 @@ v.addEventListener("scroll",q);v.addEventListener("resize",q);addEventListener("
 (()=>{const links=[...Q(".jump a")],secs=links.map(a=>$(a.hash.slice(1))),nav=$("jump"),phone=()=>innerWidth<=640;let cur=null,raf=0,lock=null,lockT=0;
 const setCur=a=>{if(!a||a===cur)return;cur&&cur.classList.remove("on");cur=a;a.classList.add("on");if(!phone())a.scrollIntoView({inline:"nearest",block:"nearest"})};
 const secAt=()=>{const y=innerHeight*.35;let i=0;secs.forEach((x,k)=>{if(x&&x.offsetParent!==null&&x.getBoundingClientRect().top<y)i=k});return i};
-const hd=$("chd"),h1=document.querySelector(".mast h1"),head=()=>{const on=phone()&&!!h1&&h1.getBoundingClientRect().bottom<40;hd.classList.toggle("on",on);hd.inert=!on};
+const hd=$("chd"),h1=document.querySelector(".mast h1"),chs=$("chs"),hs=[...Q("main h2")];let lastSub="";
+// the slim top bar on phones: shows once the big title has scrolled away, with the name of the part of the page you're in under "The Crate"
+const head=()=>{const on=phone()&&!!h1&&h1.getBoundingClientRect().bottom<40;hd.classList.toggle("on",on);hd.inert=!on;if(!on)return;
+ // (left blank while that section's own heading is still in sight just under the bar, so it isn't said twice)
+ let t="",top=0;for(const h of hs){if(h.offsetParent===null)continue;const y=h.getBoundingClientRect().top;if(y<hd.offsetHeight+24){t=h.textContent.trim();top=y}else break}
+ if(t&&top>hd.offsetHeight-12)t="";
+ if(t!==lastSub){lastSub=t;chs.textContent=t}};
 // the ? and Share in the bar do the same as the ones at the top of the page
 $("chdHelp").onclick=()=>window.crateFaq?.();$("chdShare").onclick=()=>$("shareBtn").click();
 hd.addEventListener("click",e=>!e.target.closest(".chb")&&scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));

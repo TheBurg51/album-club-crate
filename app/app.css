@@ -62,7 +62,7 @@ body.npon .toast,body.npon.a2on .toast,body.npon:not(.a2on) .toast{bottom:calc(v
 @media (prefers-reduced-motion:reduce){.npc,.npv{animation:none}}html.leaving body{opacity:0;transition:opacity .16s ease-out}.chd{display:none}
 /* phones: once the big masthead scrolls away, the strip behind the clock grows into a simple bar that says The Crate (solid, no blur) */
 @media (max-width:640px){.chd{display:grid;place-items:center;position:fixed;left:0;right:0;top:0;z-index:39;height:calc(40px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);box-sizing:border-box;background:var(--pa);border-bottom:1px solid var(--ru);font-family:var(--fd);font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--in);opacity:0;pointer-events:none;transition:opacity .2s;cursor:pointer;-webkit-user-select:none;user-select:none}.chd.on{opacity:1;pointer-events:auto}
-[id^="s-"]{scroll-margin-top:calc(52px + env(safe-area-inset-top))!important}}[id^="s-"]{scroll-margin-top:64px}
+[id^="s-"]{scroll-margin-top:calc(62px + env(safe-area-inset-top))!important}}[id^="s-"]{scroll-margin-top:64px}
 /* phones: the section menu sits at the bottom, within thumb reach, above the add-to-home-screen bar when that shows */
 @media (max-width:640px){.jump{position:fixed;top:auto;left:0;right:0;bottom:var(--a2h,0px);z-index:39;margin:0;padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));border-bottom:0;border-top:1px solid var(--ru);box-shadow:0 -6px 18px rgba(0,0,0,.08)}
 body.a2on .jump{padding-bottom:8px}
@@ -596,3 +596,15 @@ html.welopen .welc{touch-action:none}
 .chb{position:absolute;bottom:2px;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;padding:0}
 .chb svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #chdHelp{left:8px}#chdShare{right:8px}.chb:focus-visible{outline:2px solid var(--co);outline-offset:-2px}.chb:active{background:color-mix(in srgb,currentColor 12%,transparent)}
+/* top bar v2: a little taller, frosted, slides in; title with the current section under it; round tinted buttons */
+@media (max-width:640px){
+.chd{height:calc(50px + env(safe-area-inset-top));background:color-mix(in srgb,var(--pa) 84%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-bottom:0;box-shadow:0 1px 0 color-mix(in srgb,var(--ru) 80%,transparent),0 6px 18px -14px rgba(40,25,15,.45);transform:translateY(-12px);transition:opacity .2s ease,transform .25s cubic-bezier(.2,.9,.3,1)}
+.chd.on{transform:none}
+html.hol .chd{background:color-mix(in srgb,var(--hc) 92%,transparent)}
+.chtw{display:grid;justify-items:center;gap:1px;max-width:calc(100% - 120px);line-height:1.1}
+.chd .cht{font-size:17px}
+.chs{font-family:var(--fb);font-size:11.5px;font-weight:600;letter-spacing:.02em;opacity:.7;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chs:empty{display:none}
+.chb{bottom:6px;width:38px;height:38px;background:color-mix(in srgb,currentColor 9%,transparent)}
+#chdHelp{left:10px}#chdShare{right:10px}.chb svg{width:19px;height:19px}
+}
+@media (max-width:640px) and (prefers-reduced-motion:reduce){.chd{transform:none;transition:opacity .2s}}
