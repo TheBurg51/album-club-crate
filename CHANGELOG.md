@@ -4,6 +4,11 @@ Changes to how the Album Club Crate site works. Weekly album updates, correction
 
 ## v2.8 · Dec 9, 2026
 
+- **Fewer questions** (`app/help.js`):
+  - Questions? Help & FAQ (footer button, or open straight from a link: `?help`, or `?help=home` etc. to open one answer). Ten short answers with buttons that jump to the right spot, plus "Copy a link to this page".
+  - Find my turn under Show & Tell: pick your name once (`ac.me`) to see your next turn (looked up across about four years with `mkSch`), your row highlighted in the rotation, a banner above This week's albums two weeks out (Later hides it for three days), and Send my pick: album, artist and a note, checked against `list.json` and what the club has heard, then sent as a ready-made text (`sms:`) or copied.
+  - Backup check-up line in Your crate (from `ac.bk`), with a warning in iPhone Safari pointing to the home-screen app.
+  - This week's albums says when the next albums arrive ("Next albums Sunday, Dec 13").
 - **Back up or move your crate** (`app/backup.js`, replaces `handoff.js`): Save a backup shares the backup link on phones (Messages, Notes, AirDrop) and copies it everywhere; Restore my crate reads the link off the clipboard, shows what's in it ("joined in Week 20 · 3 ratings") and restores with one tap, with a paste box as the fallback. Backups also carry the Wrapped name, Listen on service, theme and December countdown. Opening a backup link asks before replacing anything, and in iPhone Safari offers to copy it for the home-screen app (which keeps separate progress). The welcome card's "already got a crate" and the backup nudge use the same flow. Old crate links and codes still work.
 - Fixes from Dec 9 listed under v2.7.
 

@@ -1,0 +1,103 @@
+// Fewer questions for Nathan:
+// 1. Questions? Help & FAQ: a sheet of short answers, opened from the footer or straight from a link (?help).
+// 2. My Show & Tell turn: pick your name once (ac.me), see your next turn, get a banner two weeks out, and send
+//    your pick to Nathan as a ready-made text (checked against the list first, since Show & Tell picks can't be on it).
+// 3. Backup check-up: when you last saved a backup, plus a warning in iPhone Safari, which can clear the crate.
+// 4. When the next albums arrive, next to This week's albums.
+(()=>{
+const DAY=864e5,today=new Date(new Date().toDateString()),sun=d=>{const x=new Date(d);x.setDate(x.getDate()-(x.getDay()===1?1:0));return new Date(x.toDateString())};
+const long=d=>sun(d).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+const SA=matchMedia("(display-mode: standalone)").matches||navigator.standalone,
+ IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),iosWeb=IOS&&!SA;
+const sheet=(id,html)=>{document.querySelector(".wel")?.remove();const o=el("div");o.className="wel";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-labelledby",id);
+ o.innerHTML=`<div class="welc">${html}<button type="button" class="hcl" aria-label="Close">×</button></div>`;
+ const close=()=>{o.remove();document.removeEventListener("keydown",k)},k=e=>{e.key==="Escape"&&close()};
+ o.addEventListener("click",e=>{if(e.target===o||e.target.closest(".hcl"))close()});document.addEventListener("keydown",k);document.body.append(o);
+ setTimeout(()=>o.querySelector(".hcl").focus({preventScroll:true}),50);return{o,close}};
+
+// ---------- 4. next albums ----------
+safe("next albums date",()=>{const w=NEXT[0].w,nx=wkStart(w+1),s=el("span");s.className="nxt";
+ s.textContent=today<nx?` · Next albums ${nx.toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"})}`:" · New albums coming soon";
+ const nt=$("twWhen").querySelector(".newt");nt?$("twWhen").insertBefore(s,nt):$("twWhen").append(s)});
+
+// ---------- 2. my Show & Tell turn ----------
+let me=store.get("ac.me",null);if(me&&!ROT.includes(me))me=null;
+const LONG=mkSch(90),turn=p=>LONG.find(x=>x.p===p&&sun(x.d)>=new Date(today-6*DAY));
+const inDays=d=>Math.round((sun(d)-today)/DAY),rel=n=>n<=0?"this week":n<7?`in ${n} day${n===1?"":"s"}`:n<14?"next week":n<60?`in ${Math.round(n/7)} weeks`:`in ${Math.round(n/30.4)} months`;
+let LIST=null;const getList=()=>LIST||(LIST=fetch("list.json").then(r=>r.json()).catch(()=>[]));
+const nz=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/^the /,"").replace(/[^a-z0-9]/g,"");
+
+function sendPick(){const t=turn(me),when=t?long(t.d):"my Show & Tell";
+ const {o,close}=sheet("spH",`<h2 id="spH">Send my Show &amp; Tell pick</h2><p>For <b>${esc(when)}</b>. It has to be an album that isn’t on Rolling Stone’s 500, and one the club hasn’t heard yet.</p>
+ <label class="spf"><span>Album</span><input id="spA" autocomplete="off" autocapitalize="words"></label><label class="spf"><span>Artist</span><input id="spR" autocomplete="off" autocapitalize="words"></label>
+ <label class="spf"><span>A line about it <i>(optional)</i></span><input id="spN" autocomplete="off"></label>
+ <p class="spw" id="spW" aria-live="polite"></p><a class="xb spgo" id="spGo" href="#">Text it to Nathan</a><button type="button" class="wsec" id="spCp">Copy it instead</button>
+ <p class="spt">Opens Messages with your pick written out. Choose Nathan (or the group chat) and send.</p>`);
+ const iA=o.querySelector("#spA"),iR=o.querySelector("#spR"),iN=o.querySelector("#spN"),W=o.querySelector("#spW"),go=o.querySelector("#spGo");let bad=false;
+ const body=()=>`Show & Tell pick for ${when}: ${iA.value.trim()} by ${iR.value.trim()}${iN.value.trim()?` — ${iN.value.trim()}`:""}`;
+ const check=async()=>{bad=false;W.textContent="";const a=nz(iA.value),r=nz(iR.value);go.setAttribute("aria-disabled",!(a&&r));if(!a)return;
+  const heard=[...A_ALL()].find(x=>nz(x.t)===a&&(!r||nz(x.a).includes(r)||r.includes(nz(x.a))));
+  if(heard){W.textContent=`The club already heard that one${heard.w?` in Week ${heard.w}`:""}. Pick something new.`;bad=true;go.setAttribute("aria-disabled","true");return}
+  const L=await getList(),hit=L.find(x=>nz(x[1])===a&&(!r||nz(x[2]).includes(r)||r.includes(nz(x[2]))));
+  if(hit){W.textContent=`That’s #${hit[0]} on the list, so it can’t be a Show & Tell pick. Pick something that isn’t on the list.`;bad=true;go.setAttribute("aria-disabled","true")}
+  else if(a&&r)W.textContent="✓ Not on the list. Good to go."};
+ let tm=0;[iA,iR].forEach(i=>i.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(check,250)}));go.setAttribute("aria-disabled","true");
+ const sent=()=>{t&&store.set("ac.mysent",+sun(t.d));drawTurn();setTimeout(close,400)};
+ go.onclick=e=>{if(go.getAttribute("aria-disabled")==="true"){e.preventDefault();if(!bad)W.textContent="Fill in the album and the artist first.";return}go.href="sms:?&body="+encodeURIComponent(body());sent()};
+ o.querySelector("#spCp").onclick=()=>{if(!iA.value.trim()||!iR.value.trim()||bad){if(!bad)W.textContent="Fill in the album and the artist first.";return}
+  navigator.clipboard?.writeText(body()).then(()=>{W.textContent="Copied ✓ Paste it into a text to Nathan.";t&&store.set("ac.mysent",+sun(t.d));drawTurn()},()=>{W.textContent=body()})};
+ setTimeout(()=>iA.focus({preventScroll:true}),80)}
+const A_ALL=()=>[...A,...NEXT,...BONUS];
+
+function drawTurn(){const box=$("myt");if(!box)return;$("mystb")?.remove();Q("#rot li.me").forEach(x=>x.classList.remove("me"));
+ if(!me){box.innerHTML=`<label class="myl">Find my turn <select id="mySel"><option value="">Pick your name</option>${ROT.map(p=>`<option>${esc(p)}</option>`).join("")}</select></label>`;
+  $("mySel").onchange=e=>{me=e.target.value||null;store.set("ac.me",me);drawTurn()};return}
+ const t=turn(me);Q("#rot li").forEach(li=>{if(li.querySelector(".who")?.firstChild?.textContent?.trim()===me)li.classList.add("me")});
+ if(!t){box.innerHTML=`<span>${esc(me)}: no turn in the next few years yet.</span> <button type="button" class="wlink" id="myChg">Not you?</button>`}
+ else{const n=inDays(t.d),soon=n<=21,done=store.get("ac.mysent",0)===+sun(t.d);
+  box.innerHTML=`<span>Your next turn, ${esc(me)}: <b>${long(t.d)}${sun(t.d).getFullYear()!==today.getFullYear()?", "+sun(t.d).getFullYear():""}</b> (${rel(n)})</span>${soon?(done?` <span class="mydone">✓ Pick sent</span>`:` <button type="button" class="xb mysend" id="mySend">Send my pick</button>`):""} <button type="button" class="wlink" id="myChg">Not you?</button>`;
+  if(soon&&!done)$("mySend").onclick=sendPick;
+  // banner near the top, two weeks out, until the pick is sent (Later hides it for three days)
+  if(n<=14&&n>-7&&!done&&Date.now()>store.get("ac.mysnz",0)){const b=el("div");b.className="mystb";b.id="mystb";b.setAttribute("role","status");
+   b.innerHTML=`<span class="bki" aria-hidden="true">\u{1F3A4}</span><p><b>${n<=0?"You’re up for Show & Tell this week!":`Your Show & Tell is ${long(t.d)}!`}</b> Pick an album that isn’t on Rolling Stone’s list, then send it to Nathan.</p><div><button type="button" class="xb" id="mybGo">Send my pick</button><button type="button" class="wlink" id="mybNo">Later</button></div>`;
+   $("s-week").before(b);$("mybGo").onclick=sendPick;$("mybNo").onclick=()=>{store.set("ac.mysnz",Date.now()+3*DAY);b.remove()}}}
+ $("myChg").onclick=()=>{me=null;store.set("ac.me",null);drawTurn();setTimeout(()=>$("mySel")?.focus(),30)}}
+safe("my turn",()=>{const x=el("div");x.className="myt";x.id="myt";document.querySelector(".snt .sntTop").after(x);drawTurn()});
+
+// ---------- 3. backup check-up ----------
+const mineNow=()=>join!=null||caught.size>0||Object.values(VOTE).some(Boolean);
+function drawBk(){const p=$("bks");if(!p)return;if(!mineNow()){p.hidden=true;return}p.hidden=false;
+ const t=store.get("ac.bk",{t:0}).t,d=t?Math.floor((Date.now()-t)/DAY):-1,
+  line=d<0?`<b>No backup yet.</b> <button type="button" class="wlink" data-bk="save">Save one now</button>`:d<1?"Backed up today ✓":d<14?`Last backup: ${d} day${d===1?"":"s"} ago ✓`:`<b>Last backup: ${Math.round(d/7)} weeks ago.</b> <button type="button" class="wlink" data-bk="save">Save a new one</button>`;
+ p.innerHTML=`<span aria-hidden="true">\u{1F4BE}</span> <span>${line}${iosWeb?`<br><b>You’re in Safari,</b> which can clear your crate after about a week away. <button type="button" class="wlink" data-bk="home">Add the Crate to your home screen</button> to keep it safe.`:""}</span>`}
+safe("backup check-up",()=>{const x=el("p");x.className="bks";x.id="bks";x.hidden=true;$("xfer").before(x);
+ x.onclick=e=>{const b=e.target.closest("[data-bk]");if(!b)return;if(b.dataset.bk==="save")return window.crateSave?.();
+  const h=$("a2h");if(h&&!$("a2b").hidden){$("a2t").hidden&&h.click();$("a2b").scrollIntoView?.({block:"end"})}else faq("home")};
+ const mk=window.bkMark;if(typeof mk==="function")window.bkMark=function(){mk.apply(this,arguments);drawBk()};
+ drawBk();document.addEventListener("change",e=>{e.target.closest("#catch,#sinceList,#joinSel")&&setTimeout(drawBk,50)});document.addEventListener("click",e=>{e.target.closest(".vt button,.rb")&&setTimeout(drawBk,50)},true)});
+
+// ---------- 1. Questions? Help & FAQ ----------
+const QA=[
+["gone","My ticks and ratings disappeared","They live on your phone only, so a few things can wipe them: iPhone Safari clears a site’s data after about a week without a visit, the Crate app on your home screen keeps <i>separate</i> progress from Safari, and a new phone starts empty. If you saved a backup, tap <b>Restore my crate</b> and you’re back. If not, pick your join week again in Your crate and re-tick what you’ve heard, then save a backup.",[["Restore my crate","restore"]]],
+["move","How do I back up, or move to a new phone?","In <b>Your crate</b>, open <b>Back up or move your crate</b>. Tap <b>Save a backup</b> and send it to yourself in Messages or Notes. On the new phone (or in the home-screen app), press and hold that link, tap <b>Copy</b>, open the Crate and tap <b>Restore my crate</b>.",[["Take me there","backup"]]],
+["home","How do I put the Crate on my home screen?",`<b>iPhone:</b> open the Crate in Safari, tap the Share button, scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.<br><b>Android:</b> open it in Chrome, tap the ⋮ menu, then <b>Add to Home screen</b> or <b>Install app</b>.<br>On iPhone this also keeps your progress safe from Safari’s clean-ups. Already have ticks in Safari? Save a backup there first, then restore it in the app.`],
+["late","I joined late. How do I catch up?","In <b>Your crate</b>, pick the week you joined. You get your own list of the albums from before then. Listen at your own pace and tick them off as you go. Already heard some? Open <b>Missed some since you joined?</b> and untick the ones you missed.",[["Pick my week","join"]]],
+["rate","What do the thumbs and the star do?","They’re your own ratings: thumbs up, thumbs down, and a star for real favorites. Only you see them. They feed Swipe your crate, Your taste and your Wrapped at the end of the year."],
+["when","When do new albums come out?","Every Sunday morning: two albums a week, shown at the top under This week’s albums. Big holidays sometimes get a bonus album on top."],
+["snt","How does Show & Tell work, and when’s my turn?","Twice a month (the 1st and 3rd weeks), one member picks an album that <i>isn’t</i> on Rolling Stone’s list. Turns go by when you joined, and Nathan takes the first one in January and June. Pick your name under Show & Tell and the Crate shows your next turn, reminds you two weeks out, and helps you send your pick.",[["Find my turn","turn"]]],
+["svc","I don’t use Spotify","Use the <b>Listen on</b> switch above this week’s albums: Spotify, Apple Music, TIDAL, YouTube Music or Amazon Music. Every Listen button follows your choice."],
+["priv","Can anyone see my ratings?","No. Your ticks, ratings and Wrapped stay on your phone. Nothing is sent anywhere unless you share a backup link or your Wrapped picture yourself."],
+["broke","Something looks broken","Pull down from the top to refresh (in the home-screen app), or tap <b>Something not working? → Reset it</b> at the very bottom. Your ticks and ratings stay. Still stuck? Text Nathan a screenshot."]];
+function faq(open){const {o,close}=sheet("faqH",`<h2 id="faqH">Questions?</h2><p class="faqs">Quick answers to the usual ones.</p><div class="faq">${QA.map(([id,q,a,acts])=>`<details data-q="${id}"><summary>${q}</summary><div><p>${a}</p>${(acts||[]).map(([t,g])=>`<button type="button" class="wlink" data-go="${g}">${t}</button>`).join(" ")}</div></details>`).join("")}</div>
+ <button type="button" class="wsec" id="faqLink">Copy a link to this page</button><p class="spt">Send it to anyone in the group with a question.</p>`);
+ if(open){const d=o.querySelector(`[data-q="${open}"]`);if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:"start"}),60)}}
+ o.querySelector("#faqLink").onclick=e=>{const l=location.origin+location.pathname+"?help";navigator.clipboard?.writeText(l).then(()=>{e.target.textContent="Link copied ✓"},()=>{e.target.textContent=l})};
+ o.querySelector(".faq").onclick=e=>{const b=e.target.closest("[data-go]");if(!b)return;const g=b.dataset.go;close();
+  if(g==="restore")return window.crateRestore?.();
+  if(g==="backup"){const x=$("xfer");x.open=true;return x.scrollIntoView({behavior:"smooth",block:"center"})}
+  if(g==="join"){$("s-crate").scrollIntoView({behavior:"smooth",block:"start"});return setTimeout(()=>$("joinSel").focus({preventScroll:true}),500)}
+  if(g==="turn"){document.querySelector(".snt").scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>($("mySel")||$("myChg"))?.focus({preventScroll:true}),500)}}}
+window.crateFaq=faq;
+safe("help",()=>{const b=el("button");b.type="button";b.className="wlink";b.id="faqBtn";b.textContent="Questions? Help & FAQ";$("howBtn").before(b);b.onclick=()=>faq();
+ if(/[?&]help\b/.test(location.search)){const m=location.search.match(/[?&]help=([a-z]+)/);setTimeout(()=>faq(m&&m[1]),700)}});
+})();

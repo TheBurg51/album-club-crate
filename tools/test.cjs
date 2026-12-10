@@ -133,7 +133,20 @@ async function open(b, { setup = '', query = '', route } = {}) {
       await f.ctx.close();
     }
 
-    // 6. accessibility (axe), light and dark
+    // 6. help: FAQ opens from a link, and picking your name shows your Show & Tell turn
+    {
+      const { ctx, pg, errors } = await open(b, { setup: MEMBER, query: '?help=home' });
+      await pg.waitForTimeout(800);
+      ok(await pg.evaluate(() => document.querySelector('.faq details[open]')?.dataset.q) === 'home', 'help: ?help=home opens the FAQ at that answer');
+      await pg.keyboard.press('Escape');
+      const who = await pg.evaluate(() => ROT[ROT.length - 1]);
+      await pg.selectOption('#mySel', who); await pg.waitForTimeout(200);
+      ok(/Your next turn/.test(await pg.innerText('#myt')), `help: picking ${who} shows their next Show & Tell turn`);
+      ok(!errors.length, 'help: no script errors', errors.join(' | '));
+      await ctx.close();
+    }
+
+    // 7. accessibility (axe), light and dark
     if (!AXE) console.log('– accessibility check skipped (axe-core not found: npm i -g axe-core)');
     else for (const scheme of ['light', 'dark']) {
       const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, colorScheme: scheme, reducedMotion: 'reduce', serviceWorkers: 'block' });

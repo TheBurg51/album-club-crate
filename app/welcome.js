@@ -14,4 +14,4 @@ if(g==="move")window.crateRestore?crateRestore():($("xfer").open=true)};
 document.addEventListener("keydown",esc_);document.body.append(o);setTimeout(()=>o.querySelector(".xb").focus({preventScroll:true}),50)};
 $("howBtn").onclick=welcome;
 let fresh=true;try{fresh=!["ac.join","ac.caught","ac.vote","ac.welcomed","ac.skip"].some(k=>localStorage.getItem(k)!==null)}catch(e){fresh=false}
-if(fresh&&!/[?&](code|ahead|covers|wrapped)\b/.test(location.search)&&location.hash!=="#wrapped")setTimeout(welcome,900)})();
+if(fresh&&!/[?&](code|ahead|covers|wrapped|help)\b/.test(location.search)&&location.hash!=="#wrapped")setTimeout(welcome,900)})();
