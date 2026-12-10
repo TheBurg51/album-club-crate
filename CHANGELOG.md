@@ -2,6 +2,11 @@
 
 Changes to how the Album Club Crate site works. Weekly album updates, corrections to past weeks and Show & Tell rotation changes are data, not features, so they aren't listed here. The site's own Release notes show only the two most recent versions in a few short lines each. Older, longer notes are in this file's git history.
 
+## v2.8 · Dec 9, 2026
+
+- **Back up or move your crate** (`app/backup.js`, replaces `handoff.js`): Save a backup shares the backup link on phones (Messages, Notes, AirDrop) and copies it everywhere; Restore my crate reads the link off the clipboard, shows what's in it ("joined in Week 20 · 3 ratings") and restores with one tap, with a paste box as the fallback. Backups also carry the Wrapped name, Listen on service, theme and December countdown. Opening a backup link asks before replacing anything, and in iPhone Safari offers to copy it for the home-screen app (which keeps separate progress). The welcome card's "already got a crate" and the backup nudge use the same flow. Old crate links and codes still work.
+- Fixes from Dec 9 listed under v2.7.
+
 ## v2.7 · Dec 6, 2026
 
 - **Covers for albums with no Apple Music ID (Dec 8):** `PIN` can now hold a cover keyed by `"Title|Artist"` for an album with no Apple Music ID, as an Apple or Spotify 300px cover address. `tools/check.cjs` accepts those keys.

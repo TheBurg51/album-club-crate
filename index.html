@@ -33,7 +33,7 @@
 @font-face{font-family:"Fraunces";src:url("fonts/fraunces-italic-sm.woff2") format("woff2");font-weight:400 600;font-style:italic;font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url("fonts/instrument-sans.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 </style>
-<link rel="stylesheet" href="app/app.css?v=cfba5e72">
+<link rel="stylesheet" href="app/app.css?v=a2c47674">
 </head>
 <body>
 <div class="wrap">
@@ -69,12 +69,13 @@
 <div class="catch" id="sinceList"></div>
 </details>
 <details class="xfer" id="xfer">
-<summary><span class="xi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="8" height="14" rx="1.8"/><rect x="13.5" y="5" width="8" height="14" rx="1.8"/><path d="M8.5 12h7m-2-2 2 2-2 2"/></svg></span><span class="xt"><b>Move your crate</b><span>Take your picks to another phone or computer</span></span><svg class="xch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-<p class="xd">Your picks are saved in this browser only. Here's how to bring them along.</p>
+<summary><span class="xi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="8" height="14" rx="1.8"/><rect x="13.5" y="5" width="8" height="14" rx="1.8"/><path d="M8.5 12h7m-2-2 2 2-2 2"/></svg></span><span class="xt"><b>Back up or move your crate</b><span>Keep your ticks and ratings safe, or bring them to a new phone</span></span><svg class="xch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+<p class="xd">Your ticks and ratings are saved on this device only. A backup is a single link: keep it in Messages, Notes or an email, and you can bring everything back any time.</p>
 <div class="xg">
-<div class="xc"><span class="xl">Send · from this device</span><button type="button" class="xp" id="cpy">Copy my crate link</button><span class="xd">Then open that link on your other device. Your progress loads by itself.</span></div>
-<div class="xc"><span class="xl">Receive · on your other device</span><div class="xin"><input id="code" type="text" aria-label="Crate code or link" placeholder="Paste a code or link" autocomplete="off" spellcheck="false"><button type="button" id="ld">Load</button></div><span class="xd">Paste a crate link or an older crate code, then tap Load.</span></div>
+<div class="xc"><span class="xl">1 · Where your crate is now</span><button type="button" class="xp" id="cpy">Save a backup</button><span class="xd">Send it to yourself in Messages or Notes. On a computer, it&rsquo;s copied, ready to paste.</span></div>
+<div class="xc"><span class="xl">2 · Where you want it</span><button type="button" class="xp" id="rst">Restore my crate</button><span class="xd">First copy your backup link (press and hold it, then Copy). Then tap Restore.</span><div class="xin" id="rstIn" hidden><input id="code" type="text" aria-label="Backup link" placeholder="Paste your backup link" autocomplete="off" spellcheck="false"><button type="button" id="ld">Restore</button></div></div>
 </div>
+<div class="rcf" id="rcf" role="group" aria-labelledby="rcfH" hidden><b id="rcfH">Found your crate</b><p id="rcfP"></p><div class="rcfb"><button type="button" class="xp" id="rcfY">Restore it</button><button type="button" class="rcfn" id="rcfN">Cancel</button></div></div>
 <p class="xm" id="xmsg" aria-live="polite"></p>
 </details>
 </section>
@@ -276,21 +277,21 @@ const LEN={};
 // pinned covers: used when Apple's lookup comes back empty for an album on some phones (Apple Music ID -> cover address)
 const PIN={"WOR$T GIRL IN AMERICA|Slayyyter":"https://i.scdn.co/image/ab67616d00001e024c6a0c9499470002aa8ba96f","1440788438":"https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/eb/1f/12/eb1f12ec-474c-63aa-43af-09282f423b9d/00602537004737.rgb.jpg/300x300bb.jpg","1771693599":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/71/12/6f/71126f46-82f3-65ce-4cbe-5a4f1afa6667/0044003198685_Cover.jpg/300x300bb.jpg","1249417623":"https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/2b/09/6e/2b096e8c-ae65-fc42-a4b1-19abb4100433/886446576442.jpg/300x300bb.jpg"};
 </script>
-<script src="app/core.js?v=2300bb84"></script>
+<script src="app/core.js?v=5d5f8338"></script>
 <script src="app/turntable.js?v=892938c1"></script>
 <script src="app/birthdays.js?v=2ecce5cd"></script>
 <script src="app/milestones.js?v=900272fc"></script>
 <script src="app/showtell.js?v=e6e7d93a"></script>
 <script src="app/wrapped.js?v=b0ac88dd"></script>
 <script src="app/swipe.js?v=0d30a93e"></script>
-<script src="app/welcome.js?v=25f67fa6"></script>
+<script src="app/welcome.js?v=6b5fefbc"></script>
 <script src="app/holidays.js?v=cb9de679"></script>
 <script src="app/greetings.js?v=836e635b"></script>
 <script src="app/taste.js?v=6c2dade6"></script>
 <script src="app/storage.js?v=dc0c15b0"></script>
 <script src="app/ahead.js?v=677f3c94"></script>
-<script src="app/handoff.js?v=c2913332"></script>
-<script src="app/extras.js?v=682713fe"></script>
+<script src="app/backup.js?v=4a329c58"></script>
+<script src="app/extras.js?v=99fa4671"></script>
 <script src="app/battery.js?v=323cf7a4"></script>
 <script src="app/jump.js?v=1cc9edcd"></script>
 <script src="app/magnifier.js?v=f7b2d0f9"></script>

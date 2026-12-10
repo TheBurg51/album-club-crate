@@ -113,7 +113,27 @@ async function open(b, { setup = '', query = '', route } = {}) {
       await ctx.close();
     }
 
-    // 5. accessibility (axe), light and dark
+    // 5. back up on one device, restore on a fresh one
+    {
+      const { ctx, pg } = await open(b, { setup: MEMBER });
+      await ctx.grantPermissions(['clipboard-read', 'clipboard-write']);
+      await pg.click('#xfer summary'); await pg.click('#cpy'); await pg.waitForTimeout(400);
+      const link = await pg.evaluate(() => navigator.clipboard.readText());
+      ok(/\?code=/.test(link), 'backup: Save a backup copies a backup link');
+      await ctx.close();
+      const f = await open(b, { setup: 'localStorage.setItem("ac.welcomed","1")' });
+      await f.ctx.grantPermissions(['clipboard-read', 'clipboard-write']);
+      await f.pg.evaluate(l => navigator.clipboard.writeText(l), link);
+      await f.pg.click('#xfer summary'); await f.pg.click('#rst'); await f.pg.waitForTimeout(400);
+      ok(await f.pg.isVisible('#rcf'), 'backup: Restore my crate finds the copied backup');
+      await f.pg.click('#rcfY'); await f.pg.waitForTimeout(2500);
+      const v = await f.pg.evaluate(() => JSON.parse(localStorage.getItem('ac.vote') || '{}'));
+      ok(v['DAMN.'] === 2, 'backup: ratings come back after restoring');
+      ok(!f.errors.length, 'backup: no script errors', f.errors.join(' | '));
+      await f.ctx.close();
+    }
+
+    // 6. accessibility (axe), light and dark
     if (!AXE) console.log('– accessibility check skipped (axe-core not found: npm i -g axe-core)');
     else for (const scheme of ['light', 'dark']) {
       const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, colorScheme: scheme, reducedMotion: 'reduce', serviceWorkers: 'block' });

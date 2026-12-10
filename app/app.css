@@ -519,3 +519,9 @@ nav.jump,.a2b{translate:0 var(--vvb,0px)}.chd,body::before{translate:0 var(--vvt
 /* small phones (320px wide): the join-week picker and the holiday strip used to push the page wider than the screen */
 .catch{grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr))}.mine-top .field{min-width:0;max-width:100%}.field select{max-width:100%;min-width:0;text-overflow:ellipsis}.holbar p{min-width:0;overflow-wrap:anywhere}
 @media (max-width:360px){.holbar{gap:10px;padding:12px 12px 12px 14px}.holbar .men{width:84px}.holbar .tree{width:56px}}
+/* Back up or move your crate: the "Found your crate" confirmation, and the restore sheet's message */
+.rcf{display:grid;gap:8px;margin-top:12px;background:var(--pa);border:1.5px solid var(--co);border-radius:16px;padding:14px 16px}
+.rcf p{margin:0;font-size:15px}.rcfb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rcfn{font:inherit;font-size:15px;font-weight:600;background:none;border:1.5px solid var(--ru);color:var(--in);border-radius:999px;padding:10px 16px;cursor:pointer}
+.rcfn:focus-visible{outline:2px solid var(--co);outline-offset:2px}.xc .xin[hidden]{display:none}
+.rsm{margin:10px 0 0;font-size:15px}.rsm:empty{display:none}
