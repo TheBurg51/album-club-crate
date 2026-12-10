@@ -564,3 +564,4 @@ nav.jump,.a2b{translate:0 var(--vvb,0px)}.chd,body::before{translate:0 var(--vvt
 .sig{margin:0;font-family:var(--fm);font-size:12px;letter-spacing:.08em;color:var(--mu)}.sig b{font-weight:500;color:var(--in)}
 .fbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
 .fbt{flex-direction:column;justify-content:center;gap:5px;border-radius:14px;padding:11px 6px;font-size:13px;line-height:1.2;text-align:center}.fbt svg{width:20px;height:20px}
+.cred{max-width:100%;min-width:0}.fcard{min-width:0;max-width:100%}.flook{flex-wrap:wrap}.cred .thm button{padding:6px 10px}
