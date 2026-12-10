@@ -19,6 +19,7 @@ The Album of the Week Club's progress through Rolling Stone's 500 Greatest Album
 | `fonts/` | The page's fonts (Fraunces, Instrument Sans, and the B-sides' Permanent Marker and Stardos Stencil), trimmed woff2 files. The italic is cut down to the small sizes the page uses. |
 | `?help` | Opens Questions? Help & FAQ. `?help=gone`, `move`, `home`, `late`, `rate`, `when`, `snt`, `svc`, `priv` or `broke` opens that answer. Handy to send someone with a question. |
 | `tools/check.cjs` | Run after any edit: `node tools/check.cjs`. Syntax-checks every script, catches stale `?v=` stamps, and checks the album data (repeats, ranks and names against `list.json`, Apple IDs, notes for every album and none for upcoming ones, `PIN`/`LEN`, the rotation, an encrypted `ahead.json`). |
+| `tools/progress-sheet.gs` | The Google Apps Script behind the club's progress Sheet (Share my progress with Nathan). Paste it into the Sheet's Apps Script editor and deploy it as a web app; its URL goes in `SHEET_URL` at the top of `app/sync.js`. While `SHEET_URL` is empty the feature stays hidden. |
 | `tools/stamp.cjs` | Updates the `?v=` stamps after editing `app/`: `node tools/stamp.cjs`. |
 | `tools/test.cjs` | Browser tests in a headless phone-sized Chrome (needs Playwright; uses axe-core for accessibility if installed): `node tools/test.cjs`. Run after changing how the site works. |
 | `preview.png` | The image shown when the link is shared in a chat. It's evergreen (no weekly albums, counts or dates), so it doesn't need updating. |

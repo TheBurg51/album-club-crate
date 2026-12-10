@@ -1,0 +1,111 @@
+/**
+ * Album Club Crate: progress sheet.
+ * Paste this whole file into the Sheet's Extensions > Apps Script editor, save, then Deploy > New deployment >
+ * Web app (Execute as: Me, Who has access: Anyone) and put the web app URL in SHEET_URL in app/sync.js.
+ *
+ * Members who turn on "Share my progress with Nathan" send one small update when their crate changes
+ * (at most every few seconds) and once a day when they open the Crate. Each phone keeps one row in People,
+ * plus its ratings in Ratings. Turning sharing off removes both. Summary works out the club-wide numbers.
+ */
+const KEY = 'crate-1';               // the site sends this; anything without it is ignored
+const PEOPLE = ['Name', 'Joined', 'Heard', 'Club albums', 'Caught up', 'Still to hear', 'Liked', 'Not for me',
+  'Favorites', 'Last active', 'Using', 'Site week', 'Device'];
+const RATINGS = ['Name', 'Album', 'Artist', 'Rating', 'Score', 'Device'];
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const d = JSON.parse(e.postData.contents);
+    if (d.k !== KEY || !/^[a-z0-9]{12,32}$/.test(String(d.id))) return reply('ignored');
+    const ss = SpreadsheetApp.getActive();
+    setup_(ss);
+    const P = ss.getSheetByName('People'), R = ss.getSheetByName('Ratings');
+    const row = findRow_(P, PEOPLE.length, d.id);
+    dropRatings_(R, d.id);
+    if (d.stop) { if (row) P.deleteRow(row); return reply('removed'); }
+
+    const num = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(Number(v) || 0)));
+    const txt = (v, n) => String(v == null ? '' : v).replace(/[\r\n\t]/g, ' ').replace(/^[=+\-@]/, "'$&").slice(0, n);
+    const club = num(d.club, 0, 1000), heard = num(d.heard, 0, club);
+    const votes = Array.isArray(d.r) ? d.r.slice(0, 600) : [];
+    const count = v => votes.filter(x => x && x[2] === v).length;
+    const values = [txt(d.name, 40) || '(no name)', d.join === 0 ? 'Day one' : d.join == null ? '' : 'Week ' + num(d.join, 0, 999),
+      heard, club, club ? heard / club : 0, club - heard, count(1), count(-1), count(2), new Date(),
+      txt(d.app, 20), num(d.week, 0, 999), d.id];
+    if (row) P.getRange(row, 1, 1, values.length).setValues([values]);
+    else P.appendRow(values);
+    P.getRange(2, 5, Math.max(1, P.getLastRow() - 1), 1).setNumberFormat('0%');
+    P.getRange(2, 10, Math.max(1, P.getLastRow() - 1), 1).setNumberFormat('ddd mmm d, h:mm am/pm');
+
+    const label = { '1': 'Liked', '-1': 'Not for me', '2': 'Favorite' };
+    const rows = votes.filter(x => Array.isArray(x) && label[x[2]])
+      .map(x => [values[0], txt(x[0], 120), txt(x[1], 80), label[x[2]], x[2], d.id]);
+    if (rows.length) R.getRange(R.getLastRow() + 1, 1, rows.length, RATINGS.length).setValues(rows);
+    return reply('ok');
+  } catch (err) {
+    return reply('error');
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// opening the web app link in a browser just says it's running
+function doGet() { return reply('The Crate progress sheet is running.'); }
+
+function reply(s) { return ContentService.createTextOutput(s).setMimeType(ContentService.MimeType.TEXT); }
+
+function findRow_(sh, idCol, id) {
+  const n = sh.getLastRow() - 1;
+  if (n < 1) return 0;
+  const ids = sh.getRange(2, idCol, n, 1).getValues();
+  for (let i = 0; i < ids.length; i++) if (ids[i][0] === id) return i + 2;
+  return 0;
+}
+
+function dropRatings_(sh, id) {
+  const n = sh.getLastRow() - 1;
+  if (n < 1) return;
+  const ids = sh.getRange(2, RATINGS.length, n, 1).getValues();
+  for (let i = ids.length - 1; i >= 0; i--) if (ids[i][0] === id) sh.deleteRow(i + 2);
+}
+
+// creates the three tabs (and the Summary formulas) the first time anything arrives; run it by hand to preview
+function setup_(ss) {
+  ss = ss || SpreadsheetApp.getActive();
+  const make = (name, head) => {
+    let sh = ss.getSheetByName(name);
+    if (!sh) {
+      sh = ss.insertSheet(name);
+      sh.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold');
+      sh.setFrozenRows(1);
+    }
+    return sh;
+  };
+  make('People', PEOPLE);
+  make('Ratings', RATINGS);
+  if (!ss.getSheetByName('Summary')) {
+    const s = ss.insertSheet('Summary', 0);
+    s.getRange('A1').setValue('The Crate · club progress').setFontWeight('bold').setFontSize(14);
+    s.getRange('A3:B7').setValues([
+      ['Members sharing', '=COUNTA(People!A2:A)'],
+      ['All caught up', '=COUNTIF(People!F2:F,0)'],
+      ['Average caught up', '=IFERROR(AVERAGE(People!E2:E),0)'],
+      ['Active this week', '=COUNTIF(People!J2:J,">="&(TODAY()-7))'],
+      ['Ratings given', '=COUNTA(Ratings!B2:B)'],
+    ]);
+    s.getRange('B5').setNumberFormat('0%');
+    s.getRange('A9').setValue('Where everyone is (most caught up first)').setFontWeight('bold');
+    s.getRange('A10').setFormula('=IFERROR(QUERY(People!A2:J,"select A, B, C, D, E, F, J where A is not null order by E desc, C desc label A \'Name\', B \'Joined\', C \'Heard\', D \'Club albums\', E \'Caught up\', F \'Still to hear\', J \'Last active\'",0),"Nobody yet")');
+    s.getRange('I9').setValue('Club favorites (favorite = 2, like = 1, not for me = −1)').setFontWeight('bold');
+    s.getRange('I10').setFormula('=IFERROR(QUERY(Ratings!B2:E,"select B, C, sum(E), count(E) where B is not null group by B, C order by sum(E) desc limit 20 label B \'Album\', C \'Artist\', sum(E) \'Score\', count(E) \'Ratings\'",0),"No ratings yet")');
+    s.getRange('E:E').setNumberFormat('0%');
+    s.getRange('G:G').setNumberFormat('ddd mmm d');
+    s.setFrozenRows(1);
+  }
+  const blank = ss.getSheetByName('Sheet1');
+  if (blank && blank.getLastRow() === 0 && ss.getSheets().length > 3) ss.deleteSheet(blank);
+}
+
+// Run this once from the editor (select setup, press Run) to create the tabs and approve the permissions.
+function setup() { setup_(SpreadsheetApp.getActive()); }

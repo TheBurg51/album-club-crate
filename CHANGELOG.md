@@ -4,6 +4,7 @@ Changes to how the Album Club Crate site works. Weekly album updates, correction
 
 ## v2.8 · Dec 9, 2026
 
+- **Share my progress with Nathan (Dec 10, opt-in):** `app/sync.js` sends name (from Find my turn), join week, albums heard and ratings to a Google Sheet (`tools/progress-sheet.gs`: People, Ratings and Summary tabs) when something changes and once a day; Stop sharing removes the row. Hidden until `SHEET_URL` is set. The privacy answer in Questions? explains it.
 - **Pop-up cards are phone sheets** (`app/sheets.js`): welcome, Questions?, Send my pick and Restore your crate rise from the bottom with a grabber and a pinned close button, lock the page behind, and close when dragged down. Any new `.wel` card gets this automatically. A ? button next to Share opens Questions?, and the slim top bar on phones has round ? and Share buttons, a frosted look, slides in, and names the section you're in under "The Crate" (tapping the bar elsewhere still scrolls to the top). Footer tidied into one card.
 - **Fewer questions** (`app/help.js`):
   - Questions? Help & FAQ (footer button, or open straight from a link: `?help`, or `?help=home` etc. to open one answer). Ten short answers with buttons that jump to the right spot, plus "Copy a link to this page".

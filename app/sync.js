@@ -1,0 +1,44 @@
+// Share my progress with Nathan (opt-in). When it's on, this phone sends a small update to the club's Google
+// Sheet (see tools/progress-sheet.gs): the name picked under Find my turn, join week, how many of the club's
+// albums they've heard, and their ratings. It sends when something changes (a few seconds later) and once a day
+// on opening the Crate. Turning it off sends a removal, so the Sheet drops their row and ratings.
+// Nothing is sent until someone taps Share, and nothing shows at all while SHEET_URL is empty.
+const SHEET_URL="";
+window.crateShareOn=!!SHEET_URL;
+safe("share progress",()=>{if(!SHEET_URL)return;
+const SA=matchMedia("(display-mode: standalone)").matches||navigator.standalone,IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+let id=store.get("ac.did",null);if(!id||!/^[a-z0-9]{12,32}$/.test(id)){id=(crypto.randomUUID?crypto.randomUUID().replace(/-/g,""):Math.random().toString(36).slice(2)+Date.now().toString(36)).slice(0,20);store.set("ac.did",id)}
+const on=()=>store.get("ac.share",null)===true,who=()=>store.get("ac.me",null);
+const byT=new Map([...A,...NEXT,...BONUS].map(x=>[x.t,x.a]));
+const payload=()=>{const left=new Set(missedAll().filter(x=>!caught.has(x.t)));
+ return{k:"crate-1",id,name:who()||"",join,heard:A.length-[...left].length,club:A.length,
+  r:Object.entries(VOTE).filter(([t,v])=>v&&byT.has(t)).map(([t,v])=>[t,byT.get(t),v]),app:SA?"Home screen":IOS?"iPhone Safari":"Browser",week:NEXT[0].w}};
+const post=b=>fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(b),keepalive:true}).then(()=>true,()=>false);
+let tm=0;
+const send=(force)=>{clearTimeout(tm);if(!on()||join===null)return;const p=payload(),h=JSON.stringify(p),last=store.get("ac.synch",{h:"",t:0});
+ if(!force&&h===last.h&&Date.now()-last.t<20*36e5)return;if(navigator.onLine===false)return;
+ post(p).then(ok=>{if(ok)store.set("ac.synch",{h,t:Date.now()})})};
+const later=()=>{clearTimeout(tm);tm=setTimeout(()=>send(),6000)};
+// changes to these mean there's something new to send
+const watch=new Set(["ac.join","ac.caught","ac.skip","ac.vote","ac.me"]),set0=store.set;
+store.set=function(k,v){const r=set0.call(this,k,v);if(watch.has(k)){later();k==="ac.me"&&draw()}return r};
+addEventListener("pagehide",()=>{if(tm)send()});
+
+// the card in Your crate
+const box=el("div");box.className="shp";box.id="shp";$("bks").before(box);
+function draw(){if(join===null){box.hidden=true;return}box.hidden=false;const s=store.get("ac.share",null),n=who();
+ if(s===true){box.className="shp shp-on";box.innerHTML=`<span aria-hidden="true">\u{1F4CA}</span><span>Sharing your progress with Nathan${n?` as <b>${esc(n)}</b>`:""} ✓ <button type="button" class="wlink" data-s="off">Stop sharing</button></span>`;return}
+ if(s===false){box.className="shp shp-off";box.innerHTML=`<span aria-hidden="true">\u{1F4CA}</span><span>Not sharing your progress. <button type="button" class="wlink" data-s="ask">Share it with Nathan</button></span>`;return}
+ box.className="shp shp-ask";box.innerHTML=`<p><b>\u{1F4CA} Share your progress with Nathan?</b> He’ll see your name, how many albums you’ve heard and your ratings in the club’s sheet. Nobody else sees it, and you can stop any time.</p>
+ ${n?"":`<label class="myl">I’m <select id="shpN"><option value="">Pick your name</option>${ROT.map(p=>`<option>${esc(p)}</option>`).join("")}</select></label>`}
+ <div class="shpb"><button type="button" class="xp" data-s="on">Share with Nathan</button><button type="button" class="rcfn" data-s="no">No thanks</button></div><p class="shpm" aria-live="polite"></p>`}
+box.addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;const a=b.dataset.s;
+ if(a==="on"){const sel=$("shpN");if(sel&&!sel.value){box.querySelector(".shpm").textContent="Pick your name first, so Nathan knows who it is.";return sel.focus()}
+  if(sel)store.set("ac.me",sel.value);store.set("ac.share",true);draw();send(true);toast("<b>Thanks!</b> Nathan can see your progress now.","sit")}
+ else if(a==="no"){store.set("ac.share",false);draw()}
+ else if(a==="ask"){localStorage.removeItem("ac.share");draw()}
+ else if(a==="off"){store.set("ac.share",false);post({k:"crate-1",id,stop:true});store.set("ac.synch",{h:"",t:0});draw();toast("Stopped. Your row and ratings are removed from Nathan’s sheet.","sit")}});
+draw();document.addEventListener("change",e=>{e.target.closest("#joinSel")&&setTimeout(draw,50)});
+// once a day on opening (or right away if something changed while offline)
+setTimeout(()=>send(),4000);
+});

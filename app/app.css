@@ -608,3 +608,8 @@ html.hol .chd{background:color-mix(in srgb,var(--hc) 92%,transparent)}
 #chdHelp{left:10px}#chdShare{right:10px}.chb svg{width:19px;height:19px}
 }
 @media (max-width:640px) and (prefers-reduced-motion:reduce){.chd{transform:none;transition:opacity .2s}}
+/* Share my progress with Nathan (sync.js) */
+.shp{margin:0 0 10px;font-size:14px;color:var(--mu);display:flex;gap:8px}.shp[hidden]{display:none}.shp b{color:var(--in)}
+.shp-ask{display:grid;gap:10px;background:var(--pa);border:1.5px solid var(--ru);border-radius:16px;padding:14px 16px;color:var(--in)}
+.shp-ask p{margin:0;font-size:15px;line-height:1.45}.shpb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.shpm{font-size:13px;font-weight:600;color:var(--cot)}.shpm:empty{display:none}
+.shp-ask .myl select{border-color:var(--ru);background:var(--sh);color:var(--in)}
