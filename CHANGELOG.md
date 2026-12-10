@@ -2,6 +2,12 @@
 
 Changes to how the Album Club Crate site works. Weekly album updates, corrections to past weeks and Show & Tell rotation changes are data, not features, so they aren't listed here. The site's own Release notes show only the two most recent versions in a few short lines each. Older, longer notes are in this file's git history.
 
+## v2.9 · Dec 10, 2026
+
+- **😐 It was fine** (rating `0`): a neutral rating next to Not for me (−1), Liked (1) and Favorite (2), on every rating row and in Swipe your crate (button or ↓). `0` is a real rating, so code checks `t in VOTE` (`vOf()` in `core.js`) instead of truthiness. Sent to the progress Sheet as "It was fine".
+- **Show & Tell rotation from the Sheet:** the Rotation tab overrides `rotData.rot` (see README). Renamed members are mapped in `RNM` so saved Find my turn names carry over.
+- **Club favorites (Sheet):** ranked by an adjusted average (each album's ratings plus 3 ratings at the club average) instead of the raw total, so albums played earlier don't win just by being heard by more people.
+
 ## v2.8 · Dec 9, 2026
 
 - **Share my progress with Nathan (Dec 10, opt-in):** `app/sync.js` sends name (from Find my turn), join week, albums heard and ratings to a Google Sheet (`tools/progress-sheet.gs`: People, Ratings and Summary tabs) when something changes and once a day; Stop sharing removes the row. Hidden until `SHEET_URL` is set. The privacy answer in Questions? explains it.

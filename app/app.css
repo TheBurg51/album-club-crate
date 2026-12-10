@@ -616,3 +616,11 @@ html.hol .chd{background:color-mix(in srgb,var(--hc) 92%,transparent)}
 .xp{background:var(--cot)}
 .rot li.done{opacity:1;border-color:rgba(43,33,26,.3)}.rot li.done .who,.rot li.done .when{color:#4a3a28}.rot li.done .who{text-decoration:line-through;text-decoration-thickness:1px}.rot .who small{opacity:.85}
 .rot li.done .when{opacity:1}
+
+/* "It was fine" (0): a neutral rating, distinct from not rated */
+.vt button[data-v="0"] svg,.rb.rmeh svg{stroke-linecap:round}
+.vt button[data-v="0"][aria-pressed=true]{background:var(--mu);border-color:var(--mu);color:var(--pa)}
+.vt button[data-v="0"][aria-pressed=true] svg{fill:none}
+.rb.rmeh{width:52px;height:52px;color:var(--mu);border-color:var(--mu)}.rb.rmeh svg{width:24px;height:24px}
+@media (max-width:400px){.rbtns{gap:14px}.rb.rmeh,.rb.rfav{width:48px;height:48px}.twc .vt{gap:7px}.twc .vt button{width:42px}}
+@media (max-width:360px){.twc .vt{gap:5px}.twc .vt button{width:36px;height:38px}}

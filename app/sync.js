@@ -21,7 +21,7 @@ const on=()=>store.get("ac.share",null)===true,who=()=>store.get("ac.me",null);
 const byT=new Map([...A,...NEXT,...BONUS].map(x=>[x.t,x.a]));
 const payload=()=>{const left=new Set(missedAll().filter(x=>!caught.has(x.t)));
  return{k:"crate-1",id,name:who()||"",join,heard:A.length-[...left].length,club:A.length,
-  r:Object.entries(VOTE).filter(([t,v])=>v&&byT.has(t)).map(([t,v])=>[t,byT.get(t),v]),app:SA?"Home screen":IOS?"iPhone Safari":"Browser",week:NEXT[0].w}};
+  r:Object.entries(VOTE).filter(([t,v])=>typeof v==="number"&&byT.has(t)).map(([t,v])=>[t,byT.get(t),v]),app:SA?"Home screen":IOS?"iPhone Safari":"Browser",week:NEXT[0].w}};
 const post=b=>fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(b),keepalive:true}).then(()=>true,()=>false);
 let tm=0;
 const send=(force)=>{clearTimeout(tm);if(!on()||join===null)return;const p=payload(),h=JSON.stringify(p),last=store.get("ac.synch",{h:"",t:0});

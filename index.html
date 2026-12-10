@@ -33,7 +33,7 @@
 @font-face{font-family:"Fraunces";src:url("fonts/fraunces-italic-sm.woff2") format("woff2");font-weight:400 600;font-style:italic;font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url("fonts/instrument-sans.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 </style>
-<link rel="stylesheet" href="app/app.css?v=759bf836">
+<link rel="stylesheet" href="app/app.css?v=fa4f6665">
 </head>
 <body>
 <div class="wrap">
@@ -91,9 +91,9 @@
 <details><summary>See the next 12 months</summary><ol class="rot" id="rot" aria-label="Show and Tell rotation"></ol></details>
 </section>
 <section class="section rate" id="s-rate" aria-labelledby="rateH"><div class="head"><h2 id="rateH">Swipe your crate</h2><span class="eyebrow" id="rateSub"></span></div>
-<p class="rhint">Swipe right if you liked it, left if not, and double-tap for a real favorite. Only you see these.</p>
+<p class="rhint">Swipe right if you liked it, left if not, double-tap for a real favorite, or tap 😐 if it was just fine. Only you see these.</p>
 <div class="rdeck" id="rDeck" tabindex="0" aria-label="Swipe deck. Use the left and right arrow keys to rate the top album, or the up arrow for a favorite."></div>
-<div class="rbtns"><button type="button" class="rb rno" id="rNo" aria-label="Not for me"></button><button type="button" class="rb rfav" id="rFav" aria-label="Favorite"></button><button type="button" class="rb ryes" id="rYes" aria-label="Liked it"></button></div><p class="rund"><button type="button" class="rundo" id="rUndo" disabled>Undo</button></p>
+<div class="rbtns"><button type="button" class="rb rno" id="rNo" aria-label="Not for me"></button><button type="button" class="rb rmeh" id="rMeh" aria-label="It was fine"></button><button type="button" class="rb rfav" id="rFav" aria-label="Favorite"></button><button type="button" class="rb ryes" id="rYes" aria-label="Liked it"></button></div><p class="rund"><button type="button" class="rundo" id="rUndo" disabled>Undo</button></p>
 <p class="rlive" id="rLive" aria-live="polite"></p></section>
 <section class="section" id="s-stats" aria-labelledby="crateH">
 <div class="head"><h2 id="crateH">Every slot on the list</h2><span class="eyebrow">#1 top left → #500 bottom right</span></div>
@@ -286,27 +286,27 @@ const LEN={};
 // pinned covers: used when Apple's lookup comes back empty for an album on some phones (Apple Music ID -> cover address)
 const PIN={"WOR$T GIRL IN AMERICA|Slayyyter":"https://i.scdn.co/image/ab67616d00001e024c6a0c9499470002aa8ba96f","1440788438":"https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/eb/1f/12/eb1f12ec-474c-63aa-43af-09282f423b9d/00602537004737.rgb.jpg/300x300bb.jpg","1771693599":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/71/12/6f/71126f46-82f3-65ce-4cbe-5a4f1afa6667/0044003198685_Cover.jpg/300x300bb.jpg","1249417623":"https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/2b/09/6e/2b096e8c-ae65-fc42-a4b1-19abb4100433/886446576442.jpg/300x300bb.jpg"};
 </script>
-<script src="app/core.js?v=ffd93397"></script>
+<script src="app/core.js?v=cfb0ef37"></script>
 <script src="app/sheets.js?v=8689dd86"></script>
 <script src="app/turntable.js?v=892938c1"></script>
 <script src="app/birthdays.js?v=2ecce5cd"></script>
 <script src="app/milestones.js?v=900272fc"></script>
 <script src="app/showtell.js?v=e6e7d93a"></script>
 <script src="app/wrapped.js?v=b0ac88dd"></script>
-<script src="app/swipe.js?v=0d30a93e"></script>
+<script src="app/swipe.js?v=d162ad15"></script>
 <script src="app/welcome.js?v=69441444"></script>
 <script src="app/holidays.js?v=cb9de679"></script>
 <script src="app/greetings.js?v=f5d23492"></script>
 <script src="app/taste.js?v=6c2dade6"></script>
 <script src="app/storage.js?v=dc0c15b0"></script>
 <script src="app/ahead.js?v=677f3c94"></script>
-<script src="app/backup.js?v=4a329c58"></script>
+<script src="app/backup.js?v=330109a1"></script>
 <script src="app/extras.js?v=99fa4671"></script>
 <script src="app/battery.js?v=323cf7a4"></script>
 <script src="app/jump.js?v=095f0250"></script>
 <script src="app/magnifier.js?v=f7b2d0f9"></script>
-<script src="app/help.js?v=676ed756"></script>
-<script src="app/sync.js?v=bd58ac18"></script>
+<script src="app/help.js?v=850d5b25"></script>
+<script src="app/sync.js?v=86bb0580"></script>
 
 </body>
 </html>

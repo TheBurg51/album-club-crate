@@ -38,7 +38,7 @@ function doPost(e) {
     P.getRange(2, 5, Math.max(1, P.getLastRow() - 1), 1).setNumberFormat('0%');
     P.getRange(2, 10, Math.max(1, P.getLastRow() - 1), 1).setNumberFormat('ddd mmm d, h:mm am/pm');
 
-    const label = { '1': 'Liked', '-1': 'Not for me', '2': 'Favorite' };
+    const label = { '1': 'Liked', '0': 'It was fine', '-1': 'Not for me', '2': 'Favorite' };
     const rows = votes.filter(x => Array.isArray(x) && label[x[2]])
       .map(x => [values[0], txt(x[0], 120), txt(x[1], 80), label[x[2]], x[2], d.id]);
     if (rows.length) R.getRange(R.getLastRow() + 1, 1, rows.length, RATINGS.length).setValues(rows);

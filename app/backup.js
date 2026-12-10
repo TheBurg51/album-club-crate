@@ -15,7 +15,7 @@ const parse=t=>{let v=String(t||"").trim();if(!v)return null;const m=v.match(/[?
 const n=(k,w)=>`${k} ${w}${k===1?"":"s"}`;
 const sum=d=>{const r=Object.values(d.v||{}).filter(Boolean).length,c=(d.c||[]).length;
   return[d.j==null?"no join week yet":d.j===0?"joined on day one":`joined in Week ${d.j}`,c?n(c,"catch-up album")+" ticked":"",r?n(r,"rating"):""].filter(Boolean).join(" · ")};
-const mine=()=>join!=null||caught.size>0||Object.values(VOTE).some(Boolean);
+const mine=()=>join!=null||caught.size>0||Object.keys(VOTE).length>0;
 const xm=$("xmsg"),box=$("rstIn"),ci=$("code"),cf=$("rcf");
 // messages go under the buttons, or into a toast when the panel is closed (the backup nudge)
 const say=t=>{if($("xfer").open||!t)xm.textContent=t;else toast(esc(t),"sit")};

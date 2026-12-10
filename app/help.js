@@ -65,7 +65,7 @@ function drawTurn(){const box=$("myt");if(!box)return;$("mystb")?.remove();Q("#r
 safe("my turn",()=>{const x=el("div");x.className="myt";x.id="myt";document.querySelector(".snt .sntTop").after(x);drawTurn()});
 
 // ---------- 3. backup check-up ----------
-const mineNow=()=>join!=null||caught.size>0||Object.values(VOTE).some(Boolean);
+const mineNow=()=>join!=null||caught.size>0||Object.keys(VOTE).length>0;
 function drawBk(){const p=$("bks");if(!p)return;if(!mineNow()){p.hidden=true;return}p.hidden=false;
  const t=store.get("ac.bk",{t:0}).t,d=t?Math.floor((Date.now()-t)/DAY):-1,
   line=d<0?`<b>No backup yet.</b> <button type="button" class="wlink" data-bk="save">Save one now</button>`:d<1?"Backed up today ✓":d<14?`Last backup: ${d} day${d===1?"":"s"} ago ✓`:`<b>Last backup: ${Math.round(d/7)} weeks ago.</b> <button type="button" class="wlink" data-bk="save">Save a new one</button>`;
