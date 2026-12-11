@@ -12,9 +12,10 @@ const tree=n=>{let o="";OR.forEach(([x,y],i)=>{const on=i<n;o+=on?`<circle cx="$
 return`<svg class="tree" viewBox="0 0 60 66" aria-hidden="true"><path d="M30 8 52 58H8Z" fill="#4f9c5c"/><path d="M30 8 46 36H14Z" fill="#62b070"/><path d="M30 8 39 24H21Z" fill="#74c182"/><rect x="26.5" y="58" width="7" height="6" rx="1" fill="#8a5a33"/>${o}<path class="${n>=25?"star on":"star"}" d="M30 0l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.4 5-.6Z" fill="${n>=25?"#f4c84a":"none"}" stroke="#f4c84a" stroke-width="${n>=25?0:.9}" opacity="${n>=25?1:.55}"/></svg>`};
 // Christmas countdown: Dec 1-25, one ornament a day (24 on the tree by Christmas Eve) and the star on Christmas Day
 const XM=()=>{const dt=d.getDate(),t=tree(Math.min(25,dt));
- if(dt===25)return[t,H.hk?"<b>Merry Christmas and happy Hanukkah</b> from Rocco and the Crate!":"<b>Merry Christmas</b> from Rocco and the Crate! The star\u2019s on. Something cozy on the turntable today?"];
+ // Christmas Day: Santa Rocco takes the tree's place
+ if(dt===25)return['<img class="santa" src="img/rocco-santa.webp?v=1" alt="" width="165" height="200">',H.hk?"<b>Merry Christmas and happy Hanukkah</b> from Santa Rocco and the Crate!":"<b>Merry Christmas</b> from Santa Rocco and the Crate! Something cozy on the turntable today?"];
  if(dt>25)return[t,"<b>Happy holidays from the Crate!</b> Hope it was a cozy one."];
- if(dt===24)return[t,"<b>Merry Christmas Eve!</b> The last ornament is on. The star goes up tomorrow."];
+ if(dt===24)return[t,"<b>Merry Christmas Eve!</b> The last ornament is on. Santa Rocco visits tomorrow."];
  const n=25-dt;return[t,`<b>${n} days till Christmas.</b> ${dt===1?"The tree\u2019s up. A new ornament goes on every day.":`Ornament ${dt} of 24 is on the tree.`}`]};
 const ord=["first","second","third","fourth","fifth","sixth","seventh","eighth"];
 const G={

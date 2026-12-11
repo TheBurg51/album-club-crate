@@ -348,7 +348,7 @@ html:root.hol-easter{--jbg:color-mix(in srgb,var(--hc) 64%,#c98aa6);--jbgp:color
 html.hol nav.jump a{color:var(--ht)}}
 .holbar p{margin:0;font-size:15px;line-height:1.4;flex:1}
 .hsw{display:flex;flex-direction:column;gap:6px;flex:none;margin-left:2px}.hsw button{width:40px;height:40px;border-radius:50%;border:1.5px solid color-mix(in srgb,currentColor 35%,transparent);background:none;font-size:19px;line-height:1;cursor:pointer;opacity:.55;transition:opacity .2s,background .2s}.hsw button[aria-pressed="true"]{opacity:1;background:color-mix(in srgb,currentColor 18%,transparent);border-color:currentColor}.hsw button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.holbar b{font-family:var(--fd);font-size:18px}
-.hbi{font-size:30px;flex:none;line-height:1}.holbar .men{width:112px;height:auto}.holbar .tree{width:70px;height:auto;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.hbi{font-size:30px;flex:none;line-height:1}.holbar .men{width:112px;height:auto}.holbar .tree{width:70px;height:auto;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}.holbar .santa{width:62px;height:auto;flex:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
 .tree .tw{transform-origin:center;transform-box:fill-box;animation:tw 1.6s ease-in-out infinite alternate}.tree .star.on{filter:drop-shadow(0 0 3px #f4c84a)}@keyframes tw{from{opacity:.55;transform:scale(.85)}to{opacity:1;transform:scale(1.12)}}
 .men .fl{transform-origin:center bottom;transform-box:fill-box;animation:fl 1.1s ease-in-out infinite alternate}
 @keyframes fl{to{transform:scaleY(.82) scaleX(1.12)}}
@@ -518,7 +518,7 @@ body:has(.bkn) .toast{bottom:calc(250px + env(safe-area-inset-bottom))!important
 nav.jump,.a2b{translate:0 var(--vvb,0px)}.chd,body::before{translate:0 var(--vvt,0px)}
 /* small phones (320px wide): the join-week picker and the holiday strip used to push the page wider than the screen */
 .catch{grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr))}.mine-top .field{min-width:0;max-width:100%}.field select{max-width:100%;min-width:0;text-overflow:ellipsis}.holbar p{min-width:0;overflow-wrap:anywhere}
-@media (max-width:360px){.holbar{gap:10px;padding:12px 12px 12px 14px}.holbar .men{width:84px}.holbar .tree{width:56px}}
+@media (max-width:360px){.holbar{gap:10px;padding:12px 12px 12px 14px}.holbar .men{width:84px}.holbar .tree{width:56px}.holbar .santa{width:52px}}
 /* Back up or move your crate: the "Found your crate" confirmation, and the restore sheet's message */
 .rcf{display:grid;gap:8px;margin-top:12px;background:var(--pa);border:1.5px solid var(--co);border-radius:16px;padding:14px 16px}
 .rcf p{margin:0;font-size:15px}.rcfb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
