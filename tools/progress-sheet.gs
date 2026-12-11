@@ -8,8 +8,8 @@
  * plus its ratings in Ratings. Turning sharing off removes both. Summary works out the club-wide numbers.
  */
 const KEY = 'crate-1';               // the site sends this; anything without it is ignored
-const PEOPLE = ['Name', 'Joined', 'Heard', 'Club albums', 'Caught up', 'Still to hear', 'Liked', 'Not for me',
-  'Favorites', 'Last active', 'Using', 'Site week', 'Device'];
+const PEOPLE = ['Name', 'Joined', 'Heard', 'Club albums', 'Caught up', 'Still to hear', 'Liked', 'It was fine',
+  'Not for me', 'Favorites', 'Last active', 'Using', 'Site week', 'Device'];
 const RATINGS = ['Name', 'Album', 'Artist', 'Rating', 'Score', 'Device'];
 
 function doPost(e) {
@@ -31,12 +31,12 @@ function doPost(e) {
     const votes = Array.isArray(d.r) ? d.r.slice(0, 600) : [];
     const count = v => votes.filter(x => x && x[2] === v).length;
     const values = [txt(d.name, 40) || '(no name)', d.join === 0 ? 'Day one' : d.join == null ? '' : 'Week ' + num(d.join, 0, 999),
-      heard, club, club ? heard / club : 0, club - heard, count(1), count(-1), count(2), new Date(),
+      heard, club, club ? heard / club : 0, club - heard, count(1), count(0), count(-1), count(2), new Date(),
       txt(d.app, 20), num(d.week, 0, 999), d.id];
     if (row) P.getRange(row, 1, 1, values.length).setValues([values]);
     else P.appendRow(values);
     P.getRange(2, 5, Math.max(1, P.getLastRow() - 1), 1).setNumberFormat('0%');
-    P.getRange(2, 10, Math.max(1, P.getLastRow() - 1), 1).setNumberFormat('ddd mmm d, h:mm am/pm');
+    P.getRange(2, 11, Math.max(1, P.getLastRow() - 1), 1).setNumberFormat('ddd mmm d, h:mm am/pm');
 
     const label = { '1': 'Liked', '0': 'It was fine', '-1': 'Not for me', '2': 'Favorite' };
     const rows = votes.filter(x => Array.isArray(x) && label[x[2]])
@@ -92,7 +92,9 @@ function setup_(ss) {
     }
     return sh;
   };
-  make('People', PEOPLE);
+  const P = make('People', PEOPLE);
+  // sheets made before "It was fine" existed: add its column after Liked (formulas that point at People shift with it)
+  if (P.getRange(1, 8).getValue() === 'Not for me') { P.insertColumnAfter(7); P.getRange(1, 8).setValue('It was fine'); }
   make('Ratings', RATINGS);
   if (!ss.getSheetByName('Summary')) {
     const s = ss.insertSheet('Summary', 0);
@@ -101,13 +103,13 @@ function setup_(ss) {
       ['Members sharing', '=COUNTA(People!A2:A)'],
       ['All caught up', '=COUNTIF(People!F2:F,0)'],
       ['Average caught up', '=IFERROR(AVERAGE(People!E2:E),0)'],
-      ['Active this week', '=COUNTIF(People!J2:J,">="&(TODAY()-7))'],
+      ['Active this week', '=COUNTIF(People!K2:K,">="&(TODAY()-7))'],
       ['Ratings given', '=COUNTA(Ratings!B2:B)'],
     ]);
     s.getRange('B5').setNumberFormat('0%');
     s.getRange('A9').setValue('Where everyone is (most caught up first)').setFontWeight('bold');
-    s.getRange('A10').setFormula('=IFERROR(QUERY(People!A2:J,"select A, B, C, D, E, F, J where A is not null order by E desc, C desc label A \'Name\', B \'Joined\', C \'Heard\', D \'Club albums\', E \'Caught up\', F \'Still to hear\', J \'Last active\'",0),"Nobody yet")');
-    s.getRange('I9').setValue('Club favorites (favorite = 2, like = 1, not for me = −1)').setFontWeight('bold');
+    s.getRange('A10').setFormula('=IFERROR(QUERY(People!A2:K,"select A, B, C, D, E, F, K where A is not null order by E desc, C desc label A \'Name\', B \'Joined\', C \'Heard\', D \'Club albums\', E \'Caught up\', F \'Still to hear\', K \'Last active\'",0),"Nobody yet")');
+    s.getRange('I9').setValue('Club favorites (favorite = 2, liked = 1, it was fine = 0, not for me = −1)').setFontWeight('bold');
     s.getRange('I10').setFormula('=IFERROR(QUERY(Ratings!B2:E,"select B, C, sum(E), count(E) where B is not null group by B, C order by sum(E) desc limit 20 label B \'Album\', C \'Artist\', sum(E) \'Score\', count(E) \'Ratings\'",0),"No ratings yet")');
     s.getRange('E:E').setNumberFormat('0%');
     s.getRange('G:G').setNumberFormat('ddd mmm d');
