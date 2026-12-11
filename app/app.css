@@ -420,8 +420,8 @@ html.hol nav.jump a{color:var(--ht)}}
 @media (max-width:640px){.la{grid-template-columns:52px minmax(0,1fr) auto!important}.la .vt{display:none}
 .la{cursor:pointer}.lgo{display:flex;align-items:center;gap:4px;color:var(--mu);padding-left:6px}.lgo i{display:none;width:20px;height:20px}.lgo i svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8}
 .lgo .chev{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
-.la:has(.vt button[data-v="1"][aria-pressed=true]) .lgo .g1,.la:has(.vt button[data-v="-1"][aria-pressed=true]) .lgo .g0,.la:has(.vt button[data-v="2"][aria-pressed=true]) .lgo .g2{display:block}
-.lgo .g1{color:#4f9e5c}.lgo .g0{color:var(--mu)}.lgo .g0 svg{transform:rotate(180deg)}.lgo .g2{color:#e0a43a}.lgo .g2 svg{fill:currentColor;stroke:none}}
+.la:has(.vt button[data-v="1"][aria-pressed=true]) .lgo .g1,.la:has(.vt button[data-v="-1"][aria-pressed=true]) .lgo .g0,.la:has(.vt button[data-v="2"][aria-pressed=true]) .lgo .g2,.la:has(.vt button[data-v="0"][aria-pressed=true]) .lgo .gm{display:block}
+.lgo .g1{color:#4f9e5c}.lgo .g0{color:var(--mu)}.lgo .g0 svg{transform:rotate(180deg)}.lgo .gm{color:var(--mu)}.lgo .gm svg{stroke-linecap:round}.lgo .g2{color:#e0a43a}.lgo .g2 svg{fill:currentColor;stroke:none}}
 .dots{display:none;justify-content:center;gap:7px;margin:10px 0 0}.dots i{width:7px;height:7px;border-radius:50%;background:color-mix(in srgb,var(--in) 22%,transparent);transition:background .2s,width .2s}.dots i.on{width:18px;border-radius:4px;background:var(--co)}
 @media (max-width:640px){.dots{display:flex}.dots[hidden]{display:none}}
 @media (min-width:641px){.shr{right:138px;top:8px}.twc{grid-template-columns:clamp(140px,40%,190px) minmax(0,1fr)}}
