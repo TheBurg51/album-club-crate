@@ -643,8 +643,14 @@ html.hol .chd{background:color-mix(in srgb,var(--hc) 92%,transparent)}
 .rund{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
 .rmiss{background:none;border:1.5px solid var(--ru);border-radius:999px;padding:7px 14px;color:var(--in);font:600 14px var(--fb);cursor:pointer;opacity:.9}.rmiss:disabled{opacity:.35;cursor:default}
 
-/* swipe deck sized to the card (no empty space) and to the screen, so the buttons fit above the nav bar */
-.rdeck{--cs:clamp(160px,calc(100vh - 510px),312px);width:calc(var(--cs) + 28px);max-width:100%;height:calc(var(--cs) + 112px)}
-@supports (height:100svh){.rdeck{--cs:clamp(160px,calc(100svh - 510px),312px)}}
-.rdeck.done{width:100%;max-width:340px}
-.rbtns{margin-top:32px}.rund{margin-top:12px}
+/* swipe deck: square cards with the title over the cover, sized so the buttons fit above the nav bar on short screens */
+.rdeck{--cs:clamp(200px,calc(100vh - 390px),340px);width:min(100%,var(--cs));height:auto;aspect-ratio:1}
+@supports (height:100svh){.rdeck{--cs:clamp(200px,calc(100svh - 390px),340px)}}
+.rdeck.done{width:100%;max-width:340px;aspect-ratio:auto}
+.rc{padding:0;display:block;overflow:hidden}
+.rc .cv{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0}
+.rct{position:absolute;left:0;right:0;bottom:0;padding:56px 16px 14px;gap:1px;background:linear-gradient(to top,rgba(18,12,9,.94),rgba(18,12,9,.8) 50%,rgba(18,12,9,0));pointer-events:none}
+.rct b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:22px;color:#fff8ee}
+.rct span{color:#f3e6d4}.rct small{color:#d8c7b1}
+.rst{z-index:1}
+.rbtns{margin-top:40px}.rund{margin-top:12px}
