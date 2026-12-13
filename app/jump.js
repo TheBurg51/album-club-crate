@@ -35,7 +35,11 @@ hd.addEventListener("click",e=>!e.target.closest(".chb")&&scrollTo({top:0,behavi
 const pick=()=>{raf=0;head();if(lock)return;let i=secAt();while(i>0&&!links[i].offsetParent)i--;setCur(links[i]);slide()};
 // tapping a tab: light it straight away and hold it while the page scrolls there, so the highlight doesn't walk through every section on the way
 const hold=a=>{lock=a;setCur(a);slide();clearTimeout(lockT);lockT=setTimeout(()=>{lock=null;pick()},1200)};
-links.forEach(a=>a.addEventListener("click",e=>{hold(a);const t=$(a.hash.slice(1));if(!t||e.defaultPrevented)return;e.preventDefault();t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});history.replaceState(history.state,"",a.hash)}));
+// Swipe on a phone: scroll far enough that the rating buttons sit above the nav bar, not just the heading at the top
+const go=t=>{const b=matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",r=t.id==="s-rate"&&phone()&&$("rUndo")?.closest(".rund");
+ if(r&&!$("rDeck").classList.contains("done")){const top=t.getBoundingClientRect().top+scrollY-62,lim=Math.min($("jump").getBoundingClientRect().top,innerHeight)-12;return scrollTo({top:Math.max(top,r.getBoundingClientRect().bottom+scrollY-lim),behavior:b})}
+ t.scrollIntoView({behavior:b})};
+links.forEach(a=>a.addEventListener("click",e=>{hold(a);const t=$(a.hash.slice(1));if(!t||e.defaultPrevented)return;e.preventDefault();go(t);history.replaceState(history.state,"",a.hash)}));
 addEventListener("scroll",()=>{if(lock){clearTimeout(lockT);lockT=setTimeout(()=>{lock=null;pick()},180)}raf||(raf=requestAnimationFrame(pick))},{passive:true});
 // phones: a bubble under the lit tab that slides between tabs, and can be dragged along the bar like iOS
 const ind=el("span");ind.className="jind";ind.setAttribute("aria-hidden","true");nav.prepend(ind);let lx=-1,lw=-1;
@@ -49,7 +53,7 @@ const unpress=wait=>{clearTimeout(pt);pt=setTimeout(()=>{if(!ind.classList.conta
 nav.addEventListener("pointerdown",e=>{if(!phone()||e.button)return;down=true;moved=false;x0=e.clientX;clearTimeout(pt);ind.classList.add("press");nav.classList.add("pressing");const t=under(e.clientX);if(t){hov&&hov.classList.remove("hov");hov=t;t.classList.add("hov")}if(t&&t!==cur){lx=-1;place(t.offsetLeft,t.offsetWidth)}},{passive:true});
 nav.addEventListener("pointermove",e=>{if(!down||!cur)return;if(!drag){if(Math.abs(e.clientX-x0)<8)return;drag=moved=true;try{nav.setPointerCapture(e.pointerId)}catch(_){}ind.classList.add("drag")}
 const w=cur.offsetWidth,vs=vis(),min=vs[0].offsetLeft,max=vs.at(-1).offsetLeft+vs.at(-1).offsetWidth-w;place(Math.max(min,Math.min(max,barX(e.clientX)-w/2)),w);const h=under(e.clientX);if(h!==hov){hov&&hov.classList.remove("hov");hov=h;h&&h.classList.add("hov")}});
-const end=e=>{if(!down)return;down=false;unpress(drag?0:150);if(!drag)return;drag=false;ind.classList.remove("drag");hov&&hov.classList.remove("hov");const t=under(e.clientX);hov=null;lx=-1;if(t){hold(t);const s=$(t.hash.slice(1));s&&s.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});history.replaceState(null,"",t.hash)}else slide()};
+const end=e=>{if(!down)return;down=false;unpress(drag?0:150);if(!drag)return;drag=false;ind.classList.remove("drag");hov&&hov.classList.remove("hov");const t=under(e.clientX);hov=null;lx=-1;if(t){hold(t);const s=$(t.hash.slice(1));s&&go(s);history.replaceState(null,"",t.hash)}else slide()};
 nav.addEventListener("pointerup",end);nav.addEventListener("pointercancel",e=>{down=false;unpress(0);lx=-1;requestAnimationFrame(slide);if(drag){drag=false;ind.classList.remove("drag");hov&&hov.classList.remove("hov");hov=null;lx=-1;slide()}});
 nav.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
 // iPhone browsers: right after a refresh or a toolbar change, a tap drawn on the bar can be delivered to whatever is behind it

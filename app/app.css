@@ -642,3 +642,9 @@ html.hol .chd{background:color-mix(in srgb,var(--hc) 92%,transparent)}
 /* swipe deck: haven't heard it */
 .rund{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
 .rmiss{background:none;border:1.5px solid var(--ru);border-radius:999px;padding:7px 14px;color:var(--in);font:600 14px var(--fb);cursor:pointer;opacity:.9}.rmiss:disabled{opacity:.35;cursor:default}
+
+/* swipe deck sized to the card (no empty space) and to the screen, so the buttons fit above the nav bar */
+.rdeck{--cs:clamp(160px,calc(100vh - 510px),312px);width:calc(var(--cs) + 28px);max-width:100%;height:calc(var(--cs) + 112px)}
+@supports (height:100svh){.rdeck{--cs:clamp(160px,calc(100svh - 510px),312px)}}
+.rdeck.done{width:100%;max-width:340px}
+.rbtns{margin-top:32px}.rund{margin-top:12px}
