@@ -10,7 +10,7 @@ if(join===null){$("rateSub").textContent="";d.classList.add("done");d.innerHTML=
 const anyHeard=A.some(x=>!missedAll().includes(x)||caught.has(x.t));
 d.classList.toggle("done",!L.length);
 d.innerHTML=L.length?L.slice(0,3).reverse().map((x,j,a)=>rateCard(x,a.length-1-j)).join(""):`<div class="rdone"><img src="img/rocco-sit.webp?v=3" alt="Rocco sitting pretty"><b>${anyHeard?"Every album you’ve heard is rated.":"Nothing to rate yet."}</b><span>${anyHeard?`${favs?`${favs} favorite${favs===1?"":"s"} · `:""}${liked} liked${meh?` · ${meh} fine`:""} · ${nope} not for you. New ones show up here as you listen.`:"Tick off albums you’ve heard in My crate and they’ll show up here."}</span></div>`;
-$("rNo").disabled=$("rYes").disabled=$("rFav").disabled=$("rMeh").disabled=!L.length;$("rUndo").disabled=!RT.hist.length;paintArt();const top=d.querySelector(".rc[data-top]");top&&rateDrag(top)}
+$("rNo").disabled=$("rYes").disabled=$("rFav").disabled=$("rMeh").disabled=$("rMiss").disabled=!L.length;$("rUndo").disabled=!RT.hist.length;paintArt();const top=d.querySelector(".rc[data-top]");top&&rateDrag(top)}
 function rateVote(t,v,el){if(RT.busy)return;RT.busy=true;VOTE[t]=v;v===-1&&nope(t);store.set("ac.vote",VOTE);RT.hist.push(t);syncVotes();navigator.vibrate?.(12);
 $("rLive").textContent=`${v===2?"Favorite":v>0?"Liked":v===0?"It was fine":"Not for you"}: ${t}`;const c=el||$("rDeck").querySelector(".rc[data-top]");
 const done=()=>{RT.busy=false;rateBuild();safe("taste",()=>window.TB&&TB());renderBadges();safe("wrapped",()=>window.WRB&&WRB(false))};if(!c||matchMedia("(prefers-reduced-motion: reduce)").matches)return done();
@@ -24,6 +24,12 @@ $("rMeh").onclick=()=>{const c=$("rDeck").querySelector(".rc[data-top]");c&&rate
 $("rFav").onclick=()=>{const c=$("rDeck").querySelector(".rc[data-top]");c&&rateVote(c.dataset.t,2,c)};
 $("rYes").onclick=()=>{const c=$("rDeck").querySelector(".rc[data-top]");c&&rateVote(c.dataset.t,1,c)};
 $("rNo").onclick=()=>{const c=$("rDeck").querySelector(".rc[data-top]");c&&rateVote(c.dataset.t,-1,c)};
-$("rUndo").onclick=()=>{const t=RT.hist.pop();if(t===undefined)return;delete VOTE[t];store.set("ac.vote",VOTE);syncVotes();safe("taste",()=>window.TB&&TB());$("rLive").textContent=`Undid: ${t}`;rateBuild();safe("wrapped",()=>window.WRB&&WRB(false))};
+// Haven't heard it: back onto the catch-up list (untick a pre-join album, or mark a since-joining one as missed)
+const heardIt=(t,on)=>{const x=A.find(a=>a.t===t);if(!x)return;if(x.w<join)on?caught.add(t):caught.delete(t);else{caught.delete(t);on?skip.delete(t):skip.add(t)}save();buildList();paint()};
+function rateMiss(t,c){if(RT.busy)return;RT.busy=true;RT.hist.push({miss:t});navigator.vibrate?.(12);$("rLive").textContent=`Added to your catch-up list: ${t}`;
+ const done=()=>{RT.busy=false;heardIt(t,false);toast(`<b>${esc(t)}</b> is on your catch-up list now.`)};if(!c||matchMedia("(prefers-reduced-motion: reduce)").matches)return done();
+ c.style.transition="transform .35s ease-in,opacity .35s";c.style.transform="scale(.6)";c.style.opacity=0;setTimeout(done,360)}
+$("rMiss").onclick=()=>{const c=$("rDeck").querySelector(".rc[data-top]");c&&rateMiss(c.dataset.t,c)};
+$("rUndo").onclick=()=>{const t=RT.hist.pop();if(t===undefined)return;if(t.miss){heardIt(t.miss,true);$("rLive").textContent=`Undid: ${t.miss}`;return}delete VOTE[t];store.set("ac.vote",VOTE);syncVotes();safe("taste",()=>window.TB&&TB());$("rLive").textContent=`Undid: ${t}`;rateBuild();safe("wrapped",()=>window.WRB&&WRB(false))};
 $("rDeck").onkeydown=e=>{const k={ArrowRight:"rYes",ArrowLeft:"rNo",ArrowUp:"rFav",ArrowDown:"rMeh"}[e.key];if(k){e.preventDefault();$(k).click()}};
 window.RB=()=>{try{rateBuild()}catch(e){$("s-rate").hidden=true;throw e}};safe("swipe",RB);

@@ -33,7 +33,7 @@
 @font-face{font-family:"Fraunces";src:url("fonts/fraunces-italic-sm.woff2") format("woff2");font-weight:400 600;font-style:italic;font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url("fonts/instrument-sans.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 </style>
-<link rel="stylesheet" href="app/app.css?v=560f722b">
+<link rel="stylesheet" href="app/app.css?v=2736cc9a">
 </head>
 <body>
 <div class="wrap">
@@ -56,11 +56,11 @@
 <h2 id="mineH">Your crate</h2>
 <div class="field"><label for="joinSel">I joined the club</label><select id="joinSel"></select></div>
 </div>
+<div class="mprog" id="mprog" hidden><p class="mpn"><b id="mpH"></b><span id="mpL"></span></p><div class="track"><i id="catchBar" style="width:0"></i></div></div>
 <p class="mine-sum" id="mineSum"></p>
-<div class="bdg" id="bdg" hidden></div>
 <div id="catchWrap" hidden>
-<div class="sp"><div><button type="button" class="xb" id="spin">🎲 Pick one for me</button></div><div id="spOut" aria-live="polite"></div></div>
-<div class="track" style="margin-bottom:10px"><i id="catchBar" style="width:0"></i></div>
+<div class="cuh"><h3 id="cuH">Catch-up list</h3><button type="button" class="xb" id="spin">🎲 Pick one for me</button></div>
+<div id="spOut" aria-live="polite"></div>
 <div class="catch" id="catch"></div>
 <button type="button" class="more" id="catchMore" hidden></button>
 </div>
@@ -68,6 +68,7 @@
 <summary><span class="xi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2"/><path d="M4 17.5h1.5"/></svg></span><span class="xt"><b>Missed some since you joined?</b><span>Untick the ones you haven't heard and they move to your catch-up list</span></span><svg class="xch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
 <div class="catch" id="sinceList"></div>
 </details>
+<div class="bdg" id="bdg" hidden></div>
 <details class="xfer" id="xfer">
 <summary><span class="xi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="8" height="14" rx="1.8"/><rect x="13.5" y="5" width="8" height="14" rx="1.8"/><path d="M8.5 12h7m-2-2 2 2-2 2"/></svg></span><span class="xt"><b>Back up or move your crate</b><span>Keep your ticks and ratings safe, or bring them to a new phone</span></span><svg class="xch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
 <p class="xd">Your ticks and ratings are saved on this device only. A backup is a single link: keep it in Messages, Notes or an email, and you can bring everything back any time.</p>
@@ -91,9 +92,9 @@
 <details><summary>See the next 12 months</summary><ol class="rot" id="rot" aria-label="Show and Tell rotation"></ol></details>
 </section>
 <section class="section rate" id="s-rate" aria-labelledby="rateH"><div class="head"><h2 id="rateH">Swipe your crate</h2><span class="eyebrow" id="rateSub"></span></div>
-<p class="rhint">Swipe right if you liked it, left if not, double-tap for a real favorite, or tap 😐 if it was just fine. Only you see these.</p>
+<p class="rhint">Swipe right if you liked it, left if not, double-tap for a real favorite, or tap 😐 if it was just fine. Didn't actually hear one? Tap 🎧 and it goes on your catch-up list. Only you see these.</p>
 <div class="rdeck" id="rDeck" tabindex="0" aria-label="Swipe deck. Use the left and right arrow keys to rate the top album, or the up arrow for a favorite."></div>
-<div class="rbtns"><button type="button" class="rb rno" id="rNo" aria-label="Not for me"></button><button type="button" class="rb rmeh" id="rMeh" aria-label="It was fine"></button><button type="button" class="rb rfav" id="rFav" aria-label="Favorite"></button><button type="button" class="rb ryes" id="rYes" aria-label="Liked it"></button></div><p class="rund"><button type="button" class="rundo" id="rUndo" disabled>Undo</button></p>
+<div class="rbtns"><button type="button" class="rb rno" id="rNo" aria-label="Not for me"></button><button type="button" class="rb rmeh" id="rMeh" aria-label="It was fine"></button><button type="button" class="rb rfav" id="rFav" aria-label="Favorite"></button><button type="button" class="rb ryes" id="rYes" aria-label="Liked it"></button></div><p class="rund"><button type="button" class="rmiss" id="rMiss">🎧 Haven't heard it</button><button type="button" class="rundo" id="rUndo" disabled>Undo</button></p>
 <p class="rlive" id="rLive" aria-live="polite"></p></section>
 <section class="section" id="s-stats" aria-labelledby="crateH">
 <div class="head"><h2 id="crateH">Every slot on the list</h2><span class="eyebrow">#1 top left → #500 bottom right</span></div>
@@ -289,14 +290,14 @@ const LEN={"1450695723":42,"6779097512":51,"1771693599":42,"1249417623":48,"1146
 // pinned covers: used when Apple's lookup comes back empty for an album on some phones (Apple Music ID -> cover address)
 const PIN={"WOR$T GIRL IN AMERICA|Slayyyter":"https://i.scdn.co/image/ab67616d00001e024c6a0c9499470002aa8ba96f","1440788438":"https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/eb/1f/12/eb1f12ec-474c-63aa-43af-09282f423b9d/00602537004737.rgb.jpg/300x300bb.jpg","1771693599":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/71/12/6f/71126f46-82f3-65ce-4cbe-5a4f1afa6667/0044003198685_Cover.jpg/300x300bb.jpg","1249417623":"https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/2b/09/6e/2b096e8c-ae65-fc42-a4b1-19abb4100433/886446576442.jpg/300x300bb.jpg","1450695723":"https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/1a/37/d1/1a37d1b1-8508-54f2-f541-bf4e437dda76/19UMGIM05028.rgb.jpg/300x300bb.jpg","6779097512":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b9/92/51/b9925128-dac6-2cef-5674-d5ebbe1a4e83/26UMGIM75556.rgb.jpg/300x300bb.jpg","1146195596":"https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/bb/45/68/bb4568f3-68cd-619d-fbcb-4e179916545d/BlondCover-Final.jpg/300x300bb.jpg","186166282":"https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0c/fe/a3/0cfea324-57c1-d530-5248-9bb591bbd7bf/074643574525.jpg/300x300bb.jpg","1462213924":"https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/be/ce/2e/bece2e46-bd11-389b-bf82-8b647fa50731/886443478671.jpg/300x300bb.jpg","1440881047":"https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/86/c9/bb/86c9bb30-fe3d-442e-33c1-c106c4d23705/17UMGIM88776.rgb.jpg/300x300bb.jpg","1015739190":"https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e0/4b/c4/e04bc4e6-9d3a-0bab-c953-f139c72fd337/093624924722.jpg/300x300bb.jpg","989376986":"https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a3/a6/89/a3a68964-ea23-9fa1-d123-eb9728997231/886445193213.jpg/300x300bb.jpg","1544296643":"https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c3/a5/8c/c3a58ccb-18d8-a6e4-4fb1-a3c4797806f3/886448892984.jpg/300x300bb.jpg","29168201":"https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/f9/37/7e/f9377e37-bad1-6aee-c672-a9a0bf37cdd4/081227847562.jpg/300x300bb.jpg","906136610":"https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/2f/ad/dd/2fadddc8-116d-bc4a-0fbb-77d493a5681c/SleaterKinney_DigMeOut_1425.jpg/300x300bb.jpg","211429791":"https://is1-ssl.mzstatic.com/image/thumb/Music/51/d0/6a/mzi.zxcjkymx.jpg/300x300bb.jpg","1440632803":"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/74/1d/df/741ddf4b-a124-16f4-60f3-03e03f291eab/06UMGIM02261.rgb.jpg/300x300bb.jpg"};
 </script>
-<script src="app/core.js?v=2a5daf12"></script>
+<script src="app/core.js?v=4d22aee7"></script>
 <script src="app/sheets.js?v=8689dd86"></script>
 <script src="app/turntable.js?v=892938c1"></script>
 <script src="app/birthdays.js?v=2ecce5cd"></script>
 <script src="app/milestones.js?v=900272fc"></script>
 <script src="app/showtell.js?v=e6e7d93a"></script>
 <script src="app/wrapped.js?v=b0ac88dd"></script>
-<script src="app/swipe.js?v=2c6a465c"></script>
+<script src="app/swipe.js?v=e2c25a07"></script>
 <script src="app/welcome.js?v=69441444"></script>
 <script src="app/holidays.js?v=cb9de679"></script>
 <script src="app/greetings.js?v=da809f0e"></script>

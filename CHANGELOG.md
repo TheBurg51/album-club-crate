@@ -2,6 +2,12 @@
 
 Changes to how the Album Club Crate site works. Weekly album updates, corrections to past weeks and Show & Tell rotation changes are data, not features, so they aren't listed here. The site's own Release notes show only the two most recent versions in a few short lines each. Older, longer notes are in this file's git history.
 
+## v3.0 · Dec 13, 2026
+
+- **Your crate layout:** a progress header (`#mprog`: heard count and a bar for the whole club list), a shorter summary, a "Catch-up list" heading with the count and 🎲 Pick one for me, unheard albums listed first, badges moved below "Missed some since you joined?".
+- **Swipe: 🎧 Haven't heard it** (`rateMiss` in `swipe.js`): unticks a pre-join album or marks a since-joining one as missed (`skip`), so it lands on the catch-up list; Undo reverses it.
+- **This week's cards:** the four rating buttons share a 4-column grid, so they always fit.
+
 ## v2.9 · Dec 10, 2026
 
 - **😐 It was fine** (rating `0`): a neutral rating next to Not for me (−1), Liked (1) and Favorite (2), on every rating row and in Swipe your crate (button or ↓). `0` is a real rating, so code checks `t in VOTE` (`vOf()` in `core.js`) instead of truthiness. Sent to the progress Sheet as "It was fine".

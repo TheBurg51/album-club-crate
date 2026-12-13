@@ -626,3 +626,19 @@ html.hol .chd{background:color-mix(in srgb,var(--hc) 92%,transparent)}
 @media (max-width:360px){.twc .vt{gap:5px}.twc .vt button{width:36px;height:38px}}
 
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lgo .g0{color:#ec6a52}}:root[data-theme=dark] .lgo .g0{color:#ec6a52}
+
+/* Your crate: progress header, catch-up list heading */
+.mprog{margin:4px 0 8px}.mpn{margin:0 0 8px;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
+.mpn b{font-family:var(--fd);font-size:44px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.mpn span{color:var(--mu);font-size:16px}.mprog .track{height:10px;border-radius:999px}.mprog .track i{border-radius:999px}
+.cuh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.cuh h3{margin:0;font-family:var(--fd);font-size:22px;font-weight:700;letter-spacing:-.01em}
+.cuh h3 span{font-family:var(--fb);font-size:14px;font-weight:600;color:var(--mu);margin-left:6px;letter-spacing:0}
+#spOut:not(:empty){margin-bottom:14px}
+#s-crate .bdg{margin:22px 0 4px}
+/* this week's cards: rating buttons share the space, so four always fit */
+.twc .vt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;max-width:236px}
+.twc .vt button{width:auto!important;min-width:0;height:42px}
+/* swipe deck: haven't heard it */
+.rund{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
+.rmiss{background:none;border:1.5px solid var(--ru);border-radius:999px;padding:7px 14px;color:var(--in);font:600 14px var(--fb);cursor:pointer;opacity:.9}.rmiss:disabled{opacity:.35;cursor:default}
