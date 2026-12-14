@@ -17,6 +17,12 @@ if(v.scale<1.01&&!typing()&&scrollY>0&&scrollY<max){t=Math.round(v.offsetTop);b=
 r.setProperty("--vvt",t+"px");r.setProperty("--vvb",b+"px")};const q=()=>{raf||(raf=requestAnimationFrame(follow))},later=()=>setTimeout(q,450);
 addEventListener("touchstart",()=>{down++},{passive:true,capture:true});addEventListener("touchend",e=>{if(!e.touches.length){down=0;later()}},{passive:true,capture:true});addEventListener("touchcancel",()=>{down=0;later()},{passive:true,capture:true});
 v.addEventListener("scroll",q);v.addEventListener("resize",q);addEventListener("scroll",q,{passive:true});addEventListener("pageshow",later);document.addEventListener("focusout",later);q()})();
+// While the keyboard is up (typing in a box on a phone or tablet), tuck the bars pinned to the top and bottom away.
+// iPhone moves what's on screen around the keyboard, and bars pinned to the screen edges can't keep up, so they
+// jumped around mid-screen. They slide back once the keyboard closes. Switching boxes doesn't flash them back.
+(()=>{if(!matchMedia("(pointer:coarse)").matches)return;const h=document.documentElement,kb=e=>e&&e.matches&&e.matches("textarea,input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=range]):not([type=file])");let t=0;
+document.addEventListener("focusin",e=>{if(kb(e.target)){clearTimeout(t);h.classList.add("kbd")}});
+document.addEventListener("focusout",e=>{if(kb(e.target)){clearTimeout(t);t=setTimeout(()=>{if(!kb(document.activeElement))h.classList.remove("kbd")},250)}})})();
 // highlight the tab for the section you're in: the last section whose top has passed about a third of the way down the screen.
 // A section whose tab is hidden (the turntable on phones) keeps the tab before it lit.
 (()=>{const links=[...Q(".jump a")],secs=links.map(a=>$(a.hash.slice(1))),nav=$("jump"),phone=()=>innerWidth<=640;let cur=null,raf=0,lock=null,lockT=0;

@@ -654,3 +654,6 @@ html.hol .chd{background:color-mix(in srgb,var(--hc) 92%,transparent)}
 .rct span{color:#f3e6d4}.rct small{color:#d8c7b1}
 .rst{z-index:1}
 .rbtns{margin-top:40px}.rund{margin-top:12px}
+
+/* keyboard up on a phone: hide the pinned bars (see jump.js) */
+html.kbd nav.jump,html.kbd .a2b,html.kbd .chd{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s,visibility 0s .15s}
