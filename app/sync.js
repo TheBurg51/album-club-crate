@@ -23,7 +23,10 @@ const payload=()=>{const left=new Set(missedAll().filter(x=>!caught.has(x.t)));
  return{k:"crate-1",id,name:who()||"",join,heard:A.length-[...left].length,club:A.length,
   r:Object.entries(VOTE).filter(([t,v])=>typeof v==="number"&&byT.has(t)).map(([t,v])=>[t,byT.get(t),v]),app:SA?"Home screen":IOS?"iPhone Safari":"Browser",week:NEXT[0].w}};
 const post=b=>fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(b),keepalive:true}).then(()=>true,()=>false);
-let tm=0;
+let tm=0,again=[];
+// The sheet can't answer back (no-cors), so after turning sharing on, send again a little later too. A quick
+// Stop then Share could otherwise arrive out of order and the removal would land last, leaving them off the sheet.
+const resend=()=>{again.forEach(clearTimeout);again=[15e3,60e3].map(t=>setTimeout(()=>on()&&send(true),t))};
 const send=(force)=>{clearTimeout(tm);if(!on()||join===null)return;const p=payload(),h=JSON.stringify(p),last=store.get("ac.synch",{h:"",t:0});
  if(!force&&h===last.h&&Date.now()-last.t<20*36e5)return;if(navigator.onLine===false)return;
  post(p).then(ok=>{if(ok)store.set("ac.synch",{h,t:Date.now()})})};
@@ -43,10 +46,10 @@ function draw(){if(join===null){box.hidden=true;return}box.hidden=false;const s=
  <div class="shpb"><button type="button" class="xp" data-s="on">Share with Nathan</button><button type="button" class="rcfn" data-s="no">No thanks</button></div><p class="shpm" aria-live="polite"></p>`}
 box.addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;const a=b.dataset.s;
  if(a==="on"){const sel=$("shpN");if(sel&&!sel.value){box.querySelector(".shpm").textContent="Pick your name first, so Nathan knows who it is.";return sel.focus()}
-  if(sel)store.set("ac.me",sel.value);store.set("ac.share",true);draw();send(true);toast("<b>Thanks!</b> Nathan can see your progress now.","sit")}
+  if(sel)store.set("ac.me",sel.value);store.set("ac.share",true);draw();send(true);resend();toast("<b>Thanks!</b> Nathan can see your progress now.","sit")}
  else if(a==="no"){store.set("ac.share",false);draw()}
  else if(a==="ask"){localStorage.removeItem("ac.share");draw()}
- else if(a==="off"){store.set("ac.share",false);post({k:"crate-1",id,stop:true});store.set("ac.synch",{h:"",t:0});draw();toast("Stopped. Your row and ratings are removed from Nathan’s sheet.","sit")}});
+ else if(a==="off"){again.forEach(clearTimeout);clearTimeout(tm);store.set("ac.share",false);post({k:"crate-1",id,stop:true});store.set("ac.synch",{h:"",t:0});draw();toast("Stopped. Your row and ratings are removed from Nathan’s sheet.","sit")}});
 draw();document.addEventListener("change",e=>{e.target.closest("#joinSel")&&setTimeout(draw,50)});
 // once a day on opening (or right away if something changed while offline)
 setTimeout(()=>send(),4000);
