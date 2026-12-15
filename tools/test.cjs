@@ -38,7 +38,7 @@ async function fakeApple(route) {
   await route.fulfill({ body: `${cb}(${JSON.stringify({ results: res })});`, contentType: 'text/javascript' });
 }
 
-const MEMBER = 'localStorage.setItem("ac.welcomed","1");localStorage.setItem("ac.join","20");localStorage.setItem("ac.vote",JSON.stringify({"DAMN.":2,"Curtis":1}))';
+const MEMBER = 'localStorage.setItem("ac.welcomed","1");localStorage.setItem("ac.mehNews","true");localStorage.setItem("ac.join","20");localStorage.setItem("ac.vote",JSON.stringify({"DAMN.":2,"Curtis":1}))';
 let PORT;
 
 async function open(b, { setup = '', query = '', route } = {}) {

@@ -657,3 +657,12 @@ html.hol .chd{background:color-mix(in srgb,var(--hc) 92%,transparent)}
 
 /* keyboard up on a phone: hide the pinned bars (see jump.js) */
 html.kbd nav.jump,html.kbd .a2b,html.kbd .chd{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s,visibility 0s .15s}
+
+/* review mode + the one-time "new rating" card */
+.rrev{margin:0 auto 14px;max-width:340px;padding:10px 14px;border-radius:12px;background:var(--em);font-size:14px;text-align:center}
+.rate.reviewing .rhint{display:none}
+.rdone .xb{justify-self:center;margin-top:6px}
+.mehn{text-align:center}.mehn .mehr{width:96px;height:auto;margin:0 auto 4px;display:block}.mehn h2{margin:0 0 10px}.mehn p{margin:0 0 10px}
+.mehn .shpb{justify-content:center;margin:14px 0 8px}.mehs{font-size:13px;color:var(--mu)}
+.mehn .mehr{position:static!important;transform:none!important;inset:auto!important}
+.rate.reviewing .rdeck{--cs:clamp(200px,calc(100vh - 450px),340px)}@supports (height:100svh){.rate.reviewing .rdeck{--cs:clamp(200px,calc(100svh - 450px),340px)}}

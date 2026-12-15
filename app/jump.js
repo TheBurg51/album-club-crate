@@ -44,7 +44,7 @@ const hold=a=>{lock=a;setCur(a);slide();clearTimeout(lockT);lockT=setTimeout(()=
 // Swipe on a phone: scroll far enough that the rating buttons sit above the nav bar, not just the heading at the top
 const go=t=>{const b=matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",r=t.id==="s-rate"&&phone()&&$("rUndo")?.closest(".rund");
  if(r&&!$("rDeck").classList.contains("done")){const top=t.getBoundingClientRect().top+scrollY-62,lim=Math.min($("jump").getBoundingClientRect().top,innerHeight)-12;return scrollTo({top:Math.max(top,r.getBoundingClientRect().bottom+scrollY-lim),behavior:b})}
- t.scrollIntoView({behavior:b})};
+ t.scrollIntoView({behavior:b})};window.goSec=go;
 links.forEach(a=>a.addEventListener("click",e=>{hold(a);const t=$(a.hash.slice(1));if(!t||e.defaultPrevented)return;e.preventDefault();go(t);history.replaceState(history.state,"",a.hash)}));
 addEventListener("scroll",()=>{if(lock){clearTimeout(lockT);lockT=setTimeout(()=>{lock=null;pick()},180)}raf||(raf=requestAnimationFrame(pick))},{passive:true});
 // phones: a bubble under the lit tab that slides between tabs, and can be dragged along the bar like iOS

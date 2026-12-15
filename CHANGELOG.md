@@ -2,6 +2,11 @@
 
 Changes to how the Album Club Crate site works. Weekly album updates, corrections to past weeks and Show & Tell rotation changes are data, not features, so they aren't listed here. The site's own Release notes show only the two most recent versions in a few short lines each. Older, longer notes are in this file's git history.
 
+## v3.1 · Dec 15, 2026
+
+- **Review my 👍 albums** (`RT.rev` in `swipe.js`): Swipe your crate can deal out every album rated Liked to re-rate; each shows once, Undo restores the old rating. Started from the all-rated card, or from a one-time "New rating: 😐 It was fine" card shown to members with 👍 ratings (`ac.mehNews`).
+- **Sharing:** after turning sharing on, the update is sent again at 15 s and 60 s, so a quick Stop → Share can't end with the removal landing last.
+
 ## v3.0 · Dec 13, 2026
 
 - **Your crate layout:** a progress header (`#mprog`: heard count and a bar for the whole club list), a shorter summary, a "Catch-up list" heading with the count and 🎲 Pick one for me, unheard albums listed first, badges moved below "Missed some since you joined?".
