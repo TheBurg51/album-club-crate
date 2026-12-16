@@ -8,7 +8,9 @@ catch(e){$("ahF").hidden=false;$("ahLock").hidden=true;H("ahL","");if(!quiet)$("
 async function show(pt){$("ahF").hidden=true;$("ahLock").hidden=false;const wk=pt.weeks.filter(w=>w.w>NEXT[0].w).sort((a,b)=>a.w-b.w);
 $("ahM").textContent=wk.length?"Only on this device, and only with the passphrase. Don’t spoil it for the group.":"Nothing logged past this week yet.";
 H("ahL",wk.map(w=>`<div class="ahw"><div class="eyebrow">Week ${w.w} · from ${wkStart(w.w).toLocaleDateString("en-US",{month:"short",day:"numeric"})}</div><div class="tw">${w.albums.map(a=>twCard(row(a))).join("")}</div>${w.note?`<p class="sub">${esc(w.note)}</p>`:""}</div>`).join(""));
-setSvc(store.get("ac.svc","spotify"));const all=wk.flatMap(w=>w.albums.map(row)).filter(x=>!ART[key(x)]),xs=all.filter(x=>x.am);paintArt();
+setSvc(store.get("ac.svc","spotify"));// covers set by hand in the locked file (pt.art: title -> image URL) win over any lookup
+wk.flatMap(w=>w.albums.map(row)).forEach(x=>{const u=pt.art&&pt.art[x.t];if(u)ART[key(x)]=u});
+const all=wk.flatMap(w=>w.albums.map(row)).filter(x=>!ART[key(x)]),xs=all.filter(x=>x.am);paintArt();
 if(xs.length)try{const d=await jsonp("https://itunes.apple.com/lookup?id="+xs.map(x=>x.am).join(","));const m={};d.results.forEach(r=>r.artworkUrl100&&(m[r.collectionId]=r.artworkUrl100));xs.forEach(x=>{if(m[x.am])ART[key(x)]=big(m[x.am])});paintArt()}catch(e){}
 // anything still without a cover (no Apple ID, or the ID didn't come back): search Apple by title and artist
 for(const x of all.filter(x=>!ART[key(x)]))try{const d=await jsonp("https://itunes.apple.com/search?media=music&entity=album&limit=5&term="+encodeURIComponent(x.t+" "+x.a.replace(/["“”]/g,""))),n=s=>s.toLowerCase().replace(/[^a-z0-9]/g,""),r=d.results.find(r=>n(r.collectionName).startsWith(n(x.t))&&r.artworkUrl100)||d.results.find(r=>r.artworkUrl100);if(r){ART[key(x)]=big(r.artworkUrl100);paintArt()}}catch(e){}}
