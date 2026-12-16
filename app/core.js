@@ -14,7 +14,8 @@ const $=id=>document.getElementById(id);
 const NOTES=[{v:"3.1",d:"Dec 15, 2026",items:["Review my \ud83d\udc4d albums: go back through everything you gave a thumbs up and change any that were really just \ud83d\ude10 fine. Find it in Swipe your crate once you\u2019re all rated."]},
 {v:"3.0",d:"Dec 13, 2026",items:["Your crate has a cleaner layout: your progress up top, then your catch-up list with the albums you still need first.","Swipe your crate has a \ud83c\udfa7 Haven\u2019t heard it button that puts the album on your catch-up list.","Rating buttons on this week\u2019s albums always fit on smaller phones."]},
 ];
-const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;"),Q=s=>document.querySelectorAll(s),H=(i,h)=>$(i).innerHTML=h,LF=a=>new Intl.ListFormat("en").format(a),MY={month:"long",year:"numeric"},N=A.length;
+// escapes quotes too: esc() also fills attributes (data-k, titles), and an artist like Missy "Misdemeanor" Elliott cut them short
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"),Q=s=>document.querySelectorAll(s),H=(i,h)=>$(i).innerHTML=h,LF=a=>new Intl.ListFormat("en").format(a),MY={month:"long",year:"numeric"},N=A.length;
 const lastWeek=Math.max(...A.map(x=>x.w)),L=A.filter(x=>!x.off),snt=A.filter(x=>x.st),weeks=new Set(A.filter(x=>x.w).map(x=>x.w)).size;
 // Show & Tell rotation: built into the page, swapped for the copy last fetched from the Rotation tab of Nathan's sheet
 // (see sync.js). The sheet list is used only if it still has whoever is up next, so the schedule can't jump.
