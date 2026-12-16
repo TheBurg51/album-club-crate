@@ -1,9 +1,11 @@
 // Club Wrapped: shows in December and January, or any time with ?wrapped
 // Club Wrapped: the year in review, for the club or (once you've picked your join week) just for you.
 // "Share as a picture" draws a 1080x1920 card on a canvas, so it works in any chat or story.
-const WR={on:false,Y:0,mine:store.get("ac.wrv","me")!=="club",name:store.get("ac.name",""),blob:null,t:0,seen:false};
+// Name on Wrapped: what they typed there, otherwise the name they picked in Find my turn (clearing the box keeps it blank)
+const wrNm=()=>{const n=store.get("ac.name",null);return n!==null?n:(store.get("ac.me",null)||"")};
+const WR={on:false,Y:0,mine:store.get("ac.wrv","me")!=="club",name:"",blob:null,t:0,seen:false};
 (()=>{const now=new Date(),m=now.getMonth();WR.Y=m===0?now.getFullYear()-1:now.getFullYear();WR.on=m===11||m===0||(m===10&&now.getDate()>=30)||/[?&]wrapped\b|#wrapped/.test(location.search+location.hash)})();
-function wrData(){const Y=WR.Y,inY=x=>(x.w?wkStart(x.w):new Date(2026,3,15)).getFullYear()===Y,AY=A.filter(inY),me=WR.mine&&join!==null,left=me?new Set(missedAll().filter(x=>!caught.has(x.t))):new Set(),W=AY.filter(x=>!left.has(x)),wl=W.filter(x=>!x.off),dec={},ac={};
+function wrData(){WR.name=wrNm();const Y=WR.Y,inY=x=>(x.w?wkStart(x.w):new Date(2026,3,15)).getFullYear()===Y,AY=A.filter(inY),me=WR.mine&&join!==null,left=me?new Set(missedAll().filter(x=>!caught.has(x.t))):new Set(),W=AY.filter(x=>!left.has(x)),wl=W.filter(x=>!x.off),dec={},ac={};
 W.forEach(x=>{const d=Math.floor(x.y/10)*10;dec[d]=(dec[d]||0)+1;ac[x.a]=(ac[x.a]||0)+1});
 const ws=new Set(AY.filter(x=>x.w>0).map(x=>x.w)),hs=new Set(W);let wk=0;ws.forEach(w=>{AY.every(x=>x.w!==w||hs.has(x))&&wk++});
 const topDec=W.length?Object.keys(dec).reduce((a,b)=>dec[b]>dec[a]?b:a):null;
