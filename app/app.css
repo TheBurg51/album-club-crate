@@ -684,3 +684,5 @@ img[src*="img/rocco-"]{filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))!important}
 .chtw .cht{transition:transform .25s ease}
 .chtw.nosub .cht{transform:translateY(7px)}
 @media (prefers-reduced-motion:reduce){.chs,.chtw .cht{transition:none}}
+/* the title stays put; the section name always has a value now */
+.chtw.nosub .cht{transform:none}

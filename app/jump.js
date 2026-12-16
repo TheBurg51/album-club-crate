@@ -31,9 +31,9 @@ const secAt=()=>{const y=innerHeight*.35;let i=0;secs.forEach((x,k)=>{if(x&&x.of
 const hd=$("chd"),h1=document.querySelector(".mast h1"),chs=$("chs"),hs=[...Q("main h2")];let lastSub="";
 // the slim top bar on phones: shows once the big title has scrolled away, with the name of the part of the page you're in under "The Crate"
 const head=()=>{const on=phone()&&!!h1&&h1.getBoundingClientRect().bottom<40;hd.classList.toggle("on",on);hd.inert=!on;if(!on)return;
- // (left blank while that section's own heading is still in sight just under the bar, so it isn't said twice)
- let t="",top=0;for(const h of hs){if(h.offsetParent===null)continue;const y=h.getBoundingClientRect().top;if(y<hd.offsetHeight+24){t=h.textContent.trim();top=y}else break}
- if(t&&top>hd.offsetHeight-12)t="";
+ // Every part of the page has a name: the last heading scrolled past, or (above the first one, e.g. the holiday banner)
+ // the next heading coming up. Headings are re-read each time, since some (Your Wrapped) are drawn later.
+ let t="";for(const h of Q("main h2")){if(h.offsetParent===null)continue;const n=h.dataset.sub||h.textContent.trim();if(!n)continue;if(h.getBoundingClientRect().top<hd.offsetHeight+24)t=n;else{if(!t)t=n;break}}
  if(t!==lastSub){lastSub=t;swapSub(t)}};
 // the section name fades and slides instead of snapping: the old one lifts away, the new one rises in, and
 // "The Crate" glides to the middle when there's no section name (the space for it stays, so nothing jumps)
