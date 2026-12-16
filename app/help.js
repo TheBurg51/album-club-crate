@@ -58,9 +58,9 @@ function drawTurn(){const box=$("myt");if(!box)return;$("mystb")?.remove();Q("#r
  if(!t){box.innerHTML=`<span>${esc(me)}: no turn in the next few years yet.</span> <button type="button" class="wlink" id="myChg">Not you?</button>`}
  else{const n=inDays(t.d),soon=n<=21,done=store.get("ac.mysent",0)===+sun(t.d);
   box.innerHTML=`<span>Your next turn, ${esc(me)}: <b>${long(t.d)}${sun(t.d).getFullYear()!==today.getFullYear()?", "+sun(t.d).getFullYear():""}</b> (${rel(n)})</span>${soon&&me!==RD.jan?(done?` <span class="mydone">✓ Pick sent</span>`:` <button type="button" class="xb mysend" id="mySend">Send my ${short(t.d)} pick</button>`):""} <button type="button" class="wlink" id="myChg">Not you?</button>`;
-  if(soon&&!done)$("mySend").onclick=sendPick;
+  const org=me===RD.jan;if(soon&&!done&&!org)$("mySend").onclick=sendPick;
   // banner near the top, two weeks out, until the pick is sent (Later hides it for three days)
-  if(n<=14&&n>-7&&!done&&Date.now()>store.get("ac.mysnz",0)){const b=el("div");b.className="mystb";b.id="mystb";b.setAttribute("role","status");
+  if(!org&&n<=14&&n>-7&&!done&&Date.now()>store.get("ac.mysnz",0)){const b=el("div");b.className="mystb";b.id="mystb";b.setAttribute("role","status");
    b.innerHTML=`<span class="bki" aria-hidden="true">\u{1F3A4}</span><p><b>${n<=0?"You’re up for Show & Tell this week!":`Your Show & Tell is ${long(t.d)}!`}</b> Pick an album that isn’t on Rolling Stone’s list, then send it to Nathan.</p><div><button type="button" class="xb" id="mybGo">Send my pick</button><button type="button" class="wlink" id="mybNo">Later</button></div>`;
    $("s-week").before(b);$("mybGo").onclick=sendPick;$("mybNo").onclick=()=>{store.set("ac.mysnz",Date.now()+3*DAY);b.remove()}}}
  $("myChg").onclick=()=>{me=null;store.set("ac.me",null);drawTurn();setTimeout(()=>$("mySel")?.focus(),30)}}
