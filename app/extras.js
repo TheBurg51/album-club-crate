@@ -4,7 +4,9 @@ document.addEventListener("click",e=>{const b=e.target.closest(".tundo");if(!b)r
 function bkSize(){return caught.size+skip.size+Object.keys(VOTE).length}
 function bkMark(){store.set("ac.bk",{n:bkSize(),t:Date.now(),s:Date.now()});document.querySelector(".bkn")?.remove()}
 function bkNudge(){if(join===null||document.querySelector(".bkn,.wel"))return;const b=store.get("ac.bk",{n:0,t:0,s:0});if(bkSize()-b.n<5||Date.now()-b.s<7*864e5)return;
-const o=el("div");o.className="bkn";o.setAttribute("role","status");o.innerHTML=`<span class="bki" aria-hidden="true">\u{1F4BE}</span><p><b>Back up your crate?</b> Your ticks and ratings only live in this ${matchMedia("(display-mode: standalone)").matches||navigator.standalone?"home-screen app":"browser"}. A backup link brings them back on any device.</p><div><button type="button" class="xb" id="bkGo">Save a backup</button><button type="button" class="wlink" id="bkNo">Later</button></div>`;document.body.append(o);
+const o=el("div");o.className="bkn";o.setAttribute("role","status");o.innerHTML=`<span class="bki" aria-hidden="true">\u{1F4BE}</span><p><b>Back up your crate?</b> Your ticks and ratings only live in this ${matchMedia("(display-mode: standalone)").matches||navigator.standalone?"home-screen app":"browser"}. A backup link brings them back on any device.</p><div><button type="button" class="xb" id="bkGo">Save a backup</button><button type="button" class="wlink" id="bkNo">Later</button></div>`;
+// sits in Your crate, above the backup card, rather than pinned over the bottom of every screen
+const at=$("bks")||$("xfer");if(!at)return;at.before(o);
 $("bkNo").onclick=()=>{store.set("ac.bk",{...b,s:Date.now()});o.remove()};
 $("bkGo").onclick=()=>{o.remove();window.crateSave?crateSave():null}}
 setTimeout(()=>safe("backup",bkNudge),4000);

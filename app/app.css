@@ -666,3 +666,10 @@ html.kbd nav.jump,html.kbd .a2b,html.kbd .chd{opacity:0;visibility:hidden;pointe
 .mehn .shpb{justify-content:center;margin:14px 0 8px}.mehs{font-size:13px;color:var(--mu)}
 .mehn .mehr{position:static!important;transform:none!important;inset:auto!important}
 .rate.reviewing .rdeck{--cs:clamp(200px,calc(100vh - 450px),340px)}@supports (height:100svh){.rate.reviewing .rdeck{--cs:clamp(200px,calc(100svh - 450px),340px)}}
+
+/* UX pass, Dec 16 2026 */
+#s-crate .bkn{position:static;transform:none;width:auto;margin:0 0 14px;box-shadow:none}
+.a2c{flex:none;margin-left:auto;width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:inherit;font-size:20px;line-height:1;cursor:pointer}
+.a2b{grid-template-columns:30px minmax(0,1fr) auto auto!important}.a2b .a2x{grid-column:1/-1}.a2c{margin-left:0}
+/* log week header on small phones: the Show & Tell chip drops under the week instead of squeezing the dates */
+@media (max-width:400px){.lwh{grid-template-columns:auto 1fr}.lwh .swt{grid-column:1/-1;justify-self:start;margin-top:2px}}

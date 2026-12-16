@@ -2,6 +2,11 @@
 
 Changes to how the Album Club Crate site works. Weekly album updates, corrections to past weeks and Show & Tell rotation changes are data, not features, so they aren't listed here. The site's own Release notes show only the two most recent versions in a few short lines each. Older, longer notes are in this file's git history.
 
+## v3.2 · Dec 16, 2026
+
+- UX pass: backup reminder (`.bkn`) is a card in Your crate (before `#bks`/`#xfer`) instead of a fixed bar; home-screen bar has a close button (`#a2c`, hides 14 days via `ac.a2x`); milestone confetti waits until its card is on screen; welcome copy covers 😐, Swipe and 🎧, and "My crate" is "Your crate" everywhere; Show & Tell (`.snt`) moved right after This week's albums; non-members see "Have a crate on another phone?" on the backup card; Log week chip wraps under the week on phones ≤400px.
+- `esc()` escapes quotes (fixes covers and keys for Missy "Misdemeanor" Elliott). Find my turn: "Send my <date> pick", hidden for the organizer.
+
 ## v3.1 · Dec 15, 2026
 
 - **Review my 👍 albums** (`RT.rev` in `swipe.js`): Swipe your crate can deal out every album rated Liked to re-rate; each shows once, Undo restores the old rating. Started from the all-rated card, or from a one-time "New rating: 😐 It was fine" card shown to members with 👍 ratings (`ac.mehNews`).
