@@ -49,13 +49,15 @@ function sendPick(){const t=turn(me),when=t?long(t.d):"my Show & Tell";
  setTimeout(()=>iA.focus({preventScroll:true}),80)}
 const A_ALL=()=>[...A,...NEXT,...BONUS];
 
+// "Send my pick" names the date so it reads as your own turn, not the one shown above it; the organizer (who gets the picks) never sees it
+const short=d=>sun(d).toLocaleDateString("en-US",{month:"short",day:"numeric"});
 function drawTurn(){const box=$("myt");if(!box)return;$("mystb")?.remove();Q("#rot li.me").forEach(x=>x.classList.remove("me"));
  if(!me){box.innerHTML=`<label class="myl">Find my turn <select id="mySel"><option value="">Pick your name</option>${ROT.map(p=>`<option>${esc(p)}</option>`).join("")}</select></label>`;
   $("mySel").onchange=e=>{me=e.target.value||null;store.set("ac.me",me);drawTurn()};return}
  const t=turn(me);Q("#rot li").forEach(li=>{if(li.querySelector(".who")?.firstChild?.textContent?.trim()===me)li.classList.add("me")});
  if(!t){box.innerHTML=`<span>${esc(me)}: no turn in the next few years yet.</span> <button type="button" class="wlink" id="myChg">Not you?</button>`}
  else{const n=inDays(t.d),soon=n<=21,done=store.get("ac.mysent",0)===+sun(t.d);
-  box.innerHTML=`<span>Your next turn, ${esc(me)}: <b>${long(t.d)}${sun(t.d).getFullYear()!==today.getFullYear()?", "+sun(t.d).getFullYear():""}</b> (${rel(n)})</span>${soon?(done?` <span class="mydone">✓ Pick sent</span>`:` <button type="button" class="xb mysend" id="mySend">Send my pick</button>`):""} <button type="button" class="wlink" id="myChg">Not you?</button>`;
+  box.innerHTML=`<span>Your next turn, ${esc(me)}: <b>${long(t.d)}${sun(t.d).getFullYear()!==today.getFullYear()?", "+sun(t.d).getFullYear():""}</b> (${rel(n)})</span>${soon&&me!==RD.jan?(done?` <span class="mydone">✓ Pick sent</span>`:` <button type="button" class="xb mysend" id="mySend">Send my ${short(t.d)} pick</button>`):""} <button type="button" class="wlink" id="myChg">Not you?</button>`;
   if(soon&&!done)$("mySend").onclick=sendPick;
   // banner near the top, two weeks out, until the pick is sent (Later hides it for three days)
   if(n<=14&&n>-7&&!done&&Date.now()>store.get("ac.mysnz",0)){const b=el("div");b.className="mystb";b.id="mystb";b.setAttribute("role","status");
