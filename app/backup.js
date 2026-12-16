@@ -60,7 +60,7 @@ const u=new URL(location.href);u.searchParams.delete("code");history.replaceStat
 const d=parse(c);
 if(!d){setTimeout(()=>toast("<b>That backup link is cut off.</b> Copy the whole link and try again.","side"),900);return}
 const o=el("div");o.className="wel";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-labelledby","rsH");
-o.innerHTML=`<div class="welc"><img src="img/rocco-party.webp?v=3" alt=""><h2 id="rsH">Restore your crate?</h2><p>This backup has: <b>${esc(sum(d))}</b>.</p>${mine()?`<p>It replaces what’s on this ${isIOSweb?"browser":"device"} now (${esc(sum({j:join,c:[...caught],v:VOTE}))}).</p>`:""}
+o.innerHTML=`<div class="welc"><img src="img/rocco-party.webp?v=4" alt=""><h2 id="rsH">Restore your crate?</h2><p>This backup has: <b>${esc(sum(d))}</b>.</p>${mine()?`<p>It replaces what’s on this ${isIOSweb?"browser":"device"} now (${esc(sum({j:join,c:[...caught],v:VOTE}))}).</p>`:""}
 <div class="welb"><button type="button" class="xb" data-go="here">${isIOSweb?"Restore it here in Safari":"Restore my crate"}</button>${isIOSweb?`<button type="button" class="wsec" data-go="app">I use the Crate app on my home screen</button>`:""}<button type="button" class="wlink" data-go="no">Not now</button></div><p class="rsm" aria-live="polite"></p></div>`;
 const close=()=>{o.remove();document.removeEventListener("keydown",k)},k=e=>{e.key==="Escape"&&close()};
 o.onclick=e=>{if(e.target===o)return close();const b=e.target.closest("[data-go]");if(!b)return;const g=b.dataset.go;

@@ -482,7 +482,7 @@ html,body{overflow-x:clip}
 .bsd::before{content:"";position:absolute;inset:0;background:rgba(10,6,3,calc(var(--o) * .45))}
 @media (prefers-reduced-motion:reduce){.bsd>div{transition:none}}
 /* Rocco's pictures are poster-style cutouts in the page's own colors (like the record label). A thin cream edge keeps the dark parts from melting into dark backgrounds. */
-img[src*="img/rocco-"]{filter:drop-shadow(0 0 .6px #f5ede0) drop-shadow(0 0 .6px #f5ede0) drop-shadow(0 3px 5px rgba(0,0,0,.3))}
+
 @media (max-width:640px){#toast.hasrk:not(.rkw){padding-left:98px!important}}
 #toast.hasrk:not(.rkw){padding-left:104px}
 .lcount{font-size:13px;color:var(--mu);font-style:italic;font-family:var(--fs)}
@@ -673,3 +673,5 @@ html.kbd nav.jump,html.kbd .a2b,html.kbd .chd{opacity:0;visibility:hidden;pointe
 .a2b{grid-template-columns:30px minmax(0,1fr) auto auto!important}.a2b .a2x{grid-column:1/-1}.a2c{margin-left:0}
 /* log week header on small phones: the Show & Tell chip drops under the week instead of squeezing the dates */
 @media (max-width:400px){.lwh{grid-template-columns:auto 1fr}.lwh .swt{grid-column:1/-1;justify-self:start;margin-top:2px}}
+/* Rocco's pictures are stickers: the cream outline is baked into the images (img/rocco-*.webp), so here just a soft shadow under them */
+img[src*="img/rocco-"]{filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))!important}

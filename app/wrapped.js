@@ -16,10 +16,10 @@ function buildWrapped(anim){if(!WR.on)return;const d=wrData();if(!d.W.length&&!d
 // Wrapped folds to its slim bar on later visits once you've seen it (or right away if you hid it); "Show" opens it for this visit
 const wrS=v=>{try{return v===undefined?sessionStorage.getItem("ac.wrnow"):sessionStorage.setItem("ac.wrnow",v)}catch(e){return null}};
 if(store.get("ac.wrseen",0)===d.Y&&store.get("ac.wrhide",0)!==d.Y&&!wrS()&&!WR.seen)store.set("ac.wrhide",d.Y);
-if(store.get("ac.wrhide",0)===d.Y&&location.hash!=="#wrapped"&&!wrS()){sec.classList.add("mini");sec.classList.remove("in");sec.innerHTML=`<button type="button" class="wrmini" id="wrOpen"><img src="img/rocco-party.webp?v=3" alt=""><span><b id="wrH">${esc(d.who)} Wrapped ${d.Y}</b><small>Tap to open your year in review</small></span><em>Show</em></button>`;$("wrOpen").onclick=()=>{wrS("1");sec.classList.remove("mini");buildWrapped(true);sec.scrollIntoView({behavior:"smooth",block:"start"})};return}
+if(store.get("ac.wrhide",0)===d.Y&&location.hash!=="#wrapped"&&!wrS()){sec.classList.add("mini");sec.classList.remove("in");sec.innerHTML=`<button type="button" class="wrmini" id="wrOpen"><img src="img/rocco-party.webp?v=4" alt=""><span><b id="wrH">${esc(d.who)} Wrapped ${d.Y}</b><small>Tap to open your year in review</small></span><em>Show</em></button>`;$("wrOpen").onclick=()=>{wrS("1");sec.classList.remove("mini");buildWrapped(true);sec.scrollIntoView({behavior:"smooth",block:"start"})};return}
 sec.classList.remove("mini");
 const fmt=v=>v===null||v===undefined?(window.HRS_DONE?"\u2014":"…"):Math.round(v).toLocaleString("en-US");
-sec.innerHTML=`<img class="wrrk" src="img/rocco-party.webp?v=3" alt="Rocco in a party hat">${join!==null?`<div class="wrsw" role="group" aria-label="Whose Wrapped"><button type="button" data-v="me" aria-pressed="${d.me}">Yours</button><button type="button" data-v="club" aria-pressed="${!d.me}">The club</button></div>`:""}
+sec.innerHTML=`<img class="wrrk" src="img/rocco-party.webp?v=4" alt="Rocco in a party hat">${join!==null?`<div class="wrsw" role="group" aria-label="Whose Wrapped"><button type="button" data-v="me" aria-pressed="${d.me}">Yours</button><button type="button" data-v="club" aria-pressed="${!d.me}">The club</button></div>`:""}
 <div class="eyebrow">${d.me?`Year in review · you heard ${d.W.length} of the club’s ${d.all} albums`:"Album of the Week Club · Year in review"}</div><h2 id="wrH">${esc(d.who)} Wrapped <em>${d.Y}</em></h2>
 <div class="wg">${wrNums(d).map(([v,l],i)=>`<div><b${i===1?' id="wrHrs"':""}>${fmt(v)}</b><span>${l}</span></div>`).join("")}</div>
 ${d.W.length?`<div class="wg wf">${wrFacts(d).map(([l,v])=>`<div><span>${l}</span><strong>${esc(v)}</strong></div>`).join("")}</div>`:`<p class="wrnone">Nothing ticked off yet this year. Mark the albums you've heard in Your crate and your Wrapped fills in.</p>`}
@@ -44,7 +44,7 @@ function wrPrep(){clearTimeout(WR.t);WR.blob=null;WR.t=setTimeout(()=>wrCard().t
 const wrImg=u=>new Promise(r=>{const i=new Image();i.crossOrigin="anonymous";i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
 async function wrCard(){const d=wrData(),C=el("canvas");C.width=1080;C.height=1350;const g=C.getContext("2d"),F='Fraunces,Georgia,serif',S='"Instrument Sans",system-ui,sans-serif';
 try{await Promise.all([`700 150px Fraunces`,`italic 400 34px Fraunces`,`700 38px "Instrument Sans"`,`600 32px "Instrument Sans"`].map(f=>document.fonts.load(f)))}catch(e){}
-const row=d.fav.length?d.fav:d.liked.length?d.liked:d.st,[rk,...cov]=await Promise.all([wrImg("img/rocco-party.webp?v=3"),...row.slice(0,6).map(x=>ART[key(x)]?wrImg(ART[key(x)]):null)]);
+const row=d.fav.length?d.fav:d.liked.length?d.liked:d.st,[rk,...cov]=await Promise.all([wrImg("img/rocco-party.webp?v=4"),...row.slice(0,6).map(x=>ART[key(x)]?wrImg(ART[key(x)]):null)]);
 const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
 const wrap=(t,x,y,w,lh,max)=>{const ws=String(t).split(" ");let ln="",n=0;for(let i=0;i<ws.length;i++){const tr=ln?ln+" "+ws[i]:ws[i];if(g.measureText(tr).width>w&&ln){if(++n===max){let s=ln;while(g.measureText(s+"…").width>w&&s.length)s=s.slice(0,-1);g.fillText(s+"…",x,y);return y}g.fillText(ln,x,y);y+=lh;ln=ws[i]}else ln=tr}g.fillText(ln,x,y);return y};
 const Wd=1080,Ht=1350,P=64;

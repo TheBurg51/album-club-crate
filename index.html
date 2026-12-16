@@ -33,7 +33,7 @@
 @font-face{font-family:"Fraunces";src:url("fonts/fraunces-italic-sm.woff2") format("woff2");font-weight:400 600;font-style:italic;font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url("fonts/instrument-sans.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 </style>
-<link rel="stylesheet" href="app/app.css?v=a843efa9">
+<link rel="stylesheet" href="app/app.css?v=6d6ee7e4">
 </head>
 <body>
 <div class="wrap">
@@ -178,7 +178,7 @@
 </main>
 <dialog id="ndlg" aria-labelledby="ndT"><div class="ndh"><span class="ndg" aria-hidden="true"></span><button type="button" class="ndx" id="ndX" aria-label="Close album notes">✕</button></div><div class="nd" tabindex="0" aria-label="Album notes"><button type="button" class="ndC" id="ndC" aria-label="Zoom in on the cover"></button><p class="eyebrow" id="ndE"></p><h3 id="ndT"></h3><p class="ndA" id="ndA"></p><div class="ndR" id="ndR"></div><dl id="ndB"></dl></div><div class="ndF"><a class="go" id="ndL" target="_blank" rel="noopener">Listen ↗</a><div class="ndP" id="ndP" hidden><button type="button" class="ndp" id="ndPd">✓ Mark as heard</button><button type="button" class="ndp" id="ndPa">🎲 Pick another</button></div></div></dialog>
 <dialog id="zdlg" aria-label="Album cover"><img id="zImg" alt=""><button type="button" class="zx" aria-label="Close cover">✕</button></dialog>
-<div class="bsd" id="bsd" aria-hidden="true"><div class="bsl"><span class="stamp">This side up ↑</span><img data-src="img/rocco-sleep.webp?v=3" alt=""><b>Shh.</b><p>Rocco’s on break back here.</p><small>Staff only beyond this point</small></div>
+<div class="bsd" id="bsd" aria-hidden="true"><div class="bsl"><span class="stamp">This side up ↑</span><img data-src="img/rocco-sleep.webp?v=4" alt=""><b>Shh.</b><p>Rocco’s on break back here.</p><small>Staff only beyond this point</small></div>
 <div class="bsr"><span class="stamp red">Fragile · Vinyl</span><span class="bst">Side B</span><p>Rare cuts the club will never pick:</p><ol><li>Bark at the Moon <i>(Rocco’s Squirrel Mix)</i></li><li>Untitled Kazoo Demo <i>— The Crate</i></li><li>Hold Music <i>(Extended Version)</i></li><li>Your Ringtone From 2007</li><li>Skip Intro <i>(Live)</i></li></ol><small>Pinch in or tap to put the page back</small></div></div>
 <footer class="cred">
 <div class="fcard">
@@ -291,21 +291,21 @@ const LEN={"1450695723":42,"6779097512":51,"1771693599":42,"1249417623":48,"1146
 // pinned covers: used when Apple's lookup comes back empty for an album on some phones (Apple Music ID -> cover address)
 const PIN={"WOR$T GIRL IN AMERICA|Slayyyter":"https://i.scdn.co/image/ab67616d00001e024c6a0c9499470002aa8ba96f","1440788438":"https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/eb/1f/12/eb1f12ec-474c-63aa-43af-09282f423b9d/00602537004737.rgb.jpg/300x300bb.jpg","1771693599":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/71/12/6f/71126f46-82f3-65ce-4cbe-5a4f1afa6667/0044003198685_Cover.jpg/300x300bb.jpg","1249417623":"https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/2b/09/6e/2b096e8c-ae65-fc42-a4b1-19abb4100433/886446576442.jpg/300x300bb.jpg","1450695723":"https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/1a/37/d1/1a37d1b1-8508-54f2-f541-bf4e437dda76/19UMGIM05028.rgb.jpg/300x300bb.jpg","6779097512":"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b9/92/51/b9925128-dac6-2cef-5674-d5ebbe1a4e83/26UMGIM75556.rgb.jpg/300x300bb.jpg","1146195596":"https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/bb/45/68/bb4568f3-68cd-619d-fbcb-4e179916545d/BlondCover-Final.jpg/300x300bb.jpg","186166282":"https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0c/fe/a3/0cfea324-57c1-d530-5248-9bb591bbd7bf/074643574525.jpg/300x300bb.jpg","1462213924":"https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/be/ce/2e/bece2e46-bd11-389b-bf82-8b647fa50731/886443478671.jpg/300x300bb.jpg","1440881047":"https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/86/c9/bb/86c9bb30-fe3d-442e-33c1-c106c4d23705/17UMGIM88776.rgb.jpg/300x300bb.jpg","1015739190":"https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e0/4b/c4/e04bc4e6-9d3a-0bab-c953-f139c72fd337/093624924722.jpg/300x300bb.jpg","989376986":"https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a3/a6/89/a3a68964-ea23-9fa1-d123-eb9728997231/886445193213.jpg/300x300bb.jpg","1544296643":"https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c3/a5/8c/c3a58ccb-18d8-a6e4-4fb1-a3c4797806f3/886448892984.jpg/300x300bb.jpg","29168201":"https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/f9/37/7e/f9377e37-bad1-6aee-c672-a9a0bf37cdd4/081227847562.jpg/300x300bb.jpg","906136610":"https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/2f/ad/dd/2fadddc8-116d-bc4a-0fbb-77d493a5681c/SleaterKinney_DigMeOut_1425.jpg/300x300bb.jpg","211429791":"https://is1-ssl.mzstatic.com/image/thumb/Music/51/d0/6a/mzi.zxcjkymx.jpg/300x300bb.jpg","1440632803":"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/74/1d/df/741ddf4b-a124-16f4-60f3-03e03f291eab/06UMGIM02261.rgb.jpg/300x300bb.jpg"};
 </script>
-<script src="app/core.js?v=817c17c2"></script>
+<script src="app/core.js?v=b7dea579"></script>
 <script src="app/sheets.js?v=8689dd86"></script>
 <script src="app/turntable.js?v=892938c1"></script>
 <script src="app/birthdays.js?v=2ecce5cd"></script>
-<script src="app/milestones.js?v=f6bffa43"></script>
+<script src="app/milestones.js?v=e5bc3fef"></script>
 <script src="app/showtell.js?v=e6e7d93a"></script>
-<script src="app/wrapped.js?v=9067bd76"></script>
-<script src="app/swipe.js?v=0d0e8f5a"></script>
-<script src="app/welcome.js?v=e8ebcf5c"></script>
+<script src="app/wrapped.js?v=88a46378"></script>
+<script src="app/swipe.js?v=b3fd973d"></script>
+<script src="app/welcome.js?v=07e915f1"></script>
 <script src="app/holidays.js?v=cb9de679"></script>
-<script src="app/greetings.js?v=da809f0e"></script>
+<script src="app/greetings.js?v=adee06fb"></script>
 <script src="app/taste.js?v=6c2dade6"></script>
 <script src="app/storage.js?v=cfb50329"></script>
 <script src="app/ahead.js?v=97a510fe"></script>
-<script src="app/backup.js?v=330109a1"></script>
+<script src="app/backup.js?v=742a09cf"></script>
 <script src="app/extras.js?v=54db8226"></script>
 <script src="app/battery.js?v=323cf7a4"></script>
 <script src="app/jump.js?v=4073fef2"></script>

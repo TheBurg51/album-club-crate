@@ -13,7 +13,7 @@ return`<svg class="tree" viewBox="0 0 60 66" aria-hidden="true"><path d="M30 8 5
 // Christmas countdown: Dec 1-25, one ornament a day (24 on the tree by Christmas Eve) and the star on Christmas Day
 const XM=()=>{const dt=d.getDate(),t=tree(Math.min(25,dt));
  // Christmas Day: Santa Rocco takes the tree's place
- if(dt===25)return['<img class="santa" src="img/rocco-santa.webp?v=1" alt="" width="165" height="200">',H.hk?"<b>Merry Christmas and happy Hanukkah</b> from Santa Rocco and the Crate!":"<b>Merry Christmas</b> from Santa Rocco and the Crate! Something cozy on the turntable today?"];
+ if(dt===25)return['<img class="santa" src="img/rocco-santa.webp?v=2" alt="" width="165" height="200">',H.hk?"<b>Merry Christmas and happy Hanukkah</b> from Santa Rocco and the Crate!":"<b>Merry Christmas</b> from Santa Rocco and the Crate! Something cozy on the turntable today?"];
  if(dt>25)return[t,"<b>Happy holidays from the Crate!</b> Hope it was a cozy one."];
  if(dt===24)return[t,"<b>Merry Christmas Eve!</b> The last ornament is on. Santa Rocco visits tomorrow."];
  const n=25-dt;return[t,`<b>${n} days till Christmas.</b> ${dt===1?"The tree\u2019s up. A new ornament goes on every day.":`Ornament ${dt} of 24 is on the tree.`}`]};

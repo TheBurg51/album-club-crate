@@ -124,7 +124,7 @@ $("spDone").onclick=()=>{caught.add(x.t);save();redo();cheer(x.t);lastPick=null;
 $("catch").onchange=e=>{const t=e.target.dataset.t;if(t){e.target.checked?caught.add(t):caught.delete(t);save();redo();e.target.checked&&cheer(t)}};
 $("sinceList").onchange=e=>{const t=e.target.dataset.t;if(!t)return;if(e.target.checked){caught.add(t);save();redo();cheer(t)}else{skip.add(t);caught.delete(t);save();redo();toast(`<b>${esc(t)}</b> is on your catch-up list now. No rush.`,"peek")}};
 // motivation when someone ticks off a catch-up album
-let tT=0;const toast=(h,rk)=>{const e=$("toast");e.innerHTML=(rk?`<span>${h}</span>`:h)+(rk?`<img class="rk" src="img/rocco-${rk}.webp?v=3" alt="">`:"");e.classList.toggle("hasrk",!!rk);e.classList.toggle("rkw",rk==="side");e.classList.remove("on");void e.offsetWidth;e.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>e.classList.remove("on"),rk?4300:3800)};
+let tT=0;const toast=(h,rk)=>{const e=$("toast");e.innerHTML=(rk?`<span>${h}</span>`:h)+(rk?`<img class="rk" src="img/rocco-${rk}.webp?v=4" alt="">`:"");e.classList.toggle("hasrk",!!rk);e.classList.toggle("rkw",rk==="side");e.classList.remove("on");void e.offsetWidth;e.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>e.classList.remove("on"),rk?4300:3800)};
 // Rocco stickers: load them early so the first cheer shows him straight away
 function cheer(t){cheer0(t);const e=$("toast");e.insertAdjacentHTML("beforeend",`<button type="button" class="tundo" data-t="${esc(t)}">Undo</button>`);clearTimeout(tT);tT=setTimeout(()=>e.classList.remove("on"),6500)}
 function cheer0(t){const m=missedAll(),left=m.filter(x=>!caught.has(x.t)).length,done=m.length-left,pick=a=>a[Math.random()*a.length|0],T=`<b>${esc(t)}</b>`;
