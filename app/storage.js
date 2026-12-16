@@ -1,5 +1,5 @@
 // progress that can't be saved (private browsing, a full phone): say so once per visit and point to the crate link backup
-(()=>{let said=0;window.crateNoSave=()=>{if(said++)return;setTimeout(()=>toast("<b>Your progress can\u2019t be saved on this device</b> (private browsing or a full phone). Tap <b>Copy my crate link</b> under Your crate to keep a copy.","peek"),1800)};try{localStorage.setItem("ac.t","1");localStorage.removeItem("ac.t")}catch(e){crateNoSave()}})();
+(()=>{let said=0;window.crateNoSave=()=>{if(said++)return;setTimeout(()=>toast("<b>Your progress can\u2019t be saved on this device</b> (private browsing or a full phone). Tap <b>Copy my crate link</b> under Your Crate to keep a copy.","peek"),1800)};try{localStorage.setItem("ac.t","1");localStorage.removeItem("ac.t")}catch(e){crateNoSave()}})();
 // home-screen tip: hide it once the page is opened from the home screen
 // home-screen bar: always shown at the bottom unless the page was opened from the home screen
 (()=>{const sa=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(sa())return;const bar=$("a2b"),t=$("a2t"),ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),and=/Android/.test(ua);if(!ios&&!and&&!matchMedia("(pointer:coarse)").matches)return;if(Date.now()<store.get("ac.a2x",0))return;

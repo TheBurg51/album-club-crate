@@ -36,7 +36,7 @@ const watch=new Set(["ac.join","ac.caught","ac.skip","ac.vote","ac.me"]),set0=st
 store.set=function(k,v){const r=set0.call(this,k,v);if(watch.has(k)){later();k==="ac.me"&&draw()}return r};
 addEventListener("pagehide",()=>{if(tm)send()});
 
-// the card in Your crate
+// the card in Your Crate
 const box=el("div");box.className="shp";box.id="shp";$("bks").before(box);
 function draw(){if(join===null){box.hidden=true;return}box.hidden=false;const s=store.get("ac.share",null),n=who();
  if(s===true){box.className="shp shp-on";box.innerHTML=`<span aria-hidden="true">\u{1F4CA}</span><span>Sharing your progress with Nathan${n?` as <b>${esc(n)}</b>`:""} ✓ <button type="button" class="wlink" data-s="off">Stop sharing</button></span>`;return}

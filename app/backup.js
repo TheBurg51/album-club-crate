@@ -65,7 +65,7 @@ o.innerHTML=`<div class="welc"><img src="img/rocco-party.webp?v=4" alt=""><h2 id
 const close=()=>{o.remove();document.removeEventListener("keydown",k)},k=e=>{e.key==="Escape"&&close()};
 o.onclick=e=>{if(e.target===o)return close();const b=e.target.closest("[data-go]");if(!b)return;const g=b.dataset.go;
  if(g==="here")return apply(d);if(g==="no")return close();
- if(g==="app"){const l=location.origin+location.pathname+"?code="+encodeURIComponent(c),m=o.querySelector(".rsm"),ok=()=>{b.textContent="Copied ✓";m.innerHTML="<b>Now open the Crate from your home screen</b>, go to <b>Your crate</b> and tap <b>Restore my crate</b>. It pastes the backup for you."};
+ if(g==="app"){const l=location.origin+location.pathname+"?code="+encodeURIComponent(c),m=o.querySelector(".rsm"),ok=()=>{b.textContent="Copied ✓";m.innerHTML="<b>Now open the Crate from your home screen</b>, go to <b>Your Crate</b> and tap <b>Restore my crate</b>. It pastes the backup for you."};
   navigator.clipboard?navigator.clipboard.writeText(l).then(ok,()=>{m.textContent="Couldn’t copy it here. Go back to your backup message, press and hold the link, tap Copy, then open the Crate app and tap Restore my crate."}):ok()}};
 document.addEventListener("keydown",k);document.body.append(o);setTimeout(()=>o.querySelector(".xb").focus({preventScroll:true}),50);
 })();
