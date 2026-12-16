@@ -675,3 +675,12 @@ html.kbd nav.jump,html.kbd .a2b,html.kbd .chd{opacity:0;visibility:hidden;pointe
 @media (max-width:400px){.lwh{grid-template-columns:auto 1fr}.lwh .swt{grid-column:1/-1;justify-self:start;margin-top:2px}}
 /* Rocco's pictures are stickers: the cream outline is baked into the images (img/rocco-*.webp), so here just a soft shadow under them */
 img[src*="img/rocco-"]{filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))!important}
+
+/* top bar section name: smooth swaps (see swapSub in jump.js) */
+.chs:empty{display:block}
+.chs{min-height:13px;transition:opacity .22s ease,transform .22s ease}
+.chs.out{opacity:0!important;transform:translateY(-5px)}
+.chs.from{opacity:0!important;transform:translateY(5px);transition:none}
+.chtw .cht{transition:transform .25s ease}
+.chtw.nosub .cht{transform:translateY(7px)}
+@media (prefers-reduced-motion:reduce){.chs,.chtw .cht{transition:none}}

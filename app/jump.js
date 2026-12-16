@@ -34,7 +34,13 @@ const head=()=>{const on=phone()&&!!h1&&h1.getBoundingClientRect().bottom<40;hd.
  // (left blank while that section's own heading is still in sight just under the bar, so it isn't said twice)
  let t="",top=0;for(const h of hs){if(h.offsetParent===null)continue;const y=h.getBoundingClientRect().top;if(y<hd.offsetHeight+24){t=h.textContent.trim();top=y}else break}
  if(t&&top>hd.offsetHeight-12)t="";
- if(t!==lastSub){lastSub=t;chs.textContent=t}};
+ if(t!==lastSub){lastSub=t;swapSub(t)}};
+// the section name fades and slides instead of snapping: the old one lifts away, the new one rises in, and
+// "The Crate" glides to the middle when there's no section name (the space for it stays, so nothing jumps)
+let subT=0;const tw=chs.parentElement;tw.classList.toggle("nosub",!chs.textContent);
+function swapSub(t){clearTimeout(subT);if(matchMedia("(prefers-reduced-motion: reduce)").matches){chs.textContent=t;tw.classList.toggle("nosub",!t);return}
+ if(!chs.textContent){chs.textContent=t;chs.classList.add("from");void chs.offsetWidth;chs.classList.remove("from");tw.classList.toggle("nosub",!t);return}
+ chs.classList.add("out");tw.classList.toggle("nosub",!t);subT=setTimeout(()=>{chs.textContent=t;chs.classList.remove("out");chs.classList.add("from");void chs.offsetWidth;chs.classList.remove("from")},160)}
 // the ? and Share in the bar do the same as the ones at the top of the page
 $("chdHelp").onclick=()=>window.crateFaq?.();$("chdShare").onclick=()=>$("shareBtn").click();
 hd.addEventListener("click",e=>!e.target.closest(".chb")&&scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
