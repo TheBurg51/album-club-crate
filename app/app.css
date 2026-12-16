@@ -686,3 +686,6 @@ img[src*="img/rocco-"]{filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))!important}
 @media (prefers-reduced-motion:reduce){.chs,.chtw .cht{transition:none}}
 /* the title stays put; the section name always has a value now */
 .chtw.nosub .cht{transform:none}
+/* keep the bar's text rock steady: fixed rows, and the section name only cross-fades (no sliding) */
+.chtw{grid-template-rows:auto 13px}.chs{line-height:13px;height:13px}
+.chs.out,.chs.from{transform:none}
