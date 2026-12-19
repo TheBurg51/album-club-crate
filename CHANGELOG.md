@@ -2,6 +2,13 @@
 
 Changes to how the Album Club Crate site works. Weekly album updates, corrections to past weeks and Show & Tell rotation changes are data, not features, so they aren't listed here. The site's own Release notes show only the two most recent versions in a few short lines each. Older, longer notes are in this file's git history.
 
+## v3.4 · Dec 19, 2026
+
+- **Last Week's Verdict** (app/club.js): a card under This Week's Albums with each of last week's albums' club score out of 10, the ⭐/👍/😐/👎 counts, and which album came out on top or split the club (spread ≥ 3 on the 10-point scale). The Sunday group text opens with the same numbers.
+- **Club Takes** (app/club.js): one line (140 characters) per person per album, posted from album notes to a new Takes tab in the sheet (tick Hide to pull one). The sheet's `?club=1` returns them by first name; the site only shows them once you've rated the album.
+- **Where the Crate Listens** (app/map.js, us-map.json): counts per city from the Rotation tab's City column (`?map=1`, geocoded once by Apps Script's Maps service and remembered). Lower-48 Albers map built with d3-geo from us-atlas; nearby cities share one bubble; every city is listed under it. No names.
+- `?club=1` also returns `avg10`, the average of every rating on the 10-point scale, so the site and the Sunday text pull scores toward the same number.
+
 ## v3.3 · Dec 19, 2026
 
 - **Club score out of 10:** ⭐ 10, 👍 8, 😐 5, 👎 1, evened out toward the club average by 3 ratings. The site works it out from the sheet's counts (`score10` in sync.js), and the Summary tab's Club favorites uses the same scale.

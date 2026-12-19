@@ -24,6 +24,10 @@ const server = http.createServer((req, res) => {
 // how many albums the site should show, read from the data block
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const data = vm.runInNewContext(html.match(/<script>\s*(\/\/ Album data[\s\S]*?)<\/script>/)[1] + ';({A,NEXT})');
+// fake club data: last week's albums with ratings (and the first one a take), plus the first log album
+const FAKECLUB = (() => { const d = { albums: {}, top: [], takes: {}, min: 3 }, lw = data.NEXT[0].w - 1;
+  [...data.A.filter(x => x.w === lw), data.A[0]].forEach((x, i) => { const k = x.t + '|' + x.a; d.albums[k] = { n: 4, c: i ? [0, 1, 1, 2] : [2, 2, 0, 0], s: 1 }; d.top.push(k); });
+  const f = data.A.find(x => x.w === lw) || data.A[0]; d.takes[f.t + '|' + f.a] = [['Noah', 'Turned it up in the car']]; return d; })();
 
 let fails = 0;
 const ok = (cond, msg, extra) => { console.log(`${cond ? '✓' : '✗'} ${msg}${!cond && extra ? ` (${extra})` : ''}`); if (!cond) fails++; };
@@ -38,6 +42,7 @@ async function fakeApple(route) {
   await route.fulfill({ body: `${cb}(${JSON.stringify({ results: res })});`, contentType: 'text/javascript' });
 }
 
+const FAKEMAP = { cities: [{ c: 'Raleigh, NC', n: 7, lat: 35.78, lng: -78.64 }, { c: 'Chicago, IL', n: 2, lat: 41.88, lng: -87.63 }, { c: 'Honolulu, HI', n: 1, lat: 21.31, lng: -157.86 }] };
 const MEMBER = 'localStorage.setItem("ac.welcomed","1");localStorage.setItem("ac.mehNews","true");localStorage.setItem("ac.join","20");localStorage.setItem("ac.vote",JSON.stringify({"DAMN.":2,"Curtis":1}))';
 let PORT;
 
@@ -194,18 +199,52 @@ async function open(b, { setup = '', query = '', route } = {}) {
       await ctx.close();
     }
 
+    // 6c. Last Week's Verdict, takes hidden until you rate, and the club map
+    {
+      const lw = data.NEXT[0].w - 1, last = data.A.filter(x => x.w === lw), k0 = last[0] && last[0].t + '|' + last[0].a;
+      let posted = null;
+      const route = [/script\.google\.com/, async r => { const u = r.request().url(); if (r.request().method() === 'POST') { posted = r.request().postData(); return r.fulfill({ body: 'ok' }); }
+        if (u.includes('map=1')) return r.fulfill({ body: JSON.stringify(FAKEMAP), contentType: 'application/json' });
+        if (u.includes('club=1')) return r.fulfill({ body: JSON.stringify(FAKECLUB), contentType: 'application/json' }); r.fulfill({ body: '{"rot":[]}', contentType: 'application/json' }); }];
+      const { ctx, pg, errors } = await open(b, { setup: MEMBER, route });
+      await pg.waitForTimeout(800);
+      if (last.length) {
+        ok(/Last Week's Verdict/i.test(await pg.innerText('#vdc')) && /\/10/.test(await pg.innerText('#vdc')), "verdict: last week's albums show with a score out of 10");
+        await pg.evaluate(k => { delete VOTE[k.split('|')[0]]; openNotes(k, document.body, null) }, k0); await pg.waitForTimeout(600);
+        const locked = await pg.innerText('#ndTk');
+        ok(/Rate it to read/.test(locked) && !/Turned it up/.test(locked), 'takes: hidden until you rate the album');
+        await pg.click('#ndR .vt button[data-v="1"]'); await pg.waitForTimeout(600);
+        ok(/Turned it up/.test(await pg.innerText('#ndTk')), 'takes: show once you rate it');
+        if (await pg.$('#tkN')) await pg.selectOption('#tkN', { index: 1 });
+        await pg.fill('#tkI', 'A test take'); await pg.click('#tkF button[type=submit]'); await pg.waitForTimeout(400);
+        const p = posted && JSON.parse(posted);
+        ok(p && p.take && p.take.text === 'A test take' && p.take.album === last[0].t, 'takes: posting sends it to the sheet');
+        ok(/A test take/.test(await pg.innerText('#ndTk')), 'takes: your own take shows right away');
+        await pg.keyboard.press('Escape');
+      } else ok(true, 'verdict: skipped (no albums last week)');
+      await pg.evaluate(() => document.getElementById('nums').scrollIntoView()); await pg.waitForTimeout(1200);
+      ok(await pg.evaluate(() => !document.getElementById('s-map').hidden && document.querySelectorAll('#mapV circle').length === 2 && document.querySelectorAll('#mapL li').length === 3), 'map: city bubbles on the map, every city in the list (counts only)');
+      ok(!/Noah|George/.test(await pg.innerText('#s-map')), 'map: no names');
+      ok(!errors.length, 'verdict/takes/map: no script errors', errors.join(' | '));
+      await ctx.close();
+    }
+
     // 7. accessibility (axe), light and dark
     if (!AXE) console.log('– accessibility check skipped (axe-core not found: npm i -g axe-core)');
     else for (const scheme of ['light', 'dark']) {
       const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, colorScheme: scheme, reducedMotion: 'reduce', serviceWorkers: 'block' });
       const pg = await ctx.newPage();
       await pg.route('https://itunes.apple.com/**', fakeApple);
-      await pg.route(/script\.google\.com/, r => r.request().url().includes('club=1') ? r.fulfill({ body: JSON.stringify({ albums: { [data.A[0].t + '|' + data.A[0].a]: { n: 3, c: [1, 1, 1, 0], s: 1 } }, top: [data.A[0].t + '|' + data.A[0].a], min: 3 }), contentType: 'application/json' }) : r.fulfill({ body: 'ok' }));
+      await pg.route(/script\.google\.com/, r => { const u = r.request().url(); r.fulfill(u.includes('club=1') ? { body: JSON.stringify(FAKECLUB), contentType: 'application/json' } : u.includes('map=1') ? { body: JSON.stringify(FAKEMAP), contentType: 'application/json' } : { body: 'ok' }); });
       await pg.goto(`http://localhost:${PORT}/index.html?top`); await pg.evaluate(MEMBER); await pg.reload(); await pg.waitForTimeout(1500);
       await pg.evaluate(() => document.querySelectorAll('details').forEach(d => { d.open = true; })); // check what's folded away too
       await pg.addScriptTag({ content: AXE });
       const v = await pg.evaluate(async () => (await axe.run(document, { resultTypes: ['violations'] })).violations.map(x => `${x.id} (${x.nodes.length})`));
       ok(!v.length, `accessibility, ${scheme} mode: no axe violations`, v.join(', '));
+      // album notes with the club's takes and the take form
+      const lk = await pg.evaluate(() => { const x = A.find(a => a.w === NEXT[0].w - 1) || A[0]; VOTE[x.t] = 1; openNotes(x.t + '|' + x.a, document.body, null); return x.t; }); await pg.waitForTimeout(700);
+      const v2 = await pg.evaluate(async () => (await axe.run(document.getElementById('ndlg'), { resultTypes: ['violations'] })).violations.map(x => `${x.id} (${x.nodes.length})`));
+      ok(!v2.length, `accessibility, ${scheme} mode: album notes with takes (${lk})`, v2.join(', '));
       await ctx.close();
     }
   } finally { await b.close(); server.close(); }

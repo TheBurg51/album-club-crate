@@ -8,10 +8,13 @@ window.crateShareOn=!!SHEET_URL;
 // Show & Tell picks go into the Picks tab of Nathan's sheet (help.js "Send my pick"). Fire and forget: the sheet can't answer.
 window.cratePick=SHEET_URL?q=>{let id=store.get("ac.did",null);if(!id||!/^[a-z0-9]{12,32}$/.test(id)){id=(crypto.randomUUID?crypto.randomUUID().replace(/-/g,""):Math.random().toString(36).slice(2)+Date.now().toString(36)).slice(0,20);store.set("ac.did",id)}
  return fetch(SHEET_URL,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain"},body:JSON.stringify({k:"crate-1",id,name:store.get("ac.me",null)||"",pick:q})})}:null;
+// One-line takes (album notes): sent with the name picked under Find my turn; an empty take removes theirs. Fire and forget.
+window.crateTake=SHEET_URL?q=>{let id=store.get("ac.did",null);if(!id||!/^[a-z0-9]{12,32}$/.test(id)){id=(crypto.randomUUID?crypto.randomUUID().replace(/-/g,""):Math.random().toString(36).slice(2)+Date.now().toString(36)).slice(0,20);store.set("ac.did",id)}
+ return fetch(SHEET_URL,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain"},body:JSON.stringify({k:"crate-1",id,name:store.get("ac.me",null)||"",take:q})})}:null;
 // Club rating totals (only albums at least 3 sharing members rated; no names). Kept 30 minutes so it's one request a visit.
 // Club score out of 10: each rating counts ⭐ 10, 👍 8, 😐 5, 👎 1; an album's average is evened out toward the club's
-// average by 3 ratings, so one rave can't top the list. Worked out here from the sheet's counts (c = [⭐,👍,😐,👎]).
-const PTS=[10,8,5,1];function score10(d){const A=Object.values(d.albums);let s=0,n=0;A.forEach(x=>{x.c.forEach((v,i)=>{s+=v*PTS[i];n+=v})});const m=n?s/n:6;
+// average (every rating in the sheet, avg10) by 3 ratings, so one rave can't top the list. Worked out here from the sheet's counts (c = [⭐,👍,😐,👎]).
+const PTS=[10,8,5,1];function score10(d){const A=Object.values(d.albums);let s=0,n=0;A.forEach(x=>{x.c.forEach((v,i)=>{s+=v*PTS[i];n+=v})});const m=typeof d.avg10==="number"?d.avg10:n?s/n:6;
  A.forEach(x=>{const t=x.c.reduce((a,v,i)=>a+v*PTS[i],0);x.s10=Math.round((t+3*m)/(x.n+3)*10)/10});
  d.top=Object.keys(d.albums).sort((p,q)=>d.albums[q].s10-d.albums[p].s10||d.albums[q].n-d.albums[p].n||(p<q?-1:1)).slice(0,25);return d}
 let clubP=null;window.clubData=()=>clubP||(clubP=(async()=>{const c=store.get("ac.club",null);if(c&&c.d&&!Object.values(c.d.albums||{}).every(x=>"s10" in x))score10(c.d);if(c&&Date.now()-c.t<18e5)return c.d;

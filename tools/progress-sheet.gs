@@ -12,6 +12,7 @@ const PEOPLE = ['Name', 'Joined', 'Heard', 'Club albums', 'Caught up', 'Still to
   'Not for me', 'Favorites', 'Last active', 'Using', 'Site week', 'Device'];
 const RATINGS = ['Name', 'Album', 'Artist', 'Rating', 'Score', 'Device'];
 const PICKS = ['Received', 'From', 'For', 'Album', 'Artist', 'Note', 'Device'];
+const TAKES = ['Updated', 'Name', 'Album', 'Artist', 'Take', 'Hide', 'Device'];   // tick Hide to take a take off the site
 const MIN_RATINGS = 3;   // the site shows an album's club totals only once this many people have rated it
 
 function doPost(e) {
@@ -28,6 +29,26 @@ function doPost(e) {
       if (!K) { K = ss.insertSheet('Picks'); K.appendRow(PICKS); K.setFrozenRows(1); K.getRange(1, 1, 1, PICKS.length).setFontWeight('bold'); }
       const q = d.pick;
       K.appendRow([new Date(), txt0(d.name, 40), txt0(q.for, 40), txt0(q.album, 150), txt0(q.artist, 100), txt0(q.note, 300), d.id]);
+      return reply('ok');
+    }
+    // a one-line take on an album (album notes): one row per phone per album, replaced when they edit it, removed when emptied
+    if (d.take) {
+      let T = ss.getSheetByName('Takes');
+      if (!T) {
+        T = ss.insertSheet('Takes'); T.appendRow(TAKES); T.setFrozenRows(1); T.getRange(1, 1, 1, TAKES.length).setFontWeight('bold');
+        T.getRange('F2:F').insertCheckboxes();
+      }
+      const q = d.take, album = txt0(q.album, 150), artist = txt0(q.artist, 100), say = txt0(q.text, 140).trim();
+      const n = T.getLastRow() - 1, rows = n > 0 ? T.getRange(2, 1, n, TAKES.length).getValues() : [];
+      let at = 0, hid = false;
+      rows.forEach((r, i) => { if (r[6] === d.id && r[2] === album && r[3] === artist) { at = i + 2; hid = r[5] === true; } });
+      if (!say) { if (at) T.deleteRow(at); }
+      else {
+        const v = [[new Date(), txt0(d.name, 40) || '(no name)', album, artist, say, hid, d.id]];
+        if (at) T.getRange(at, 1, 1, TAKES.length).setValues(v); else T.getRange(T.getLastRow() + 1, 1, 1, TAKES.length).setValues(v);
+        T.getRange(at || T.getLastRow(), 6).insertCheckboxes();
+      }
+      CacheService.getScriptCache().remove('club');
       return reply('ok');
     }
     setup_(ss);
@@ -62,6 +83,7 @@ function doPost(e) {
 }
 
 // ?rot=1: the Show & Tell rotation from the Rotation tab (column A, from row 2, top to bottom), for the site to read.
+// (Column B, City, is only used by ?map=1, as counts.)
 // Opening the web app link in a browser without it just says it's running.
 function doGet(e) {
   if (e && e.parameter && e.parameter.rot) {
@@ -70,6 +92,15 @@ function doGet(e) {
     const names = n > 0 ? sh.getRange(2, 1, n, 1).getDisplayValues().map(r => String(r[0]).trim()).filter(Boolean) : [];
     return ContentService.createTextOutput(JSON.stringify({ rot: names.slice(0, 200) }))
       .setMimeType(ContentService.MimeType.JSON);
+  }
+  // ?map=1: how many people live in each city, from the Rotation tab's City column (B). Counts and the city's spot on the
+  // map only, never names. Cities are looked up once with Google's geocoder and remembered.
+  if (e && e.parameter && e.parameter.map) {
+    const cache = CacheService.getScriptCache(), hit = cache.get('map');
+    if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
+    const out = JSON.stringify(map_());
+    try { cache.put('map', out, 3600); } catch (err) {}
+    return ContentService.createTextOutput(out).setMimeType(ContentService.MimeType.JSON);
   }
   // ?club=1: club-wide rating totals per album, for the album notes and the Top Albums list. Totals only: no names,
   // no devices, and an album needs MIN_RATINGS ratings before it's included at all.
@@ -81,6 +112,31 @@ function doGet(e) {
     return ContentService.createTextOutput(out).setMimeType(ContentService.MimeType.JSON);
   }
   return reply('The Crate progress sheet is running.');
+}
+
+function map_() {
+  const sh = SpreadsheetApp.getActive().getSheetByName('Rotation');
+  const n = sh ? sh.getLastRow() - 1 : 0;
+  const rows = n > 0 ? sh.getRange(2, 1, n, 2).getDisplayValues() : [];
+  const by = {};
+  rows.forEach(([who, city]) => {
+    city = String(city).trim().replace(/\s+/g, ' ');
+    if (!String(who).trim() || !city) return;
+    const k = city.toLowerCase(); (by[k] = by[k] || { c: city, n: 0 }).n++;
+  });
+  const props = PropertiesService.getScriptProperties(), geo = Maps.newGeocoder().setRegion('us');
+  const cities = Object.keys(by).map(k => {
+    let ll = props.getProperty('geo:' + k);
+    if (!ll) {
+      try { const r = geo.geocode(by[k].c); const g = r && r.results && r.results[0];
+        ll = g ? JSON.stringify([Math.round(g.geometry.location.lat * 100) / 100, Math.round(g.geometry.location.lng * 100) / 100]) : 'null';
+      } catch (err) { ll = 'null'; }
+      props.setProperty('geo:' + k, ll);
+    }
+    const p = JSON.parse(ll);
+    return p ? { c: by[k].c, n: by[k].n, lat: p[0], lng: p[1] } : { c: by[k].c, n: by[k].n };
+  });
+  return { cities: cities, at: new Date().toISOString() };
 }
 
 // Totals from the Ratings tab. Club score = the album's average pulled toward the club-wide average by 3 ratings,
@@ -95,10 +151,16 @@ function club_() {
     const k = t + '|' + a, x = by[k] || (by[k] = { n: 0, sum: 0, c: [0, 0, 0, 0] });
     x.n++; x.sum += v; x.c[[2, 1, 0, -1].indexOf(v)]++; sum += v; cnt++;
   });
+  let s10 = 0; Object.keys(by).forEach(k => by[k].c.forEach((v, i) => { s10 += v * [10, 8, 5, 1][i]; }));
   const avg = cnt ? sum / cnt : 0, albums = {};
   Object.keys(by).forEach(k => { const x = by[k]; if (x.n >= MIN_RATINGS) albums[k] = { n: x.n, c: x.c, s: Math.round((x.sum + 3 * avg) / (x.n + 3) * 100) / 100 }; });
   const top = Object.keys(albums).sort((p, q) => albums[q].s - albums[p].s || albums[q].n - albums[p].n || (p < q ? -1 : 1)).slice(0, 25);
-  return { albums: albums, top: top, min: MIN_RATINGS, at: new Date().toISOString() };
+  // takes from the Takes tab (first name and the take; hidden ones left out). The site only shows them after you rate the album.
+  const T = SpreadsheetApp.getActive().getSheetByName('Takes'), m = T ? T.getLastRow() - 1 : 0, takes = {};
+  (m > 0 ? T.getRange(2, 2, m, 5).getValues() : []).forEach(([who, t, a, say, hide]) => {
+    if (!t || !say || hide === true) return; (takes[t + '|' + a] = takes[t + '|' + a] || []).push([String(who), String(say)]);
+  });
+  return { albums: albums, top: top, takes: takes, avg10: cnt ? Math.round(s10 / cnt * 1000) / 1000 : null, min: MIN_RATINGS, at: new Date().toISOString() };
 }
 
 function reply(s) { return ContentService.createTextOutput(s).setMimeType(ContentService.MimeType.TEXT); }
