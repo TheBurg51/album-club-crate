@@ -7,6 +7,8 @@ Changes to how the Album Club Crate site works. Weekly album updates, correction
 - **Last Week's Verdict** (app/club.js): a card under This Week's Albums with each of last week's albums' club score out of 10, the ⭐/👍/😐/👎 counts, and which album came out on top or split the club (spread ≥ 3 on the 10-point scale). The Sunday group text opens with the same numbers.
 - **Club Takes** (app/club.js): one line (140 characters) per person per album, posted from album notes to a new Takes tab in the sheet (tick Hide to pull one). The sheet's `?club=1` returns them by first name; the site only shows them once you've rated the album.
 - **Where the Crate Listens** (app/map.js, us-map.json): counts per city from the Rotation tab's City column (`?map=1`, geocoded once by Apps Script's Maps service and remembered). Lower-48 Albers map built with d3-geo from us-atlas; nearby cities share one bubble; every city is listed under it. No names.
+- **How far through the 500:** a new stats tile, "60/500 of Rolling Stone's 500 done", next to the total albums heard; the sticker by the title shows the count instead of a percentage.
+- **Where the artist is from:** notes.json entries have a new `o` field ("Compton, California"), shown under the artist on This Week's cards and in album notes. check.cjs now requires it.
 - `?club=1` also returns `avg10`, the average of every rating on the 10-point scale, so the site and the Sunday text pull scores toward the same number.
 
 ## v3.3 · Dec 19, 2026

@@ -87,7 +87,7 @@ if (D) {
   all.forEach(x => {
     const e = notes[k(x)];
     if (!e) return bad(`notes.json has no entry for "${k(x)}"`);
-    ['v', 'p', 'w', 'i'].forEach(f => { if (typeof e[f] !== 'string' || !e[f].trim()) bad(`notes.json "${k(x)}" is missing "${f}"`); });
+    ['v', 'p', 'w', 'i', 'o'].forEach(f => { if (typeof e[f] !== 'string' || !e[f].trim()) bad(`notes.json "${k(x)}" is missing "${f}"`); });
   });
   Object.keys(notes).forEach(key => { if (!seen.has(key)) bad(`notes.json has "${key}", which isn't on the site yet (upcoming albums must not be in public files)`); });
   // saved covers and lengths
