@@ -228,6 +228,10 @@ async function open(b, { setup = '', query = '', route } = {}) {
       // nothing that scrolls with the page may stack above the pinned top bar (z-index 39): the inline backup card once did
       const over = await pg.evaluate(() => [...document.querySelectorAll('main *')].filter(e => { const c = getComputedStyle(e); return c.position !== 'fixed' && +c.zIndex >= 39 && e.offsetParent; }).map(e => e.className || e.tagName).slice(0, 3));
       ok(!over.length, 'nothing in the page scrolls over the top bar', over.join(' | '));
+      // toasts sit near the bottom of the screen (a leftover rule once lifted them to the middle when the backup card showed)
+      const tAt = async () => { await pg.evaluate(() => toast('test')); await pg.waitForTimeout(500); return pg.evaluate(() => Math.round(document.getElementById('toast').getBoundingClientRect().bottom)); };
+      const t1 = await tAt(); await pg.evaluate(() => { const o = document.createElement('div'); o.className = 'bkn'; document.getElementById('bks')?.before(o); }); const t2 = await tAt();
+      ok(t1 === t2, 'toasts stay put when the backup card is showing', `${t1} vs ${t2}`);
       ok(!errors.length, 'verdict/takes/map: no script errors', errors.join(' | '));
       await ctx.close();
     }

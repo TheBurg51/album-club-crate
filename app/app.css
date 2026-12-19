@@ -486,7 +486,7 @@ html,body{overflow-x:clip}
 @media (max-width:640px){#toast.hasrk:not(.rkw){padding-left:98px!important}}
 #toast.hasrk:not(.rkw){padding-left:104px}
 .lcount{font-size:13px;color:var(--mu);font-style:italic;font-family:var(--fs)}
-body:has(.bkn) .toast{bottom:calc(250px + env(safe-area-inset-bottom))!important}
+
 .cred{display:grid;justify-items:center;gap:12px;margin-bottom:18px}.cred p{margin:0}
 .seg{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}.seg .eyebrow{margin-right:2px}
 .seg button{display:inline-flex;align-items:center;gap:6px;font:600 13px var(--fb);letter-spacing:0;padding:6px 12px;border-radius:999px;border:1.5px solid var(--ru);background:var(--sh);color:var(--in);cursor:pointer}
