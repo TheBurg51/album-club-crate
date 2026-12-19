@@ -9,8 +9,13 @@ window.crateShareOn=!!SHEET_URL;
 window.cratePick=SHEET_URL?q=>{let id=store.get("ac.did",null);if(!id||!/^[a-z0-9]{12,32}$/.test(id)){id=(crypto.randomUUID?crypto.randomUUID().replace(/-/g,""):Math.random().toString(36).slice(2)+Date.now().toString(36)).slice(0,20);store.set("ac.did",id)}
  return fetch(SHEET_URL,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain"},body:JSON.stringify({k:"crate-1",id,name:store.get("ac.me",null)||"",pick:q})})}:null;
 // Club rating totals (only albums at least 3 sharing members rated; no names). Kept 30 minutes so it's one request a visit.
-let clubP=null;window.clubData=()=>clubP||(clubP=(async()=>{const c=store.get("ac.club",null);if(c&&Date.now()-c.t<18e5)return c.d;
- if(!SHEET_URL||LITE)return c?c.d:null;try{const d=await(await fetch(SHEET_URL+"?club=1",{cache:"no-store"})).json();if(d&&d.albums){store.set("ac.club",{t:Date.now(),d});return d}}catch(e){}return c?c.d:null})());
+// Club score out of 10: each rating counts ⭐ 10, 👍 8, 😐 5, 👎 1; an album's average is evened out toward the club's
+// average by 3 ratings, so one rave can't top the list. Worked out here from the sheet's counts (c = [⭐,👍,😐,👎]).
+const PTS=[10,8,5,1];function score10(d){const A=Object.values(d.albums);let s=0,n=0;A.forEach(x=>{x.c.forEach((v,i)=>{s+=v*PTS[i];n+=v})});const m=n?s/n:6;
+ A.forEach(x=>{const t=x.c.reduce((a,v,i)=>a+v*PTS[i],0);x.s10=Math.round((t+3*m)/(x.n+3)*10)/10});
+ d.top=Object.keys(d.albums).sort((p,q)=>d.albums[q].s10-d.albums[p].s10||d.albums[q].n-d.albums[p].n||(p<q?-1:1)).slice(0,25);return d}
+let clubP=null;window.clubData=()=>clubP||(clubP=(async()=>{const c=store.get("ac.club",null);if(c&&c.d&&!Object.values(c.d.albums||{}).every(x=>"s10" in x))score10(c.d);if(c&&Date.now()-c.t<18e5)return c.d;
+ if(!SHEET_URL||LITE)return c?c.d:null;try{const d=await(await fetch(SHEET_URL+"?club=1",{cache:"no-store"})).json();if(d&&d.albums){score10(d);store.set("ac.club",{t:Date.now(),d});return d}}catch(e){}return c?c.d:null})());
 // Rotation tab: Nathan adds people to the Show & Tell rotation in the sheet. This only reads that list (nothing is sent),
 // at most every 10 minutes, and keeps it for the next visit; core.js uses it in place of the built-in list.
 safe("rotation from sheet",()=>{if(!SHEET_URL||LITE)return;

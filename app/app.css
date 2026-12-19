@@ -704,3 +704,4 @@ img[src*="img/rocco-"]{filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))!important}
 .ndCl{margin:6px 0 0;font-size:14px}.ndCl b{margin-right:4px}.ndCl small{color:var(--mu);margin-left:4px}
 .tpc,.tpr .ar{color:var(--in);opacity:.82}
 .calb{display:grid;gap:10px;margin:14px 0 6px}.calb .xb{justify-self:stretch;text-align:center}.mycal{margin-left:4px}
+.tps{grid-template-columns:auto auto;align-items:baseline;column-gap:2px}.tps small{font-size:11px;color:var(--in);opacity:.75}.tps i{grid-column:1/-1}

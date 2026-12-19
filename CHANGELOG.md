@@ -4,6 +4,8 @@ Changes to how the Album Club Crate site works. Weekly album updates, correction
 
 ## v3.3 · Dec 19, 2026
 
+- **Club score out of 10:** ⭐ 10, 👍 8, 😐 5, 👎 1, evened out toward the club average by 3 ratings. The site works it out from the sheet's counts (`score10` in sync.js), and the Summary tab's Club favorites uses the same scale.
+
 - **Picks to the sheet:** "Send it to Nathan" in Send my pick posts `{pick:{for,album,artist,note}}`; the Apps Script appends it to a Picks tab (`window.cratePick` in sync.js).
 - **Club totals:** Apps Script `?club=1` returns per-album counts and the adjusted average (albums with 3+ ratings only, no names; cached 10 min); `window.clubData()` keeps it 30 min. Album notes show "The club ⭐ · 👍 · 😐 · 👎"; `app/top.js` draws Club Top Albums (`#s-top`) in Jan–Feb 2027 or with `?top`.
 - **Tests:** organizer view (no Send my pick, Not you? works), every `data-k` matches an album key, `esc()` escapes quotes, club totals in notes, pick posted to the sheet, `?top`, a bonus-only week; axe runs with the Top Albums list showing.
