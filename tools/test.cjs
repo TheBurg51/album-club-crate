@@ -142,6 +142,10 @@ async function open(b, { setup = '', query = '', route } = {}) {
       const who = await pg.evaluate(() => ROT[ROT.length - 1]);
       await pg.selectOption('#mySel', who); await pg.waitForTimeout(200);
       ok(/Your next turn/.test(await pg.innerText('#myt')), `help: picking ${who} shows their next Show & Tell turn`);
+      await pg.click('#myCal'); await pg.waitForTimeout(300);
+      const g = await pg.getAttribute('.calg', 'href');
+      ok(/calendar\.google\.com/.test(g || '') && /dates=\d{8}\/\d{8}/.test(g), 'help: Add to calendar offers a Google Calendar link with the reminder date');
+      await pg.keyboard.press('Escape');
       ok(!errors.length, 'help: no script errors', errors.join(' | '));
       await ctx.close();
     }

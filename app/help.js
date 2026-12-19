@@ -53,13 +53,29 @@ const A_ALL=()=>[...A,...NEXT,...BONUS];
 
 // "Send my pick" names the date so it reads as your own turn, not the one shown above it; the organizer (who gets the picks) never sees it
 const short=d=>sun(d).toLocaleDateString("en-US",{month:"short",day:"numeric"});
+// "Add to calendar": an all-day reminder the Sunday a week before your Show & Tell week, with a 9 AM alert,
+// as an .ics file (Apple Calendar, Outlook) or a Google Calendar link. Only the next turn: the order can change.
+const ymd=d=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`;
+function addCal(t){const wk=sun(t.d),due=new Date(wk-7*DAY),end=new Date(+due+DAY),site=location.origin+location.pathname;
+ const title="Pick your Show & Tell album 🎧",body=`Your Show & Tell week on the Crate starts ${long(t.d)}, ${wk.getFullYear()}. Send your pick this week: an album that isn't on Rolling Stone's 500 and the club hasn't heard. Open the Crate and tap Send my pick: ${site} (If people join the rotation, the date can move, so check the Crate.)`;
+ const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//The Crate//Album Club//EN","CALSCALE:GREGORIAN","BEGIN:VEVENT",`UID:crate-st-${ymd(wk)}-${(me||"me").replace(/[^A-Za-z0-9]/g,"")}@theburg51.github.io`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"")}`,
+  `DTSTART;VALUE=DATE:${ymd(due)}`,`DTEND;VALUE=DATE:${ymd(end)}`,`SUMMARY:${title}`,`DESCRIPTION:${body.replace(/[,;\\]/g,m=>"\\"+m)}`,`URL:${site}`,"TRANSP:TRANSPARENT",
+  "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Pick your Show & Tell album","TRIGGER;RELATED=START:PT9H","END:VALARM","END:VEVENT","END:VCALENDAR"].map(l=>{let o="";while([...l].length>60){const c=[...l];o+=c.slice(0,60).join("")+"\r\n ";l=c.slice(60).join("")}return o+l}).join("\r\n");  // long lines folded, as calendars expect
+ const g="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)+"&dates="+ymd(due)+"/"+ymd(end)+"&details="+encodeURIComponent(body);
+ const {o,close}=sheet("calH",`<h2 id="calH">Add to Your Calendar</h2><p>A reminder on <b>${due.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})}</b>, a week before your Show & Tell week starts on ${long(t.d)}, to send in your pick.</p>
+  <div class="calb"><a class="xb" id="calI" href="#">Apple or Outlook Calendar</a><a class="xb calg" href="${g}" target="_blank" rel="noopener">Google Calendar</a></div>
+  <p class="spt">If people join the rotation later, your date can move. The Crate always has the latest one.</p>`);
+ o.querySelector("#calI").onclick=e=>{e.preventDefault();const u="data:text/calendar;charset=utf-8,"+encodeURIComponent(ics);
+  if(/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>0){location.href=u}else{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="show-and-tell-pick.ics";document.body.append(a);a.click();a.remove()}setTimeout(close,300)};
+ o.querySelector(".calg").onclick=()=>setTimeout(close,300)}
 function drawTurn(){const box=$("myt");if(!box)return;$("mystb")?.remove();Q("#rot li.me").forEach(x=>x.classList.remove("me"));
  if(!me){box.innerHTML=`<label class="myl">Find my turn <select id="mySel"><option value="">Pick your name</option>${ROT.map(p=>`<option>${esc(p)}</option>`).join("")}</select></label>`;
   $("mySel").onchange=e=>{me=e.target.value||null;store.set("ac.me",me);drawTurn()};return}
  const t=turn(me);Q("#rot li").forEach(li=>{if(li.querySelector(".who")?.firstChild?.textContent?.trim()===me)li.classList.add("me")});
  if(!t){box.innerHTML=`<span>${esc(me)}: no turn in the next few years yet.</span> <button type="button" class="wlink" id="myChg">Not you?</button>`}
  else{const n=inDays(t.d),soon=n<=21,done=store.get("ac.mysent",0)===+sun(t.d);
-  box.innerHTML=`<span>Your next turn, ${esc(me)}: <b>${long(t.d)}${sun(t.d).getFullYear()!==today.getFullYear()?", "+sun(t.d).getFullYear():""}</b> (${rel(n)})</span>${soon&&me!==RD.jan?(done?` <span class="mydone">✓ Pick sent</span>`:` <button type="button" class="xb mysend" id="mySend">Send my ${short(t.d)} pick</button>`):""} <button type="button" class="wlink" id="myChg">Not you?</button>`;
+  box.innerHTML=`<span>Your next turn, ${esc(me)}: <b>${long(t.d)}${sun(t.d).getFullYear()!==today.getFullYear()?", "+sun(t.d).getFullYear():""}</b> (${rel(n)})</span>${soon&&me!==RD.jan?(done?` <span class="mydone">✓ Pick sent</span>`:` <button type="button" class="xb mysend" id="mySend">Send my ${short(t.d)} pick</button>`):""} <button type="button" class="wlink mycal" id="myCal">📅 Add to calendar</button> <button type="button" class="wlink" id="myChg">Not you?</button>`;
+  $("myCal").onclick=()=>addCal(t);
   const org=me===RD.jan;if(soon&&!done&&!org)$("mySend").onclick=sendPick;
   // banner near the top, two weeks out, until the pick is sent (Later hides it for three days)
   if(!org&&n<=14&&n>-7&&!done&&Date.now()>store.get("ac.mysnz",0)){const b=el("div");b.className="mystb";b.id="mystb";b.setAttribute("role","status");

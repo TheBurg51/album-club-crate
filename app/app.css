@@ -703,3 +703,4 @@ img[src*="img/rocco-"]{filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))!important}
 .topF{font-size:13px;color:var(--mu);margin:14px 0 0}
 .ndCl{margin:6px 0 0;font-size:14px}.ndCl b{margin-right:4px}.ndCl small{color:var(--mu);margin-left:4px}
 .tpc,.tpr .ar{color:var(--in);opacity:.82}
+.calb{display:grid;gap:10px;margin:14px 0 6px}.calb .xb{justify-self:stretch;text-align:center}.mycal{margin-left:4px}
