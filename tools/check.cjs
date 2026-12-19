@@ -123,3 +123,12 @@ if (fs.existsSync(path.join(root, 'upcoming.json'))) bad('upcoming.json is in th
 
 if (errs.length) { errs.forEach(e => console.error('✗ ' + e)); console.error(`${errs.length} problem${errs.length > 1 ? 's' : ''} found`); process.exit(1); }
 console.log(`OK: ${n} scripts parse, album data checks pass`);
+// not a failure, just a heads-up for the Sunday report: albums on the site with no saved cover (PIN). Those rely on
+// a live Apple lookup, so if Apple doesn't answer for that ID the group sees a blank square.
+if (typeof D !== 'undefined' && D) {
+  const all = [...D.R, ...D.NEXT, ...D.BONUS].map(x => Array.isArray(x) ? { w: x[0], t: x[1], a: x[2], am: x[5] } : x);
+  const miss = all.filter(x => !(x.am && D.PIN[x.am]) && !D.PIN[x.t + '|' + x.a]);
+  const thisWeek = miss.filter(x => x.w === Math.max(...all.map(y => y.w)));
+  if (miss.length) console.log(`Note: ${miss.length} album${miss.length > 1 ? 's have' : ' has'} no saved cover${thisWeek.length ? `, including this week's ${thisWeek.map(x => x.t + ' by ' + x.a).join('; ')}` : ''}. Run node tools/check.cjs --covers to list them.`);
+  if (process.argv.includes('--covers')) miss.forEach(x => console.log(`  no saved cover: Week ${x.w}: ${x.t} by ${x.a}${x.am ? ` (Apple ${x.am})` : ' (no Apple ID)'}`));
+}

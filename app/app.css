@@ -689,3 +689,17 @@ img[src*="img/rocco-"]{filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))!important}
 /* keep the bar's text rock steady: fixed rows, and the section name only cross-fades (no sliding) */
 .chtw{grid-template-rows:auto 13px}.chs{line-height:13px;height:13px}
 .chs.out,.chs.from{transform:none}
+/* Club Top Albums */
+.tops .topS{margin:-4px 0 14px;color:var(--mu)}
+.topL{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tpr{display:grid;grid-template-columns:28px 48px minmax(0,1fr) 72px;gap:10px;align-items:center;padding:8px 6px;border-radius:12px;cursor:pointer}
+.tpr:nth-child(-n+3){background:var(--em)}
+.tpn{font-family:var(--fd);font-weight:700;font-size:22px;text-align:center;font-variant-numeric:tabular-nums}
+.tpr:nth-child(1) .tpn{color:#d49a1f}.tpr:nth-child(2) .tpn{color:#8a8f98}.tpr:nth-child(3) .tpn{color:#b06a35}
+.tpr .cv.sm{width:48px;height:48px}
+.tpa{display:grid;min-width:0}.tpa .tt{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:inherit;text-decoration:none}
+.tpa .ar{color:var(--mu);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tpc{font-size:12.5px;color:var(--mu)}
+.tps{display:grid;gap:4px;justify-items:end}.tps b{font-variant-numeric:tabular-nums}.tps i{display:block;height:6px;border-radius:3px;background:var(--ru);justify-self:stretch;max-width:100%}
+.topF{font-size:13px;color:var(--mu);margin:14px 0 0}
+.ndCl{margin:6px 0 0;font-size:14px}.ndCl b{margin-right:4px}.ndCl small{color:var(--mu);margin-left:4px}
+.tpc,.tpr .ar{color:var(--in);opacity:.82}

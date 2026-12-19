@@ -5,6 +5,12 @@
 // Nothing is sent until someone taps Share, and nothing shows at all while SHEET_URL is empty.
 const SHEET_URL="https://script.google.com/macros/s/AKfycbz6iz2D6WgRlusc8flDTJp3tdHrH1fPowAGRkz8aGy5-wdbUi6FNwLdOthgUAmkmnAo/exec";
 window.crateShareOn=!!SHEET_URL;
+// Show & Tell picks go into the Picks tab of Nathan's sheet (help.js "Send my pick"). Fire and forget: the sheet can't answer.
+window.cratePick=SHEET_URL?q=>{let id=store.get("ac.did",null);if(!id||!/^[a-z0-9]{12,32}$/.test(id)){id=(crypto.randomUUID?crypto.randomUUID().replace(/-/g,""):Math.random().toString(36).slice(2)+Date.now().toString(36)).slice(0,20);store.set("ac.did",id)}
+ return fetch(SHEET_URL,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain"},body:JSON.stringify({k:"crate-1",id,name:store.get("ac.me",null)||"",pick:q})})}:null;
+// Club rating totals (only albums at least 3 sharing members rated; no names). Kept 30 minutes so it's one request a visit.
+let clubP=null;window.clubData=()=>clubP||(clubP=(async()=>{const c=store.get("ac.club",null);if(c&&Date.now()-c.t<18e5)return c.d;
+ if(!SHEET_URL||LITE)return c?c.d:null;try{const d=await(await fetch(SHEET_URL+"?club=1",{cache:"no-store"})).json();if(d&&d.albums){store.set("ac.club",{t:Date.now(),d});return d}}catch(e){}return c?c.d:null})());
 // Rotation tab: Nathan adds people to the Show & Tell rotation in the sheet. This only reads that list (nothing is sent),
 // at most every 10 minutes, and keeps it for the next visit; core.js uses it in place of the built-in list.
 safe("rotation from sheet",()=>{if(!SHEET_URL||LITE)return;

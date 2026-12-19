@@ -31,8 +31,8 @@ function sendPick(){const t=turn(me),when=t?long(t.d):"my Show & Tell";
  const {o,close}=sheet("spH",`<h2 id="spH">Send My Show &amp; Tell Pick</h2><p>For <b>${esc(when)}</b>. It has to be an album that isn’t on Rolling Stone’s 500, and one the club hasn’t heard yet.</p>
  <label class="spf"><span>Album</span><input id="spA" autocomplete="off" autocapitalize="words"></label><label class="spf"><span>Artist</span><input id="spR" autocomplete="off" autocapitalize="words"></label>
  <label class="spf"><span>A line about it <i>(optional)</i></span><input id="spN" autocomplete="off"></label>
- <p class="spw" id="spW" aria-live="polite"></p><a class="xb spgo" id="spGo" href="#">Text it to Nathan</a><button type="button" class="wsec" id="spCp">Copy it instead</button>
- <p class="spt">Opens Messages with your pick written out. Choose Nathan (or the group chat) and send.</p>`);
+ <p class="spw" id="spW" aria-live="polite"></p>${window.cratePick?`<button type="button" class="xb spgo" id="spSh">Send it to Nathan</button><a class="wsec" id="spGo" href="#">Text it instead</a>`:`<a class="xb spgo" id="spGo" href="#">Text it to Nathan</a>`}<button type="button" class="wsec" id="spCp">Copy it instead</button>
+ <p class="spt">${window.cratePick?"Goes straight onto Nathan’s list, so you don’t have to text it. Or text it if you’d rather.":"Opens Messages with your pick written out. Choose Nathan (or the group chat) and send."}</p>`);
  const iA=o.querySelector("#spA"),iR=o.querySelector("#spR"),iN=o.querySelector("#spN"),W=o.querySelector("#spW"),go=o.querySelector("#spGo");let bad=false;
  const body=()=>`Show & Tell pick for ${when}: ${iA.value.trim()} by ${iR.value.trim()}${iN.value.trim()?` — ${iN.value.trim()}`:""}`;
  const check=async()=>{bad=false;W.textContent="";const a=nz(iA.value),r=nz(iR.value);go.setAttribute("aria-disabled",!(a&&r));if(!a)return;
@@ -43,6 +43,8 @@ function sendPick(){const t=turn(me),when=t?long(t.d):"my Show & Tell";
   else if(a&&r)W.textContent="✓ Not on the list. Good to go."};
  let tm=0;[iA,iR].forEach(i=>i.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(check,250)}));go.setAttribute("aria-disabled","true");
  const sent=()=>{t&&store.set("ac.mysent",+sun(t.d));drawTurn();setTimeout(close,400)};
+ const sh=o.querySelector("#spSh");if(sh)sh.onclick=()=>{if(go.getAttribute("aria-disabled")==="true"){if(!bad)W.textContent="Fill in the album and the artist first.";return}
+  window.cratePick({for:when,album:iA.value.trim(),artist:iR.value.trim(),note:iN.value.trim()}).catch(()=>{});W.textContent="Sent ✓ It’s on Nathan’s list.";sh.disabled=true;sent()};
  go.onclick=e=>{if(go.getAttribute("aria-disabled")==="true"){e.preventDefault();if(!bad)W.textContent="Fill in the album and the artist first.";return}go.href="sms:?&body="+encodeURIComponent(body());sent()};
  o.querySelector("#spCp").onclick=()=>{if(!iA.value.trim()||!iR.value.trim()||bad){if(!bad)W.textContent="Fill in the album and the artist first.";return}
   navigator.clipboard?.writeText(body()).then(()=>{W.textContent="Copied ✓ Paste it into a text to Nathan.";t&&store.set("ac.mysent",+sun(t.d));drawTurn()},()=>{W.textContent=body()})};

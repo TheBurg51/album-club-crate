@@ -2,6 +2,13 @@
 
 Changes to how the Album Club Crate site works. Weekly album updates, corrections to past weeks and Show & Tell rotation changes are data, not features, so they aren't listed here. The site's own Release notes show only the two most recent versions in a few short lines each. Older, longer notes are in this file's git history.
 
+## v3.3 · Dec 19, 2026
+
+- **Picks to the sheet:** "Send it to Nathan" in Send my pick posts `{pick:{for,album,artist,note}}`; the Apps Script appends it to a Picks tab (`window.cratePick` in sync.js).
+- **Club totals:** Apps Script `?club=1` returns per-album counts and the adjusted average (albums with 3+ ratings only, no names; cached 10 min); `window.clubData()` keeps it 30 min. Album notes show "The club ⭐ · 👍 · 😐 · 👎"; `app/top.js` draws Club Top Albums (`#s-top`) in Jan–Feb 2027 or with `?top`.
+- **Tests:** organizer view (no Send my pick, Not you? works), every `data-k` matches an album key, `esc()` escapes quotes, club totals in notes, pick posted to the sheet, `?top`, a bonus-only week; axe runs with the Top Albums list showing.
+- **check.cjs:** prints a non-failing note listing albums with no saved cover (`--covers` for the list).
+
 ## v3.2 · Dec 16, 2026
 
 - UX pass: backup reminder (`.bkn`) is a card in Your crate (before `#bks`/`#xfer`) instead of a fixed bar; home-screen bar has a close button (`#a2c`, hides 14 days via `ac.a2x`); milestone confetti waits until its card is on screen; welcome copy covers 😐, Swipe and 🎧, and "My crate" is "Your crate" everywhere; Show & Tell (`.snt`) moved right after This week's albums; non-members see "Have a crate on another phone?" on the backup card; Log week chip wraps under the week on phones ≤400px.

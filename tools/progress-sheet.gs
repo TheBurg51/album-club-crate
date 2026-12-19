@@ -11,6 +11,8 @@ const KEY = 'crate-1';               // the site sends this; anything without it
 const PEOPLE = ['Name', 'Joined', 'Heard', 'Club albums', 'Caught up', 'Still to hear', 'Liked', 'It was fine',
   'Not for me', 'Favorites', 'Last active', 'Using', 'Site week', 'Device'];
 const RATINGS = ['Name', 'Album', 'Artist', 'Rating', 'Score', 'Device'];
+const PICKS = ['Received', 'From', 'For', 'Album', 'Artist', 'Note', 'Device'];
+const MIN_RATINGS = 3;   // the site shows an album's club totals only once this many people have rated it
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -19,6 +21,15 @@ function doPost(e) {
     const d = JSON.parse(e.postData.contents);
     if (d.k !== KEY || !/^[a-z0-9]{12,32}$/.test(String(d.id))) return reply('ignored');
     const ss = SpreadsheetApp.getActive();
+    const txt0 = (v, n) => String(v == null ? '' : v).replace(/[\r\n\t]/g, ' ').replace(/^[=+\-@]/, "'$&").slice(0, n);
+    // a Show & Tell pick from "Send my pick": one row in Picks, nothing else touched
+    if (d.pick) {
+      let K = ss.getSheetByName('Picks');
+      if (!K) { K = ss.insertSheet('Picks'); K.appendRow(PICKS); K.setFrozenRows(1); K.getRange(1, 1, 1, PICKS.length).setFontWeight('bold'); }
+      const q = d.pick;
+      K.appendRow([new Date(), txt0(d.name, 40), txt0(q.for, 40), txt0(q.album, 150), txt0(q.artist, 100), txt0(q.note, 300), d.id]);
+      return reply('ok');
+    }
     setup_(ss);
     const P = ss.getSheetByName('People'), R = ss.getSheetByName('Ratings');
     const row = findRow_(P, PEOPLE.length, d.id);
@@ -60,7 +71,34 @@ function doGet(e) {
     return ContentService.createTextOutput(JSON.stringify({ rot: names.slice(0, 200) }))
       .setMimeType(ContentService.MimeType.JSON);
   }
+  // ?club=1: club-wide rating totals per album, for the album notes and the Top Albums list. Totals only: no names,
+  // no devices, and an album needs MIN_RATINGS ratings before it's included at all.
+  if (e && e.parameter && e.parameter.club) {
+    const cache = CacheService.getScriptCache(), hit = cache.get('club');
+    if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
+    const out = JSON.stringify(club_());
+    try { cache.put('club', out, 600); } catch (err) {}
+    return ContentService.createTextOutput(out).setMimeType(ContentService.MimeType.JSON);
+  }
   return reply('The Crate progress sheet is running.');
+}
+
+// Totals from the Ratings tab. Club score = the album's average pulled toward the club-wide average by 3 ratings,
+// the same formula as the Summary tab, so one rave can't top the list.
+function club_() {
+  const R = SpreadsheetApp.getActive().getSheetByName('Ratings');
+  const n = R ? R.getLastRow() - 1 : 0;
+  const rows = n > 0 ? R.getRange(2, 2, n, 4).getValues() : [];   // Album, Artist, Rating, Score
+  const by = {}; let sum = 0, cnt = 0;
+  rows.forEach(([t, a, , v]) => {
+    v = Number(v); if (!t || ![2, 1, 0, -1].includes(v)) return;
+    const k = t + '|' + a, x = by[k] || (by[k] = { n: 0, sum: 0, c: [0, 0, 0, 0] });
+    x.n++; x.sum += v; x.c[[2, 1, 0, -1].indexOf(v)]++; sum += v; cnt++;
+  });
+  const avg = cnt ? sum / cnt : 0, albums = {};
+  Object.keys(by).forEach(k => { const x = by[k]; if (x.n >= MIN_RATINGS) albums[k] = { n: x.n, c: x.c, s: Math.round((x.sum + 3 * avg) / (x.n + 3) * 100) / 100 }; });
+  const top = Object.keys(albums).sort((p, q) => albums[q].s - albums[p].s || albums[q].n - albums[p].n || (p < q ? -1 : 1)).slice(0, 25);
+  return { albums: albums, top: top, min: MIN_RATINGS, at: new Date().toISOString() };
 }
 
 function reply(s) { return ContentService.createTextOutput(s).setMimeType(ContentService.MimeType.TEXT); }

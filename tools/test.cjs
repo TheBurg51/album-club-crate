@@ -146,13 +146,58 @@ async function open(b, { setup = '', query = '', route } = {}) {
       await ctx.close();
     }
 
+    // 6b. regressions from Dec 2026: the organizer's own view, quotes in names, a bonus-only week, club totals, picks to the sheet
+    {
+      const CLUB = { albums: {}, top: [], min: 3 }; data.A.slice(0, 5).forEach((x, i) => { const k = x.t + '|' + x.a; CLUB.albums[k] = { n: 4, c: [2, 1, 1, 0], s: 1.5 - i / 10 }; CLUB.top.push(k); });
+      let posted = null;
+      const sheetRoute = [/script\.google\.com/, async r => { const u = r.request().url(); if (r.request().method() === 'POST') { posted = r.request().postData(); return r.fulfill({ body: 'ok' }); }
+        if (u.includes('club=1')) return r.fulfill({ body: JSON.stringify(CLUB), contentType: 'application/json' }); if (u.includes('rot=1')) return r.fulfill({ body: '{"rot":[]}', contentType: 'application/json' }); r.fulfill({ body: 'ok' }); }];
+      // organizer: no "Send my pick", and "Not you?" still works
+      let { ctx, pg, errors } = await open(b, { setup: MEMBER + ';localStorage.setItem("ac.me",JSON.stringify(JSON.parse(document.getElementById("rotData").textContent).jan))', route: sheetRoute });
+      ok(!(await pg.$('#mySend')), 'organizer: no Send my pick button for Nathan');
+      await pg.click('#myChg'); await pg.waitForTimeout(200);
+      ok(!!(await pg.$('#mySel')), 'organizer: Not you? brings back the name picker');
+      // every cover slot's key matches an album (quotes in names used to cut keys short)
+      const bad = await pg.evaluate(() => { const K = new Set([...A, ...NEXT, ...BONUS].map(key)); return [...document.querySelectorAll('[data-k]')].map(e => e.dataset.k).filter(k => k && !K.has(k)).slice(0, 3); });
+      ok(!bad.length, 'every cover slot matches an album key', bad.join(' | '));
+      ok(await pg.evaluate(() => esc('Missy "Misdemeanor" Elliott') === 'Missy &quot;Misdemeanor&quot; Elliott'), 'esc() escapes quotes for attributes');
+      // album notes show the club's totals
+      await pg.evaluate(() => openNotes(A[0].t + '|' + A[0].a, document.querySelector('.la a.ttl') || document.body, null)); await pg.waitForTimeout(500);
+      ok(/The club/.test(await pg.evaluate(() => document.getElementById('ndCl').hidden ? '' : document.getElementById('ndCl').textContent)), 'album notes: club totals show once an album has enough ratings');
+      ok(!errors.length, 'organizer view: no script errors', errors.join(' | '));
+      await ctx.close();
+      // a member whose turn is next sends a pick to the sheet
+      ({ ctx, pg, errors } = await open(b, { setup: MEMBER + ';localStorage.setItem("ac.me",JSON.stringify(ROT[NI]))', route: sheetRoute }));
+      if (await pg.$('#mySend')) {
+        await pg.click('#mySend'); await pg.waitForTimeout(300);
+        await pg.fill('#spA', 'Test Album Not On Any List'); await pg.fill('#spR', 'Test Artist'); await pg.waitForTimeout(500);
+        await pg.click('#spSh'); await pg.waitForTimeout(400);
+        const p = posted && JSON.parse(posted);
+        ok(p && p.pick && p.pick.album === 'Test Album Not On Any List' && p.pick.artist === 'Test Artist', 'Send it to Nathan posts the pick to the sheet');
+      } else ok(true, 'pick to sheet: skipped (next turn more than 3 weeks out)');
+      ok(!errors.length, 'pick to sheet: no script errors', errors.join(' | '));
+      await ctx.close();
+      // Club Top Albums with ?top
+      ({ ctx, pg, errors } = await open(b, { setup: MEMBER, query: '?top', route: sheetRoute }));
+      ok(await pg.evaluate(() => !document.getElementById('s-top').hidden && document.querySelectorAll('#topL li').length === 5), 'Club Top Albums: ?top shows the ranked list');
+      ok(!errors.length, 'Club Top Albums: no script errors', errors.join(' | '));
+      await ctx.close();
+      // a week that is only bonus albums (Show & Tell pick not in yet)
+      const bonusOnly = html.replace(/const NEXT=\[[\s\S]*?\]\.map\(row\);/, () => { const w = data.NEXT[0].w; return `const NEXT=[[${w},"Bonus One","Some Artist",2026,-1,"","","Best of 2026"],[${w},"Bonus Two","Other Artist",1963,-1,"","","Christmas bonus"]].map(row);`; });
+      ({ ctx, pg, errors } = await open(b, { setup: MEMBER, route: [/\/index\.html/, r => r.fulfill({ body: bonusOnly, contentType: 'text/html' })] }));
+      ok(await pg.evaluate(() => document.querySelectorAll('.twc').length >= 2), 'bonus-only week: both albums show as this week');
+      ok(!errors.length, 'bonus-only week: no script errors', errors.join(' | '));
+      await ctx.close();
+    }
+
     // 7. accessibility (axe), light and dark
     if (!AXE) console.log('– accessibility check skipped (axe-core not found: npm i -g axe-core)');
     else for (const scheme of ['light', 'dark']) {
       const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, colorScheme: scheme, reducedMotion: 'reduce', serviceWorkers: 'block' });
       const pg = await ctx.newPage();
       await pg.route('https://itunes.apple.com/**', fakeApple);
-      await pg.goto(`http://localhost:${PORT}/index.html`); await pg.evaluate(MEMBER); await pg.reload(); await pg.waitForTimeout(1500);
+      await pg.route(/script\.google\.com/, r => r.request().url().includes('club=1') ? r.fulfill({ body: JSON.stringify({ albums: { [data.A[0].t + '|' + data.A[0].a]: { n: 3, c: [1, 1, 1, 0], s: 1 } }, top: [data.A[0].t + '|' + data.A[0].a], min: 3 }), contentType: 'application/json' }) : r.fulfill({ body: 'ok' }));
+      await pg.goto(`http://localhost:${PORT}/index.html?top`); await pg.evaluate(MEMBER); await pg.reload(); await pg.waitForTimeout(1500);
       await pg.evaluate(() => document.querySelectorAll('details').forEach(d => { d.open = true; })); // check what's folded away too
       await pg.addScriptTag({ content: AXE });
       const v = await pg.evaluate(async () => (await axe.run(document, { resultTypes: ['violations'] })).violations.map(x => `${x.id} (${x.nodes.length})`));
