@@ -51,6 +51,8 @@ Everything is in `index.html`, in the album data block near the bottom (`rotData
 
 A scheduled Claude task runs every Sunday morning. It picks and sends the albums of the week, moves last week's albums into the log, sets this week's albums, and pushes to `main`. GitHub Pages republishes within a few minutes. An album never appears before its week starts.
 
+The picking rules, the message formats and where the plan lives (the Schedule tab of the progress Sheet) are in [CLUB-RULES.md](CLUB-RULES.md), so the update can be done by hand or with any assistant.
+
 ## Handy links
 
 - `?covers`: check every album's cover and where it came from.
