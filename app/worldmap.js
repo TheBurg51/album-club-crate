@@ -44,14 +44,17 @@ const go=async()=>{const [N,P,m]=await Promise.all(["notes.json","places.json","
  $("wmapP").innerHTML=`<summary>Every place (${pts.length})</summary><ul>${pts.map((x,i)=>`<li><button type="button" class="wlink" data-p="${i}"><b>${x.n}</b> ${esc(x.name)}</button></li>`).join("")}</ul>`;
  const D=$("wmapD");let view=-1,cl=[];
  const hint=()=>{D.innerHTML=`<p class="wmc">${view<0?"Tap a continent to zoom in.":"Tap a dot to see its albums."}</p>`};
- // the album list for a dot (or a place picked from Every place)
- // the album list for a dot, a chip or a place from Every place; long ones (53 from the United States) show 12 and a button for the rest
- const show=(name,ps,all)=>{const multi=ps.length>1,seen=new Map();
-  // one row per album: an act with two hometowns in the same list (Madvillain) shows once, with both places
-  ps.forEach(x=>x.al.forEach(a=>{const r=seen.get(a);r?r[1].push(x.name.split(",")[0]):seen.set(a,[a,[x.name.split(",")[0]]])}));
-  const rows=[...seen.values()],k=rows.length,cut=all||rows.length<=15?rows.length:12;
-  D.innerHTML=`<div class="wmd"><h3>${esc(name)} <span>${k} album${k===1?"":"s"}</span></h3><ul>${rows.slice(0,cut).map(([a,x])=>`<li><button type="button" class="wma" data-n="${esc(a.t+"|"+a.a)}"><b>${esc(a.t)}</b> <span>${esc(a.a)}${multi?` · ${esc(x.join(" & "))}`:""}</span></button></li>`).join("")}</ul>${cut<rows.length?`<button type="button" class="wlink wmore">Show all ${rows.length}</button>`:""}</div>`;
-  const mb=D.querySelector(".wmore");if(mb)mb.onclick=()=>{show(name,ps,true);D.querySelectorAll(".wma")[cut]?.focus()}};
+ // the album list for a dot, a chip or a place from Every place. With more than one place it's grouped by city
+ // (biggest first). Long lists (53 from the United States) show 12 albums and a button for the rest.
+ const show=(name,ps,all)=>{const multi=ps.length>1,uniq=new Set(ps.flatMap(x=>x.al)),k=uniq.size;
+  const row=a=>`<li><button type="button" class="wma" data-n="${esc(a.t+"|"+a.a)}"><b>${esc(a.t)}</b> <span>${esc(a.a)}</span></button></li>`;
+  let left=all||k<=15?1e9:12,body="";
+  if(!multi)body=`<ul>${[...uniq].slice(0,left).map(row).join("")}</ul>`;
+  else{const gs=[];ps.forEach(x=>{const city=x.name.split(",")[0];let g=gs.find(g=>g.city===city);if(!g)gs.push(g={city,al:[]});x.al.forEach(a=>g.al.includes(a)||g.al.push(a))});
+   gs.sort((p,q)=>q.al.length-p.al.length||(p.city<q.city?-1:1));
+   body=gs.map(g=>{if(left<=0)return"";const show=g.al.slice(0,left);left-=show.length;return`<section class="wmg"><h4>${esc(g.city)} <span>${g.al.length}</span></h4><ul>${show.map(row).join("")}</ul></section>`}).join("")}
+  D.innerHTML=`<div class="wmd"><h3>${esc(name)} <span>${k} album${k===1?"":"s"}</span></h3>${body}${!all&&k>15?`<button type="button" class="wlink wmore">Show all ${k}</button>`:""}</div>`;
+  const mb=D.querySelector(".wmore");if(mb)mb.onclick=()=>{const n=D.querySelectorAll(".wma").length;show(name,ps,true);D.querySelectorAll(".wma")[n]?.focus()}};
  D.onclick=e=>{const b=e.target.closest(".wma");if(b&&window.openNotes)openNotes(b.dataset.n,b,null)};
  const draw=v=>{view=v;let box=[0,0,m.w,m.h];
   if(v>=0){const bb=CONT[v][2],a=proj(m,bb[0],bb[3]),b=proj(m,bb[2],bb[1]),c=proj(m,bb[0],bb[1]),d=proj(m,bb[2],bb[3]);const x0=Math.min(a[0],c[0]),x1=Math.max(b[0],d[0]),y0=Math.min(a[1],d[1]),y1=Math.max(b[1],c[1]);
