@@ -5,7 +5,8 @@ safe("artist map",()=>{const S=$("s-wmap");if(!S)return;
 const A1=1.340264,A2=-0.081106,A3=0.000893,A4=0.003796,M=Math.sqrt(3)/2,R=Math.PI/180;
 const proj=(m,lng,lat)=>{const l=Math.asin(M*Math.sin(lat*R)),l2=l*l,l6=l2*l2*l2;return[m.k*lng*R*Math.cos(l)/(M*(A1+3*A2*l2+l6*(7*A3+9*A4*l2)))+m.dx,m.dy-m.k*l*(A1+A2*l2+l6*(A3+A4*l2))]};
 const go=async()=>{const [N,P,m]=await Promise.all(["notes.json","places.json","world-map.json"].map(u=>fetch(u).then(r=>r.json())));
- const al=[...A,...NEXT,...BONUS].filter((x,i,a)=>a.findIndex(y=>y.t===x.t&&y.a===x.a)===i);
+ // albums heard so far (this week's join next Sunday), so the count matches "albums heard" in the numbers above
+ const al=A.filter((x,i,a)=>a.findIndex(y=>y.t===x.t&&y.a===x.a)===i);
  const pts=[],byC=new Map();let n=0;
  al.forEach(x=>{const o=N[x.t+"|"+x.a]&&N[x.t+"|"+x.a].o,p=o&&P[o];if(!p)return;n++;byC.set(p.c,(byC.get(p.c)||0)+1);
   p.ll.forEach(ll=>{const q=proj(m,ll[1],ll[0]),f=pts.find(z=>z.o===o);f?f.n++:pts.push({o,n:1,p:q})})});
@@ -14,6 +15,7 @@ const go=async()=>{const [N,P,m]=await Promise.all(["notes.json","places.json","
  const VIEWS=[["World",null],["North America",[-128,22,-62,54]],["Europe",[-11,36,24,61]]];
  const cs=[...byC].sort((p,q)=>q[1]-p[1]);
  $("wmapL").innerHTML=cs.map(([c,k])=>`<li><b>${k}</b> ${esc(c)}</li>`).join("");
+ $("wmapP").innerHTML=`<summary>Every place (${pts.length})</summary><ul>${pts.map(x=>`<li><b>${x.n}</b> ${esc(x.o.replace(/, and /," & "))}</li>`).join("")}</ul>`;
  $("wmapE").textContent=`${n} albums from ${cs.length} countr${cs.length===1?"y":"ies"}`;
  $("wmapT").innerHTML=VIEWS.map(([v],i)=>`<button type="button" aria-pressed="${i?"false":"true"}" data-v="${i}">${v}</button>`).join("");
  const cap=$("wmapC");let cl=[];
@@ -25,8 +27,8 @@ const go=async()=>{const [N,P,m]=await Promise.all(["notes.json","places.json","
   cl=[];pts.forEach(x=>{const g=cl.find(b=>Math.hypot(b.p0[0]-x.p[0],b.p0[1]-x.p[1])<6.5/z);if(g){g.n+=x.n;g.m.push(x)}else cl.push({p0:x.p,p:[...x.p],n:x.n,m:[x]})});
   cl.forEach(c=>{c.r=(5+3.6*Math.sqrt(c.n))/Math.sqrt(z);c.name=c.m[0].o.split(",")[0]+(c.m.length>1?" area":"")});cl.sort((p,q)=>q.r-p.r);
   for(let it=0;it<40;it++){let mv=false;for(let i=0;i<cl.length;i++)for(let j=i+1;j<cl.length;j++){const a=cl[i],b=cl[j],dx=b.p[0]-a.p[0],dy=b.p[1]-a.p[1],d=Math.hypot(dx,dy)||1,need=a.r+b.r+2/z;if(d<need){const k=(need-d)/d;b.p=[b.p[0]+dx*k,b.p[1]+dy*k];mv=true}}if(!mv)break}
-  const f=v=>v.toFixed(2);
-  $("wmapV").innerHTML=`<svg viewBox="${box.map(f).join(" ")}" role="img" aria-label="${esc(`Map (${VIEWS[vi][0]}) of where our albums' artists are from: ${cs.map(([c,k])=>`${c}, ${k}`).join("; ")}.`)}"><path class="mpl" d="${m.land}"/><path class="mpi wmi" d="${m.inner}"/>${cl.map((c,i)=>`<g class="mpb wmb" data-i="${i}"><circle cx="${f(c.p[0])}" cy="${f(c.p[1])}" r="${f(c.r)}"><title>${esc(c.name)}: ${c.n}</title></circle>${c.r*Math.sqrt(z)>=9?`<text x="${f(c.p[0])}" y="${f(c.p[1])}" font-size="${f(c.r*.95+3/Math.sqrt(z))}">${c.n}</text>`:""}</g>`).join("")}</svg>`;
+  const f=v=>v.toFixed(2),hit=14*box[2]/Math.max(200,$("wmapV").clientWidth||340);   // every bubble is at least ~24px to tap
+  $("wmapV").innerHTML=`<svg viewBox="${box.map(f).join(" ")}" role="img" aria-label="${esc(`Map (${VIEWS[vi][0]}) of where our albums' artists are from: ${cs.map(([c,k])=>`${c}, ${k}`).join("; ")}.`)}"><path class="mpl" d="${m.land}"/><path class="mpi wmi" d="${m.inner}"/>${cl.map((c,i)=>`<g class="mpb wmb" data-i="${i}"><circle class="wmh" cx="${f(c.p[0])}" cy="${f(c.p[1])}" r="${f(Math.max(c.r,hit))}"/><circle cx="${f(c.p[0])}" cy="${f(c.p[1])}" r="${f(c.r)}"><title>${esc(c.name)}: ${c.n}</title></circle>${c.r*Math.sqrt(z)>=9?`<text x="${f(c.p[0])}" y="${f(c.p[1])}" font-size="${f(c.r*.95+3/Math.sqrt(z))}">${c.n}</text>`:""}</g>`).join("")}</svg>`;
   cap.textContent="Tap a bubble to see where."};
  draw(0);
  $("wmapT").onclick=e=>{const b=e.target.closest("button");if(!b)return;Q("#wmapT button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));draw(+b.dataset.v)};
