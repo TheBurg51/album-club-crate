@@ -709,3 +709,5 @@ img[src*="img/rocco-"]{filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))!important}
 .ndTk{text-align:left}
 .twO{display:block;font-size:13px;color:var(--mu);margin-top:1px}.twO::before{content:"📍 ";font-size:11px}.ndO{margin:-2px 0 10px;font-size:14px;color:var(--mu)}.ndO::before{content:"📍 ";font-size:12px}
 .ndA:has(+.ndO:not([hidden])){margin-bottom:4px}.ndO{margin:0 0 20px}.twc .ar:has(+.twO){margin-bottom:0}.twO{margin-bottom:4px}
+.wmi{stroke-width:.8}.wmb{cursor:pointer}.wmb.on circle{stroke:var(--in);stroke-width:2.5}.wmc{margin:6px 0 10px;font-size:13.5px;color:var(--mu);min-height:1.3em}
+.wmt{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.wmt button{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;min-height:32px;border-radius:999px;border:1.5px solid var(--ru);background:var(--sh);color:var(--in);cursor:pointer}.wmt button[aria-pressed=true]{background:var(--in);border-color:var(--in);color:var(--pa)}.wmb circle,.wmi{vector-effect:non-scaling-stroke}

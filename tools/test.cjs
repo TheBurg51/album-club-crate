@@ -225,6 +225,9 @@ async function open(b, { setup = '', query = '', route } = {}) {
       await pg.evaluate(() => document.getElementById('nums').scrollIntoView()); await pg.waitForTimeout(1200);
       ok(await pg.evaluate(() => !document.getElementById('s-map').hidden && document.querySelectorAll('#mapV circle').length === 2 && document.querySelectorAll('#mapL li').length === 3), 'map: city bubbles on the map, every city in the list (counts only)');
       ok(!/Noah|George/.test(await pg.innerText('#s-map')), 'map: no names');
+      ok(await pg.evaluate(() => !document.getElementById('s-wmap').hidden && document.querySelectorAll('#wmapV circle').length > 5 && document.querySelectorAll('#wmapL li').length > 2), 'artist map: bubbles on the world map and countries listed');
+      await pg.click('#wmapT button[data-v="1"]'); await pg.waitForTimeout(200); await pg.click('#wmapV .wmb');
+      ok(/album/.test(await pg.innerText('#wmapC')) && (await pg.getAttribute('#wmapT button[data-v="1"]', 'aria-pressed')) === 'true', 'artist map: North America view and tapping a bubble names its places');
       // nothing that scrolls with the page may stack above the pinned top bar (z-index 39): the inline backup card once did
       const over = await pg.evaluate(() => [...document.querySelectorAll('main *')].filter(e => { const c = getComputedStyle(e); return c.position !== 'fixed' && +c.zIndex >= 39 && e.offsetParent; }).map(e => e.className || e.tagName).slice(0, 3));
       ok(!over.length, 'nothing in the page scrolls over the top bar', over.join(' | '));

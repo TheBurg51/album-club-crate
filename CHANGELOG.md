@@ -2,6 +2,10 @@
 
 Changes to how the Album Club Crate site works. Weekly album updates, corrections to past weeks and Show & Tell rotation changes are data, not features, so they aren't listed here. The site's own Release notes show only the two most recent versions in a few short lines each. Older, longer notes are in this file's git history.
 
+## v3.5 · Dec 21, 2026
+
+- **Where the Music Comes From** (app/worldmap.js, world-map.json, places.json): a world map in Stats of where the artists behind every album on the site are from (notes.json `o`), with World / North America / Europe views. Places within about 250 km at world size share a bubble; tapping one names its places. Countries are listed underneath. `places.json` maps each hometown to `{"ll": [[lat, lng], ...], "c": "Country"}` (Madvillain gets two points), and check.cjs fails if a hometown on the site has no entry. Map: Equal Earth projection built with d3-geo from world-atlas 110m, Antarctica left out.
+
 ## v3.4 · Dec 19, 2026
 
 - **Last Week's Verdict** (app/club.js): a card under This Week's Albums with each of last week's albums' club score out of 10, the ⭐/👍/😐/👎 counts, and which album came out on top or split the club (spread ≥ 3 on the 10-point scale). The Sunday group text opens with the same numbers.

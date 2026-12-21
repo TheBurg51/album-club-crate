@@ -82,12 +82,16 @@ if (D) {
     if (nz(r[1]) !== nz(x.t) || nz(r[2]) !== nz(x.a)) bad(`rank #${x.r} is "${r[1]}" by ${r[2]} in list.json, but the site has "${x.t}" by ${x.a}`);
   });
   // notes.json: every album on the site has notes, and nothing else does (an extra entry could be an upcoming album)
-  let notes = {};
+  let notes = {}, places = {};
+  try { places = JSON.parse(rd('places.json')); } catch (e) { bad(`places.json isn't valid JSON: ${e.message}`); }
   try { notes = JSON.parse(rd('notes.json')); } catch (e) { bad(`notes.json isn't valid JSON: ${e.message}`); }
   all.forEach(x => {
     const e = notes[k(x)];
     if (!e) return bad(`notes.json has no entry for "${k(x)}"`);
     ['v', 'p', 'w', 'i', 'o'].forEach(f => { if (typeof e[f] !== 'string' || !e[f].trim()) bad(`notes.json "${k(x)}" is missing "${f}"`); });
+    // every hometown needs a spot for the artist map: places.json { "<o>": { "ll": [[lat, lng], ...], "c": "<country>" } }
+    if (e.o && !(places[e.o] && Array.isArray(places[e.o].ll) && places[e.o].ll.length && places[e.o].ll.every(p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite) && Math.abs(p[0]) <= 90 && Math.abs(p[1]) <= 180) && typeof places[e.o].c === 'string' && places[e.o].c))
+      bad(`places.json needs "${e.o}" (from "${k(x)}") as {"ll": [[latitude, longitude]], "c": "Country"}`);
   });
   Object.keys(notes).forEach(key => { if (!seen.has(key)) bad(`notes.json has "${key}", which isn't on the site yet (upcoming albums must not be in public files)`); });
   // saved covers and lengths
