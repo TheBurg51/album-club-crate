@@ -228,6 +228,10 @@ async function open(b, { setup = '', query = '', route } = {}) {
       ok(await pg.evaluate(() => !document.getElementById('s-wmap').hidden && document.querySelectorAll('#wmapV circle').length > 5 && document.querySelectorAll('#wmapL li').length > 2), 'artist map: bubbles on the world map and countries listed');
       await pg.click('#wmapT button[data-v="1"]'); await pg.waitForTimeout(200); await pg.click('#wmapV .wmb');
       ok(/album/.test(await pg.innerText('#wmapC')) && (await pg.getAttribute('#wmapT button[data-v="1"]', 'aria-pressed')) === 'true', 'artist map: North America view and tapping a bubble names its places');
+      ok(/state and province/i.test(await pg.innerText('#wmapLH')) && /California/.test(await pg.innerText('#wmapL')) && !/United States/.test(await pg.innerText('#wmapL')), 'artist map: North America lists states and provinces');
+      if (await pg.$('#wmapL [data-all]')) { const before = await pg.$$eval('#wmapL li', l => l.length); await pg.click('#wmapL [data-all]'); ok((await pg.$$eval('#wmapL li', l => l.length)) > before, 'artist map: "more" shows the rest of a long list'); }
+      await pg.click('#wmapT button[data-v="2"]'); await pg.waitForTimeout(150);
+      ok(/England/.test(await pg.innerText('#wmapL')), 'artist map: Europe lists England and the other countries');
       // nothing that scrolls with the page may stack above the pinned top bar (z-index 39): the inline backup card once did
       const over = await pg.evaluate(() => [...document.querySelectorAll('main *')].filter(e => { const c = getComputedStyle(e); return c.position !== 'fixed' && +c.zIndex >= 39 && e.offsetParent; }).map(e => e.className || e.tagName).slice(0, 3));
       ok(!over.length, 'nothing in the page scrolls over the top bar', over.join(' | '));
