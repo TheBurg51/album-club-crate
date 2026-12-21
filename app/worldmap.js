@@ -44,9 +44,10 @@ const go=async()=>{const [N,P,m]=await Promise.all(["notes.json","places.json","
  $("wmapP").innerHTML=`<summary>Every place (${pts.length})</summary><ul>${pts.map((x,i)=>`<li><button type="button" class="wlink" data-p="${i}"><b>${x.n}</b> ${esc(x.name)}</button></li>`).join("")}</ul>`;
  const D=$("wmapD");let view=-1,cl=[];
  const hint=()=>{D.innerHTML=`<p class="wmc">${view<0?"Tap a continent to zoom in.":"Tap a dot to see its albums."}</p>`};
- // the album list for a dot, a chip or a place from Every place. With more than one place it's grouped by city
+ // the album list for a dot, a chip or a place from Every place. It's grouped by city whenever the title isn't the city itself
  // (biggest first). Long lists (53 from the United States) show 12 albums and a button for the rest.
- const show=(name,ps,all)=>{const multi=ps.length>1,uniq=new Set(ps.flatMap(x=>x.al)),k=uniq.size;
+ // group by city unless the list is already a single city (a place picked from Every place), so a state with one city still names it
+ const show=(name,ps,all)=>{const multi=ps.length>1||ps[0].name.split(",")[0]!==name.split(",")[0],uniq=new Set(ps.flatMap(x=>x.al)),k=uniq.size;
   const row=a=>`<li><button type="button" class="wma" data-n="${esc(a.t+"|"+a.a)}"><b>${esc(a.t)}</b> <span>${esc(a.a)}</span></button></li>`;
   let left=all||k<=15?1e9:12,body="";
   if(!multi)body=`<ul>${[...uniq].slice(0,left).map(row).join("")}</ul>`;
