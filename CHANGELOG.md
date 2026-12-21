@@ -6,6 +6,8 @@ Changes to how the Album Club Crate site works. Weekly album updates, correction
 
 - **Where the Music Comes From** (app/worldmap.js, world-map.json, places.json): a world map in Stats of where the artists behind every album on the site are from (notes.json `o`), with World / North America / Europe / Australia views; the list under the map follows the view (countries for World, states and provinces for North America and Australia, countries with England and Scotland apart for Europe, top 8 then "+ N more"). places.json entries also carry `"r"`, the state, province or nation for each point. Places within about 250 km at world size share a bubble; tapping one names its places. Countries are listed underneath. `places.json` maps each hometown to `{"ll": [[lat, lng], ...], "c": "Country"}` (Madvillain gets two points), and check.cjs fails if a hometown on the site has no entry. Map: Equal Earth projection built with d3-geo from world-atlas 110m, Antarctica left out.
 
+- **Continents first** (Dec 21, later): the World view shows one bubble per continent (albums counted once each), and tapping one zooms to it. In a continent, tapping a dot lists that place's albums, each opening its notes; "Every place" entries do the same for keyboard and screen-reader users. Views are World plus whichever continents have albums (`CONT` in worldmap.js; countries map to continents in `BYC`, with a rough fallback by coordinates).
+
 ## v3.4 · Dec 19, 2026
 
 - **Last Week's Verdict** (app/club.js): a card under This Week's Albums with each of last week's albums' club score out of 10, the ⭐/👍/😐/👎 counts, and which album came out on top or split the club (spread ≥ 3 on the 10-point scale). The Sunday group text opens with the same numbers.

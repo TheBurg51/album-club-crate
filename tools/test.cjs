@@ -225,13 +225,19 @@ async function open(b, { setup = '', query = '', route } = {}) {
       await pg.evaluate(() => document.getElementById('nums').scrollIntoView()); await pg.waitForTimeout(1200);
       ok(await pg.evaluate(() => !document.getElementById('s-map').hidden && document.querySelectorAll('#mapV circle').length === 2 && document.querySelectorAll('#mapL li').length === 3), 'map: city bubbles on the map, every city in the list (counts only)');
       ok(!/Noah|George/.test(await pg.innerText('#s-map')), 'map: no names');
-      ok(await pg.evaluate(() => !document.getElementById('s-wmap').hidden && document.querySelectorAll('#wmapV circle').length > 5 && document.querySelectorAll('#wmapL li').length > 2), 'artist map: bubbles on the world map and countries listed');
-      await pg.click('#wmapT button[data-v="1"]'); await pg.waitForTimeout(200); await pg.click('#wmapV .wmb');
-      ok(/album/.test(await pg.innerText('#wmapC')) && (await pg.getAttribute('#wmapT button[data-v="1"]', 'aria-pressed')) === 'true', 'artist map: North America view and tapping a bubble names its places');
-      ok(/state and province/i.test(await pg.innerText('#wmapLH')) && /California/.test(await pg.innerText('#wmapL')) && !/United States/.test(await pg.innerText('#wmapL')), 'artist map: North America lists states and provinces');
+      ok(await pg.evaluate(() => !document.getElementById('s-wmap').hidden && document.querySelectorAll('#wmapV .wmb.wmk').length >= 2 && /By country/i.test(document.getElementById('wmapLH').textContent)), 'artist map: World view shows a bubble per continent and countries listed');
+      await pg.evaluate(() => [...document.querySelectorAll('#wmapV .wmk')].find(g => /North America/.test(g.textContent)).dispatchEvent(new MouseEvent('click', { bubbles: true }))); await pg.waitForTimeout(150);
+      ok((await pg.getAttribute('#wmapT button[data-v="0"]', 'aria-pressed')) === 'true' && /state and province/i.test(await pg.innerText('#wmapLH')) && /California/.test(await pg.innerText('#wmapL')), 'artist map: tapping a continent zooms in and lists states and provinces');
+      await pg.evaluate(() => document.querySelector('#wmapV .wmb').dispatchEvent(new MouseEvent('click', { bubbles: true }))); await pg.waitForTimeout(150);
+      const nA = await pg.$$eval('#wmapD .wma', l => l.length);
+      ok(nA > 0, "artist map: tapping a dot lists that place's albums", String(nA));
+      await pg.click('#wmapD .wma'); await pg.waitForTimeout(500);
+      ok(await pg.evaluate(() => document.getElementById('ndlg').open), 'artist map: tapping an album opens its notes'); await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
       if (await pg.$('#wmapL [data-all]')) { const before = await pg.$$eval('#wmapL li', l => l.length); await pg.click('#wmapL [data-all]'); ok((await pg.$$eval('#wmapL li', l => l.length)) > before, 'artist map: "more" shows the rest of a long list'); }
       await pg.click('#wmapT button[data-v="2"]'); await pg.waitForTimeout(150);
       ok(/England/.test(await pg.innerText('#wmapL')), 'artist map: Europe lists England and the other countries');
+      await pg.click('#wmapP summary'); await pg.click('#wmapP [data-p="0"]'); await pg.waitForTimeout(150);
+      ok((await pg.$$eval('#wmapD .wma', l => l.length)) > 0, 'artist map: Every place opens that place\'s albums');
       // nothing that scrolls with the page may stack above the pinned top bar (z-index 39): the inline backup card once did
       const over = await pg.evaluate(() => [...document.querySelectorAll('main *')].filter(e => { const c = getComputedStyle(e); return c.position !== 'fixed' && +c.zIndex >= 39 && e.offsetParent; }).map(e => e.className || e.tagName).slice(0, 3));
       ok(!over.length, 'nothing in the page scrolls over the top bar', over.join(' | '));

@@ -1,48 +1,66 @@
-// Where the Music Comes From: a world map of where the club's albums' artists are from (notes.json "o", placed with
-// places.json, drawn on world-map.json: an Equal Earth projection made with d3-geo from world-atlas). Places close
-// together share a bubble; tap one to see which places it holds. Under the map: countries for the world view, states and
-// provinces for North America and Australia, and countries (England and Scotland on their own) for Europe.
+// Where the Music Comes From: where the artists behind the club's albums are from (notes.json "o", placed with
+// places.json, drawn on world-map.json: an Equal Earth projection made with d3-geo from world-atlas).
+// World view: one bubble per continent, sized by how many albums come from it; tap one to zoom to that continent.
+// Continent views: a dot per place (places close together share one); tap a dot to list its albums, and tap an album
+// to open its notes. The list under the map counts by country (World), state/province (North America, Oceania) or
+// country with England and Scotland apart (Europe). "Every place" lists every hometown as buttons for keyboard users.
 safe("artist map",()=>{const S=$("s-wmap");if(!S)return;
 const A1=1.340264,A2=-0.081106,A3=0.000893,A4=0.003796,M=Math.sqrt(3)/2,R=Math.PI/180;
 const proj=(m,lng,lat)=>{const l=Math.asin(M*Math.sin(lat*R)),l2=l*l,l6=l2*l2*l2;return[m.k*lng*R*Math.cos(l)/(M*(A1+3*A2*l2+l6*(7*A3+9*A4*l2)))+m.dx,m.dy-m.k*l*(A1+A2*l2+l6*(A3+A4*l2))]};
+// continents: name, where its World bubble sits [lng, lat], its zoomed window [west, south, east, north], what the list counts
+const CONT=[["North America",[-100,44],[-128,14,-60,56],"By state and province"],["South America",[-60,-15],[-82,-56,-34,13],"By country"],["Europe",[12,51],[-25,35,30,67],"By country"],
+ ["Africa",[20,4],[-20,-36,52,38],"By country"],["Asia",[95,36],[60,-10,150,56],"By country"],["Oceania",[140,-25],[112,-47,179,-9],"By state"]];
+const BYC={"United States":0,"Canada":0,"Mexico":0,"Jamaica":0,"Cuba":0,"Puerto Rico":0,"Brazil":1,"Argentina":1,"Colombia":1,"Chile":1,"Peru":1,"Venezuela":1,
+ "United Kingdom":2,"Ireland":2,"France":2,"Germany":2,"Iceland":2,"Sweden":2,"Norway":2,"Denmark":2,"Finland":2,"Netherlands":2,"Belgium":2,"Spain":2,"Portugal":2,"Italy":2,"Switzerland":2,"Austria":2,"Poland":2,"Russia":2,
+ "Nigeria":3,"Ghana":3,"South Africa":3,"Mali":3,"Senegal":3,"Ethiopia":3,"Kenya":3,"Egypt":3,"Japan":4,"South Korea":4,"China":4,"India":4,"Australia":5,"New Zealand":5};
+// countries not in the table fall back to a rough guess from where the point is ([lat, lng])
+const contOf=(c,ll)=>{if(c in BYC)return BYC[c];const[la,lo]=ll;return lo<-30?(la>13?0:1):lo>110&&la<0?5:lo>60||(lo>40&&la>12)?4:la<35&&lo>-20&&lo<52?3:2};
 const go=async()=>{const [N,P,m]=await Promise.all(["notes.json","places.json","world-map.json"].map(u=>fetch(u).then(r=>r.json())));
  // albums heard so far (this week's join next Sunday), so the count matches "albums heard" in the numbers above
  const al=A.filter((x,i,a)=>a.findIndex(y=>y.t===x.t&&y.a===x.a)===i);
  const pts=[],hits=[];let n=0;
  al.forEach(x=>{const o=N[x.t+"|"+x.a]&&N[x.t+"|"+x.a].o,p=o&&P[o];if(!p)return;n++;
-  hits.push(p.ll.map((ll,j)=>({c:p.c,r:(p.r&&p.r[j])||p.c})));
-  p.ll.forEach((ll,j)=>{const f=pts.find(z=>z.o===o&&z.j===j);f?f.n++:pts.push({o,j,n:1,p:proj(m,ll[1],ll[0])})})});
+  hits.push(p.ll.map((ll,j)=>({c:p.c,r:(p.r&&p.r[j])||p.c,k:contOf(p.c,ll)})));
+  p.ll.forEach((ll,j)=>{let f=pts.find(z=>z.o===o&&z.j===j);if(!f)pts.push(f={o,j,n:0,al:[],k:contOf(p.c,ll),p:proj(m,ll[1],ll[0])});f.n++;f.al.push(x)})});
  if(!n)return;
- pts.sort((p,q)=>q.n-p.n);
- const EU=new Set(["United Kingdom","Ireland","France","Germany","Iceland","Sweden","Norway","Denmark","Finland","Netherlands","Belgium","Spain","Portugal","Italy","Switzerland","Austria","Poland"]);
- // each view: its map window [west, south, east, north], what the list under it counts, and that list's label
- const VIEWS=[["World",null,h=>h.c,"By country"],["North America",[-128,22,-62,54],h=>/^(United States|Canada)$/.test(h.c)&&h.r,"By state and province"],["Europe",[-25,35,25,67],h=>EU.has(h.c)&&h.r,"By country"],["Australia",[112,-44,155,-10],h=>h.c==="Australia"&&h.r,"By state"]];
- const tally=vi=>{const by=new Map(),key=VIEWS[vi][2];hits.forEach(hs=>new Set(hs.map(key).filter(Boolean)).forEach(k=>by.set(k,(by.get(k)||0)+1)));return[...by].sort((p,q)=>q[1]-p[1]||(p[0]<q[0]?-1:1))};
- const cs=tally(0);
- // long lists (North America has 20+ states) show the top 8 with a button for the rest, so switching views doesn't jump the page
- const list=(vi,all)=>{const t=tally(vi),cut=all||t.length<=10?t.length:8;$("wmapLH").textContent=VIEWS[vi][3];
-  $("wmapL").innerHTML=t.slice(0,cut).map(([c,k])=>`<li><b>${k}</b> ${esc(c)}</li>`).join("")+(cut<t.length?`<li class="wmm"><button type="button" class="wlink" data-all="${vi}">+ ${t.length-cut} more</button></li>`:"")};
- $("wmapL").onclick=e=>{const b=e.target.closest("[data-all]");if(b){list(+b.dataset.all,true);const li=$("wmapL").children[8];if(li){li.tabIndex=-1;li.focus()}}};
- $("wmapP").innerHTML=`<summary>Every place (${pts.length})</summary><ul>${pts.map(x=>`<li><b>${x.n}</b> ${esc(x.o.replace(/, and /," & "))}</li>`).join("")}</ul>`;
- list(0);
+ pts.sort((p,q)=>q.n-p.n||(p.o<q.o?-1:1));
+ const used=CONT.map((c,i)=>i).filter(i=>pts.some(x=>x.k===i));
+ const keyOf=(v,h)=>v<0?h.c:h.k===v&&(v===0||v===5?h.r:v===2?(h.c==="United Kingdom"?h.r:h.c):h.c);
+ const tally=v=>{const by=new Map();hits.forEach(hs=>new Set(hs.map(h=>keyOf(v,h)).filter(Boolean)).forEach(k=>by.set(k,(by.get(k)||0)+1)));return[...by].sort((p,q)=>q[1]-p[1]||(p[0]<q[0]?-1:1))};
+ const cs=tally(-1);
  $("wmapE").textContent=`${n} albums from ${cs.length} countr${cs.length===1?"y":"ies"}`;
- $("wmapT").innerHTML=VIEWS.map(([v],i)=>`<button type="button" aria-pressed="${i?"false":"true"}" data-v="${i}">${v}</button>`).join("");
- const cap=$("wmapC");let cl=[];
- const draw=vi=>{const bb=VIEWS[vi][1];let box=[0,0,m.w,m.h];
-  if(bb){const a=proj(m,bb[0],bb[3]),b=proj(m,bb[2],bb[1]),c=proj(m,bb[0],bb[1]),d=proj(m,bb[2],bb[3]);const x0=Math.min(a[0],c[0]),x1=Math.max(b[0],d[0]),y0=Math.min(a[1],d[1]),y1=Math.max(b[1],c[1]);
+ // long lists (North America has 20+ states) show the top 8 with a button for the rest, so switching views doesn't jump the page
+ const list=(v,all)=>{const t=tally(v),cut=all||t.length<=10?t.length:8;$("wmapLH").textContent=v<0?"By country":CONT[v][3];
+  $("wmapL").innerHTML=t.slice(0,cut).map(([c,k])=>`<li><b>${k}</b> ${esc(c)}</li>`).join("")+(cut<t.length?`<li class="wmm"><button type="button" class="wlink" data-all="${v}">+ ${t.length-cut} more</button></li>`:"")};
+ $("wmapL").onclick=e=>{const b=e.target.closest("[data-all]");if(b){list(+b.dataset.all,true);const li=$("wmapL").children[8];if(li){li.tabIndex=-1;li.focus()}}};
+ $("wmapT").innerHTML=[-1,...used].map(v=>`<button type="button" aria-pressed="${v<0}" data-v="${v}">${v<0?"World":CONT[v][0]}</button>`).join("");
+ $("wmapP").innerHTML=`<summary>Every place (${pts.length})</summary><ul>${pts.map((x,i)=>`<li><button type="button" class="wlink" data-p="${i}"><b>${x.n}</b> ${esc(x.o.replace(/, and /," & "))}</button></li>`).join("")}</ul>`;
+ const D=$("wmapD");let view=-1,cl=[];
+ const hint=()=>{D.innerHTML=`<p class="wmc">${view<0?"Tap a continent to zoom in.":"Tap a dot to see its albums."}</p>`};
+ // the album list for a dot (or a place picked from Every place)
+ const show=(name,ps)=>{const k=ps.reduce((a,x)=>a+x.n,0),multi=ps.length>1;
+  D.innerHTML=`<div class="wmd"><h3>${esc(name)} <span>${k} album${k===1?"":"s"}</span></h3><ul>${ps.flatMap(x=>x.al.map(a=>`<li><button type="button" class="wma" data-n="${esc(a.t+"|"+a.a)}"><b>${esc(a.t)}</b> <span>${esc(a.a)}${multi?` · ${esc(x.o.split(",")[0])}`:""}</span></button></li>`)).join("")}</ul></div>`};
+ D.onclick=e=>{const b=e.target.closest(".wma");if(b&&window.openNotes)openNotes(b.dataset.n,b,null)};
+ const draw=v=>{view=v;let box=[0,0,m.w,m.h];
+  if(v>=0){const bb=CONT[v][2],a=proj(m,bb[0],bb[3]),b=proj(m,bb[2],bb[1]),c=proj(m,bb[0],bb[1]),d=proj(m,bb[2],bb[3]);const x0=Math.min(a[0],c[0]),x1=Math.max(b[0],d[0]),y0=Math.min(a[1],d[1]),y1=Math.max(b[1],c[1]);
    let w=x1-x0,h=y1-y0;const ar=m.w/m.h;if(w/h<ar){const nw=h*ar;box=[x0-(nw-w)/2,y0,nw,h]}else{const nh=w/ar;box=[x0,y0-(nh-h)/2,w,nh]}}
-  const z=m.w/box[2];
-  // places within ~250 km (at world size; closer when zoomed in) share a bubble, named after the biggest one
-  cl=[];pts.forEach(x=>{const g=cl.find(b=>Math.hypot(b.p0[0]-x.p[0],b.p0[1]-x.p[1])<6.5/z);if(g){g.n+=x.n;g.m.push(x)}else cl.push({p0:x.p,p:[...x.p],n:x.n,m:[x]})});
-  cl.forEach(c=>{c.r=(5+3.6*Math.sqrt(c.n))/Math.sqrt(z);c.name=c.m[0].o.split(",")[0]+(c.m.length>1?" area":"")});cl.sort((p,q)=>q.r-p.r);
-  for(let it=0;it<40;it++){let mv=false;for(let i=0;i<cl.length;i++)for(let j=i+1;j<cl.length;j++){const a=cl[i],b=cl[j],dx=b.p[0]-a.p[0],dy=b.p[1]-a.p[1],d=Math.hypot(dx,dy)||1,need=a.r+b.r+2/z;if(d<need){const k=(need-d)/d;b.p=[b.p[0]+dx*k,b.p[1]+dy*k];mv=true}}if(!mv)break}
-  const f=v=>v.toFixed(2),hit=14*box[2]/Math.max(200,$("wmapV").clientWidth||340);   // every bubble is at least ~24px to tap
-  $("wmapV").innerHTML=`<svg viewBox="${box.map(f).join(" ")}" role="img" aria-label="${esc(`Map (${VIEWS[vi][0]}) of where our albums' artists are from: ${cs.map(([c,k])=>`${c}, ${k}`).join("; ")}.`)}"><path class="mpl" d="${m.land}"/><path class="mpi wmi" d="${m.inner}"/>${cl.map((c,i)=>`<g class="mpb wmb" data-i="${i}"><circle class="wmh" cx="${f(c.p[0])}" cy="${f(c.p[1])}" r="${f(Math.max(c.r,hit))}"/><circle cx="${f(c.p[0])}" cy="${f(c.p[1])}" r="${f(c.r)}"><title>${esc(c.name)}: ${c.n}</title></circle>${c.r*Math.sqrt(z)>=9?`<text x="${f(c.p[0])}" y="${f(c.p[1])}" font-size="${f(c.r*.95+3/Math.sqrt(z))}">${c.n}</text>`:""}</g>`).join("")}</svg>`;
-  cap.textContent="Tap a bubble to see where."};
- draw(0);
- $("wmapT").onclick=e=>{const b=e.target.closest("button");if(!b)return;Q("#wmapT button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));draw(+b.dataset.v);list(+b.dataset.v)};
- $("wmapV").onclick=e=>{const g=e.target.closest(".wmb");if(!g)return;const c=cl[+g.dataset.i];Q("#wmapV .wmb.on").forEach(x=>x.classList.remove("on"));g.classList.add("on");
-  const ms=c.m.map(x=>`${x.o.replace(/, and /," & ")}${c.m.length>1?` (${x.n})`:""}`);cap.textContent=`${c.n} album${c.n===1?"":"s"}: ${ms.slice(0,5).join(" · ")}${ms.length>5?` · and ${ms.length-5} more`:""}`};
+  const z=m.w/box[2],f=x=>x.toFixed(2),hit=14*box[2]/Math.max(200,$("wmapV").clientWidth||340);   // every bubble is at least ~24px to tap
+  // count albums, not places, so an act with two hometowns on one continent (Madvillain) counts once
+  if(v<0){cl=used.map(i=>{const k=hits.filter(hs=>hs.some(h=>h.k===i)).length;return{cont:i,name:CONT[i][0],n:k,p:proj(m,...CONT[i][1]),r:13+7.5*Math.sqrt(k)}})}
+  else{// places within ~250 km at world size (closer when zoomed in) share a dot, named after the biggest one
+   cl=[];pts.filter(x=>x.k===v).forEach(x=>{const g=cl.find(b=>Math.hypot(b.p0[0]-x.p[0],b.p0[1]-x.p[1])<6.5/z);if(g){g.n+=x.n;g.m.push(x)}else cl.push({p0:x.p,p:[...x.p],n:x.n,m:[x]})});
+   cl.forEach(c=>{c.r=(5+3.6*Math.sqrt(c.n))/Math.sqrt(z);c.name=c.m[0].o.split(",")[0]+(c.m.length>1?" area":"")});cl.sort((p,q)=>q.r-p.r);
+   for(let it=0;it<40;it++){let mv=false;for(let i=0;i<cl.length;i++)for(let j=i+1;j<cl.length;j++){const a=cl[i],b=cl[j],dx=b.p[0]-a.p[0],dy=b.p[1]-a.p[1],d=Math.hypot(dx,dy)||1,need=a.r+b.r+2/z;if(d<need){const k=(need-d)/d;b.p=[b.p[0]+dx*k,b.p[1]+dy*k];mv=true}}if(!mv)break}}
+  const lbl=v<0?`World map with ${cl.map(c=>`${c.name}, ${c.n}`).join("; ")} albums`:`Map of ${CONT[v][0]}: ${tally(v).map(([c,k])=>`${c}, ${k}`).join("; ")}`;
+  $("wmapV").innerHTML=`<svg viewBox="${box.map(f).join(" ")}" role="img" aria-label="${esc(lbl+".")}"><path class="mpl" d="${m.land}"/><path class="mpi wmi" d="${m.inner}"/>${cl.map((c,i)=>`<g class="mpb wmb${v<0?" wmk":""}" data-i="${i}"><circle class="wmh" cx="${f(c.p[0])}" cy="${f(c.p[1])}" r="${f(Math.max(c.r,hit))}"/><circle cx="${f(c.p[0])}" cy="${f(c.p[1])}" r="${f(c.r)}"><title>${esc(c.name)}: ${c.n}</title></circle>${c.r*Math.sqrt(z)>=9?`<text x="${f(c.p[0])}" y="${f(c.p[1])}" font-size="${f(c.r*.95+3/Math.sqrt(z))}">${c.n}</text>`:""}${v<0?`<text class="wmn" x="${f(c.p[0])}" y="${f(c.p[1]+c.r+3)}" font-size="${f(hit*.95)}">${esc(c.name)}</text>`:""}</g>`).join("")}</svg>`;
+  Q("#wmapT button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.v===v)));list(v);hint()};
+ draw(-1);
+ $("wmapT").onclick=e=>{const b=e.target.closest("button");if(b)draw(+b.dataset.v)};
+ $("wmapV").onclick=e=>{const g=e.target.closest(".wmb");if(!g)return;const c=cl[+g.dataset.i];
+  if(view<0){draw(c.cont);return}
+  Q("#wmapV .wmb.on").forEach(x=>x.classList.remove("on"));g.classList.add("on");show(c.name,c.m)};
+ $("wmapP").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;const x=pts[+b.dataset.p];if(view!==x.k)draw(x.k);
+  const i=cl.findIndex(c=>c.m.includes(x));Q("#wmapV .wmb").forEach((g,j)=>g.classList.toggle("on",j===i));show(x.o.replace(/, and /," & "),[x]);D.querySelector(".wma")?.focus()};
  S.hidden=false};
 const near=$("nums")||document.body,io=window.IntersectionObserver?new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go().catch(()=>{})}},{rootMargin:"900px"}):null;
 io?io.observe(near):go().catch(()=>{})});
