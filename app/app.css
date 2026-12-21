@@ -720,4 +720,7 @@ img[src*="img/rocco-"]{filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))!important}
 .wmp ul .wlink{text-decoration:none;font-size:13.5px;text-align:left}.wmp ul .wlink:hover{text-decoration:underline}
 .mapL.wmL li:not(.wmm){padding:0;border:0;background:none}.wmL button[data-key]{font:inherit;font-size:13px;padding:4px 10px;min-height:30px;border-radius:999px;border:1px solid var(--ru);background:var(--pa);color:var(--in);cursor:pointer}.wmL button[data-key]:hover{border-color:var(--in)}.wmL button[data-key][aria-pressed=true]{background:var(--in);border-color:var(--in);color:var(--pa)}.wmL button[data-key]:focus-visible{outline:2px solid var(--co);outline-offset:2px}
 .wmd .wmore{margin:8px 6px 2px;font-size:13.5px;min-height:30px}
-.wmg+.wmg{margin-top:8px}.wmg h4{margin:6px 6px 2px;font-family:var(--fb);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--in)}.wmg h4 span{font-weight:600;opacity:.75;margin-left:2px}
+/* city groups: a quiet accent-colored label with a rule, then the albums indented on a line, so places never read like albums */
+.wmg{margin-top:12px}.wmg h4{display:flex;align-items:center;gap:8px;margin:0 0 4px 2px;font-family:var(--fb);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:color-mix(in srgb,var(--cot) 80%,var(--in))}
+.wmg h4::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--co);flex:none}.wmg h4::after{content:"";flex:1;height:1px;background:var(--ru)}.wmg h4 span{font-weight:600;letter-spacing:0;color:inherit}
+.wmg ul{margin-left:5px!important;padding-left:10px!important;border-left:2px solid var(--ru)}.wmg .wma{padding:5px 6px;min-height:32px}
