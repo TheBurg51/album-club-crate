@@ -233,6 +233,8 @@ async function open(b, { setup = '', query = '', route } = {}) {
       ok(nA > 0, "artist map: tapping a dot lists that place's albums", String(nA));
       await pg.click('#wmapD .wma'); await pg.waitForTimeout(500);
       ok(await pg.evaluate(() => document.getElementById('ndlg').open), 'artist map: tapping an album opens its notes'); await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
+      await pg.click('#wmapL [data-key="California"]'); await pg.waitForTimeout(150);
+      ok(/California/.test(await pg.innerText('#wmapD h3')) && (await pg.$$eval('#wmapD .wma', l => l.length)) > 1 && (await pg.getAttribute('#wmapL [data-key="California"]', 'aria-pressed')) === 'true', 'artist map: tapping a state chip lists its albums');
       if (await pg.$('#wmapL [data-all]')) { const before = await pg.$$eval('#wmapL li', l => l.length); await pg.click('#wmapL [data-all]'); ok((await pg.$$eval('#wmapL li', l => l.length)) > before, 'artist map: "more" shows the rest of a long list'); }
       await pg.click('#wmapT button[data-v="2"]'); await pg.waitForTimeout(150);
       ok(/England/.test(await pg.innerText('#wmapL')), 'artist map: Europe lists England and the other countries');

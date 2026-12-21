@@ -2,7 +2,7 @@
 // places.json, drawn on world-map.json: an Equal Earth projection made with d3-geo from world-atlas).
 // World view: one bubble per continent, sized by how many albums come from it; tap one to zoom to that continent.
 // Continent views: a dot per state/province or country; tap a dot to list its albums, and tap an album
-// to open its notes. The list under the map counts by country (World), state/province (North America, Oceania) or
+// to open its notes. Tapping a chip in the list under the map does the same. The list counts by country (World), state/province (North America, Oceania) or
 // country with England and Scotland apart (Europe). "Every place" lists every hometown as buttons for keyboard users.
 safe("artist map",()=>{const S=$("s-wmap");if(!S)return;
 const A1=1.340264,A2=-0.081106,A3=0.000893,A4=0.003796,M=Math.sqrt(3)/2,R=Math.PI/180;
@@ -33,15 +33,25 @@ const go=async()=>{const [N,P,m]=await Promise.all(["notes.json","places.json","
  $("wmapE").textContent=`${n} albums from ${cs.length} countr${cs.length===1?"y":"ies"}`;
  // long lists (North America has 20+ states) show the top 8 with a button for the rest, so switching views doesn't jump the page
  const list=(v,all)=>{const t=tally(v),cut=all||t.length<=10?t.length:8;$("wmapLH").textContent=v<0?"By country":CONT[v][3];
-  $("wmapL").innerHTML=t.slice(0,cut).map(([c,k])=>`<li><b>${k}</b> ${esc(c)}</li>`).join("")+(cut<t.length?`<li class="wmm"><button type="button" class="wlink" data-all="${v}">+ ${t.length-cut} more</button></li>`:"")};
- $("wmapL").onclick=e=>{const b=e.target.closest("[data-all]");if(b){list(+b.dataset.all,true);const li=$("wmapL").children[8];if(li){li.tabIndex=-1;li.focus()}}};
+  $("wmapL").innerHTML=t.slice(0,cut).map(([c,k])=>`<li><button type="button" aria-pressed="false" data-key="${esc(c)}"><b>${k}</b> ${esc(c)}</button></li>`).join("")+(cut<t.length?`<li class="wmm"><button type="button" class="wlink" data-all="${v}">+ ${t.length-cut} more</button></li>`:"")};
+ $("wmapL").onclick=e=>{const b=e.target.closest("[data-all]");if(b){list(+b.dataset.all,true);$("wmapL").children[8]?.querySelector("button")?.focus();return}
+  // a chip shows the same album list as tapping its dot (on the World view: every album from that country)
+  const c=e.target.closest("[data-key]");if(!c)return;const key=c.dataset.key,ms=pts.filter(x=>keyOf(view,x)===key);if(!ms.length)return;
+  Q("#wmapL [data-key]").forEach(x=>x.setAttribute("aria-pressed",String(x===c)));
+  Q("#wmapV .wmb").forEach((g,j)=>g.classList.toggle("on",view>=0&&cl[j]&&cl[j].name===key));
+  show(key,ms);$("wmapD").scrollIntoView({block:"nearest",behavior:"smooth"})};
  $("wmapT").innerHTML=[-1,...used].map(v=>`<button type="button" aria-pressed="${v<0}" data-v="${v}">${v<0?"World":CONT[v][0]}</button>`).join("");
  $("wmapP").innerHTML=`<summary>Every place (${pts.length})</summary><ul>${pts.map((x,i)=>`<li><button type="button" class="wlink" data-p="${i}"><b>${x.n}</b> ${esc(x.name)}</button></li>`).join("")}</ul>`;
  const D=$("wmapD");let view=-1,cl=[];
  const hint=()=>{D.innerHTML=`<p class="wmc">${view<0?"Tap a continent to zoom in.":"Tap a dot to see its albums."}</p>`};
  // the album list for a dot (or a place picked from Every place)
- const show=(name,ps)=>{const k=ps.reduce((a,x)=>a+x.n,0),multi=ps.length>1;
-  D.innerHTML=`<div class="wmd"><h3>${esc(name)} <span>${k} album${k===1?"":"s"}</span></h3><ul>${ps.flatMap(x=>x.al.map(a=>`<li><button type="button" class="wma" data-n="${esc(a.t+"|"+a.a)}"><b>${esc(a.t)}</b> <span>${esc(a.a)}${multi?` · ${esc(x.name.split(",")[0])}`:""}</span></button></li>`)).join("")}</ul></div>`};
+ // the album list for a dot, a chip or a place from Every place; long ones (53 from the United States) show 12 and a button for the rest
+ const show=(name,ps,all)=>{const multi=ps.length>1,seen=new Map();
+  // one row per album: an act with two hometowns in the same list (Madvillain) shows once, with both places
+  ps.forEach(x=>x.al.forEach(a=>{const r=seen.get(a);r?r[1].push(x.name.split(",")[0]):seen.set(a,[a,[x.name.split(",")[0]]])}));
+  const rows=[...seen.values()],k=rows.length,cut=all||rows.length<=15?rows.length:12;
+  D.innerHTML=`<div class="wmd"><h3>${esc(name)} <span>${k} album${k===1?"":"s"}</span></h3><ul>${rows.slice(0,cut).map(([a,x])=>`<li><button type="button" class="wma" data-n="${esc(a.t+"|"+a.a)}"><b>${esc(a.t)}</b> <span>${esc(a.a)}${multi?` · ${esc(x.join(" & "))}`:""}</span></button></li>`).join("")}</ul>${cut<rows.length?`<button type="button" class="wlink wmore">Show all ${rows.length}</button>`:""}</div>`;
+  const mb=D.querySelector(".wmore");if(mb)mb.onclick=()=>{show(name,ps,true);D.querySelectorAll(".wma")[cut]?.focus()}};
  D.onclick=e=>{const b=e.target.closest(".wma");if(b&&window.openNotes)openNotes(b.dataset.n,b,null)};
  const draw=v=>{view=v;let box=[0,0,m.w,m.h];
   if(v>=0){const bb=CONT[v][2],a=proj(m,bb[0],bb[3]),b=proj(m,bb[2],bb[1]),c=proj(m,bb[0],bb[1]),d=proj(m,bb[2],bb[3]);const x0=Math.min(a[0],c[0]),x1=Math.max(b[0],d[0]),y0=Math.min(a[1],d[1]),y1=Math.max(b[1],c[1]);
@@ -61,7 +71,7 @@ const go=async()=>{const [N,P,m]=await Promise.all(["notes.json","places.json","
  $("wmapT").onclick=e=>{const b=e.target.closest("button");if(b)draw(+b.dataset.v)};
  $("wmapV").onclick=e=>{const g=e.target.closest(".wmb");if(!g)return;const c=cl[+g.dataset.i];
   if(view<0){draw(c.cont);return}
-  Q("#wmapV .wmb.on").forEach(x=>x.classList.remove("on"));g.classList.add("on");show(c.name,c.m)};
+  Q("#wmapV .wmb.on").forEach(x=>x.classList.remove("on"));g.classList.add("on");Q("#wmapL [data-key]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.key===c.name)));show(c.name,c.m)};
  $("wmapP").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;const x=pts[+b.dataset.p];if(view!==x.k)draw(x.k);
   const i=cl.findIndex(c=>c.m.includes(x));Q("#wmapV .wmb").forEach((g,j)=>g.classList.toggle("on",j===i));show(x.name,[x]);D.querySelector(".wma")?.focus()};
  S.hidden=false};
