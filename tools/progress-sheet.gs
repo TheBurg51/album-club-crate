@@ -36,7 +36,7 @@ function doPost(e) {
       let T = ss.getSheetByName('Takes');
       if (!T) {
         T = ss.insertSheet('Takes'); T.appendRow(TAKES); T.setFrozenRows(1); T.getRange(1, 1, 1, TAKES.length).setFontWeight('bold');
-        T.getRange('F2:F').insertCheckboxes();
+        // no checkboxes down the whole column: Sheets counts them as content, so new takes would land below row 1000
       }
       const q = d.take, album = txt0(q.album, 150), artist = txt0(q.artist, 100), say = txt0(q.text, 140).trim();
       const n = T.getLastRow() - 1, rows = n > 0 ? T.getRange(2, 1, n, TAKES.length).getValues() : [];
