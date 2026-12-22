@@ -4,7 +4,7 @@ Changes to how the Album Club Crate site works. Weekly album updates, correction
 
 ## Year-end survey card · Dec 22, 2026
 
-- app/survey.js: a "How's Album Club Going?" card at the top of This Week's Albums linking to Nathan's Google Forms survey (https://forms.gle/UHx9Pi6KZWyDKNz58), shown Dec 27, 2026 – Jan 10, 2027 (or any time with `?survey`). "Not now" hides it for good on that phone; after someone opens the survey it thanks them once, then stays hidden. Dates and link are constants at the top of the file.
+- app/survey.js: a "How's Album Club Going?" card at the top of This Week's Albums linking to Nathan's Google Forms survey (https://forms.gle/UHx9Pi6KZWyDKNz58), shown Dec 27, 2026 – Jan 10, 2027 (or any time with `?survey`). "Not now" hides it for good on that phone; after someone opens the survey it thanks them once, then stays hidden. Dates and link are constants at the top of the file. (Its class is `.svy`; `.svc` is the "Listen on" card.)
 
 ## v3.5 · Dec 21, 2026
 
