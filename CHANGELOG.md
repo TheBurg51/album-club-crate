@@ -2,6 +2,10 @@
 
 Changes to how the Album Club Crate site works. Weekly album updates, corrections to past weeks and Show & Tell rotation changes are data, not features, so they aren't listed here. The site's own Release notes show only the two most recent versions in a few short lines each. Older, longer notes are in this file's git history.
 
+## Year-end survey card · Dec 22, 2026
+
+- app/survey.js: a "How's Album Club Going?" card at the top of This Week's Albums linking to Nathan's Google Forms survey (https://forms.gle/UHx9Pi6KZWyDKNz58), shown Dec 27, 2026 – Jan 10, 2027 (or any time with `?survey`). "Not now" hides it for good on that phone; after someone opens the survey it thanks them once, then stays hidden. Dates and link are constants at the top of the file.
+
 ## v3.5 · Dec 21, 2026
 
 - **Where the Music Comes From** (app/worldmap.js, world-map.json, places.json): a world map in Stats of where the artists behind every album on the site are from (notes.json `o`), with World / North America / Europe / Australia views; the list under the map follows the view (countries for World, states and provinces for North America and Australia, countries with England and Scotland apart for Europe, top 8 then "+ N more"). places.json entries also carry `"r"`, the state, province or nation for each point. Places within about 250 km at world size share a bubble; tapping one names its places. Countries are listed underneath. `places.json` maps each hometown to `{"ll": [[lat, lng], ...], "c": "Country"}` (Madvillain gets two points), and check.cjs fails if a hometown on the site has no entry. Map: Equal Earth projection built with d3-geo from world-atlas 110m, Antarctica left out.

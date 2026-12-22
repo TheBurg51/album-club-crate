@@ -251,6 +251,16 @@ async function open(b, { setup = '', query = '', route } = {}) {
       await ctx.close();
     }
 
+    // 6e. year-end survey card: shows with ?survey, opens the form in a new tab, "Not now" hides it for good
+    {
+      const { ctx, pg, errors } = await open(b, { setup: MEMBER, query: '?survey' });
+      ok(await pg.evaluate(() => { const a = document.getElementById('svGo'); return !!a && a.target === '_blank' && /forms\.gle/.test(a.href) && !!document.querySelector('#s-week .svc'); }), 'survey: card shows at the top of This Week with the form link');
+      await pg.click('#svNo'); await pg.waitForTimeout(200);
+      ok(!(await pg.$('.svc')) && (await pg.evaluate(() => JSON.parse(localStorage.getItem('ac.sv2026')))) === 'hide', 'survey: "Not now" hides it and remembers');
+      ok(!errors.length, 'survey: no script errors', errors.join(' | '));
+      await ctx.close();
+    }
+
     // 7. accessibility (axe), light and dark
     if (!AXE) console.log('– accessibility check skipped (axe-core not found: npm i -g axe-core)');
     else for (const scheme of ['light', 'dark']) {
