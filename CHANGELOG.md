@@ -2,6 +2,10 @@
 
 Changes to how the Album Club Crate site works. Weekly album updates, corrections to past weeks and Show & Tell rotation changes are data, not features, so they aren't listed here. The site's own Release notes show only the two most recent versions in a few short lines each. Older, longer notes are in this file's git history.
 
+## v3.6 · Dec 23, 2026
+
+- **Album vs artist:** every artist name gets a lighter "by " in front (CSS `::before` on `.ar`, `#ndA`, `.llist .a`, `.rct span`, `.wma span`), so search, sharing and the notes observer still see the bare name. This Week's card artist dropped to weight 500 so the serif title leads. Also fixed take names in album notes falling just under contrast on the tan card.
+
 ## Year-end survey card · Dec 22, 2026
 
 - app/survey.js: a "How's Album Club Going?" card at the top of This Week's Albums linking to Nathan's Google Forms survey (https://forms.gle/UHx9Pi6KZWyDKNz58), shown Dec 27, 2026 – Jan 10, 2027 (or any time with `?survey`). "Not now" hides it for good on that phone; after someone opens the survey it thanks them once, then stays hidden. Dates and link are constants at the top of the file. (Its class is `.svy`; `.svc` is the "Listen on" card.)
