@@ -261,6 +261,30 @@ async function open(b, { setup = '', query = '', route } = {}) {
       await ctx.close();
     }
 
+    // 6b. someone joining now: "Start with this week", the Back Catalog stays folded, the starter pack shows, and nothing nags about catching up
+    {
+      const NW = data.NEXT[0].w;
+      const { ctx, pg, errors } = await open(b, { route: [/script\.google\.com/, r => r.fulfill({ body: JSON.stringify(FAKECLUB), contentType: 'application/json' })] });
+      await pg.waitForSelector('.wel [data-go="now"]', { timeout: 5000 });
+      ok(/No catching up needed/.test(await pg.locator('.wel').innerText()), 'new member: welcome says no catching up is needed');
+      if (AXE) { await pg.addScriptTag({ content: AXE }); const v = await pg.evaluate(async () => (await axe.run(document.querySelector('.wel'), { resultTypes: ['violations'] })).violations.map(x => x.id + ' ' + x.nodes.map(n => n.target + ':' + n.failureSummary.slice(-90)).join(';'))); ok(!v.length, 'new member: welcome card has no axe violations', v.join(', ')); }
+      await pg.click('.wel [data-go="now"]'); await pg.waitForTimeout(1500);
+      const s = await pg.evaluate(() => ({ join: store.get('ac.join'), fresh: store.get('ac.fresh'), shut: $('catchWrap').classList.contains('bcShut'), btn: !$('bcOpen').hidden, cu: $('cuH').textContent, sum: $('mineSum').textContent, missed: document.querySelectorAll('.missed').length, starter: $('s-new') && !$('s-new').hidden ? document.querySelectorAll('#s-new .tpr').length : 0, len: document.querySelectorAll('#tw .len').length }));
+      ok(s.join === NW && s.fresh === true, 'new member: "Start with this week" sets this week as the join week', JSON.stringify([s.join, s.fresh]));
+      ok(s.shut && s.btn && /Optional/.test(s.cu), 'new member: Back Catalog is folded away and marked optional', JSON.stringify(s));
+      ok(!/to go|caught up with everyone/.test(s.sum) && s.missed === 0, 'new member: no "to go" counts or hollow squares', s.sum);
+      ok(s.starter > 0, 'new member: New Here? Start With These shows club favorites', String(s.starter));
+      ok(s.len > 0, "This Week's cards show album lengths", String(s.len));
+      await pg.click('#bcOpen'); await pg.waitForTimeout(300);
+      ok(await pg.evaluate(() => !$('catchWrap').classList.contains('bcShut') && $('catch').children.length > 0), 'new member: Browse the Back Catalog opens the list');
+      if (AXE) { for (const id of ['s-new', 's-crate']) { const v = await pg.evaluate(async id => (await axe.run(document.getElementById(id), { resultTypes: ['violations'] })).violations.map(x => `${x.id} (${x.nodes.length})`), id); ok(!v.length, `new member: #${id} has no axe violations`, v.join(', ')); } }
+      await pg.selectOption('#joinSel', String(NW - 10)); await pg.waitForTimeout(400);
+      const e = await pg.evaluate(() => ({ fresh: store.get('ac.fresh'), starter: $('s-new').hidden, cu: $('cuH').textContent }));
+      ok(e.fresh === false && e.starter && /to go/.test(e.cu), 'earlier join week: back to the catch-up view, starter pack hidden', JSON.stringify(e));
+      ok(!errors.length, 'new member: no script errors', errors.join(' | '));
+      await ctx.close();
+    }
+
     // 7. accessibility (axe), light and dark
     if (!AXE) console.log('– accessibility check skipped (axe-core not found: npm i -g axe-core)');
     else for (const scheme of ['light', 'dark']) {

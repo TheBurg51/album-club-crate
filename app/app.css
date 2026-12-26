@@ -364,7 +364,7 @@ html.hol nav.jump a{color:var(--ht)}}
 .welc h2{margin:0 100px 6px 0;font-family:var(--fd);font-size:30px;line-height:1.05}
 .welc>p{margin:0 86px 14px 0;color:var(--mu)}
 .welc ol{margin:0 0 18px;padding-left:22px;display:grid;gap:10px;font-size:15px;line-height:1.45}.welc li::marker{font-family:var(--fd);font-weight:700;color:var(--cot)}
-.welb{display:grid;gap:10px;justify-items:center}.welb .xb{width:100%;background:var(--co);color:#fff;border:0;padding:13px;border-radius:999px;font-weight:700;font-size:16px}
+.welb{display:grid;gap:10px;justify-items:center}.welb .xb{width:100%;background:#b44c24;color:#fff;border:0;padding:13px;border-radius:999px;font-weight:700;font-size:16px}
 .welb .wlink{color:var(--mu);font-size:14px}.welc>.welr{margin:-4px 0 16px 0;font-size:14px;color:var(--in)}.welr .wlink{display:inline;text-align:left;font:inherit;color:var(--cot);text-decoration:underline;text-underline-offset:3px}
 @media (min-width:700px){.wel{place-items:center}}
 @media (prefers-reduced-motion:reduce){.wel,.welc{animation:none}nav.jump .jind.ready{transition:opacity .2s}nav.jump .jind.press,nav.jump.pressing{scale:none}}
@@ -729,3 +729,17 @@ img[src*="img/rocco-"]{filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))!important}
 /* "by" before every artist name, so the album and the artist can't be mixed up (Dec 23, 2026) */
 .ar::before,#ndA::before,.rct span::before,.wma span::before,.llist .a::before{content:"by ";font-weight:400}
 .twc .ar{font-weight:500}
+/* fresh starters: the Back Catalog stays folded until they ask for it (Dec 25, 2026) */
+.bcShut #spOut,.bcShut #catch,.bcShut #catchMore,.bcShut #spin{display:none!important}
+.bcO{margin-top:10px}
+.msGo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px}
+.msGo span{font-size:14px;color:var(--mu)}
+.twc .mt .len{white-space:nowrap}
+/* New Here? Start With These */
+.starter .stTop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.starter h2{margin:2px 0 0}
+.starter .stX{flex:none;width:auto;min-height:44px;margin:0;padding:0 16px;font-size:14px}
+.starter .stS{color:var(--mu);margin:6px 0 10px}
+.starter .stL{margin:0}
+.stL .tpr{grid-template-columns:48px minmax(0,1fr) 72px}
+.msGo .xb{min-height:44px;padding:10px 18px;font-size:15px;border-radius:999px}

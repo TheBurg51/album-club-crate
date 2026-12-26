@@ -26,10 +26,10 @@ $("rMeh").onclick=()=>{const c=$("rDeck").querySelector(".rc[data-top]");c&&rate
 $("rFav").onclick=()=>{const c=$("rDeck").querySelector(".rc[data-top]");c&&rateVote(c.dataset.t,2,c)};
 $("rYes").onclick=()=>{const c=$("rDeck").querySelector(".rc[data-top]");c&&rateVote(c.dataset.t,1,c)};
 $("rNo").onclick=()=>{const c=$("rDeck").querySelector(".rc[data-top]");c&&rateVote(c.dataset.t,-1,c)};
-// Haven't heard it: back onto the catch-up list (untick a pre-join album, or mark a since-joining one as missed)
+// Haven't heard it: back into the Back Catalog (untick a pre-join album, or mark a since-joining one as missed)
 const heardIt=(t,on)=>{const x=A.find(a=>a.t===t);if(!x)return;if(x.w<join)on?caught.add(t):caught.delete(t);else{caught.delete(t);on?skip.delete(t):skip.add(t)}save();buildList();paint()};
-function rateMiss(t,c){if(RT.busy)return;RT.busy=true;RT.hist.push({miss:t});navigator.vibrate?.(12);$("rLive").textContent=`Added to your catch-up list: ${t}`;
- const done=()=>{RT.busy=false;heardIt(t,false);toast(`<b>${esc(t)}</b> is on your catch-up list now.`)};if(!c||matchMedia("(prefers-reduced-motion: reduce)").matches)return done();
+function rateMiss(t,c){if(RT.busy)return;RT.busy=true;RT.hist.push({miss:t});navigator.vibrate?.(12);$("rLive").textContent=`Added to your Back Catalog: ${t}`;
+ const done=()=>{RT.busy=false;heardIt(t,false);toast(`<b>${esc(t)}</b> is in your Back Catalog now.`)};if(!c||matchMedia("(prefers-reduced-motion: reduce)").matches)return done();
  c.style.transition="transform .35s ease-in,opacity .35s";c.style.transform="scale(.6)";c.style.opacity=0;setTimeout(done,360)}
 $("rMiss").onclick=()=>{const c=$("rDeck").querySelector(".rc[data-top]");c&&rateMiss(c.dataset.t,c)};
 $("rUndo").onclick=()=>{const t=RT.hist.pop();if(t===undefined)return;if(t.miss){heardIt(t.miss,true);$("rLive").textContent=`Undid: ${t.miss}`;return}if(t.t){VOTE[t.t]=t.prev;RT.rev&&RT.rev.delete(t.t);store.set("ac.vote",VOTE);syncVotes();$("rLive").textContent=`Undid: ${t.t}`;rateBuild();return}delete VOTE[t];store.set("ac.vote",VOTE);syncVotes();safe("taste",()=>window.TB&&TB());$("rLive").textContent=`Undid: ${t}`;rateBuild();safe("wrapped",()=>window.WRB&&WRB(false))};

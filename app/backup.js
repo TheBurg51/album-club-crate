@@ -5,7 +5,7 @@
 // Opening a backup link (?code=…) asks first. On iPhone, Safari and the home-screen app keep separate progress,
 // so a link opened in Safari also offers to hand it on to the home-screen app.
 (()=>{
-const EXTRA=["ac.name","ac.svc","ac.theme","ac.holv"];
+const EXTRA=["ac.name","ac.svc","ac.theme","ac.holv","ac.fresh"];
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))),dec=s=>JSON.parse(decodeURIComponent(escape(atob(s))));
 const data=()=>{const d={j:join,c:[...caught],s:[...skip],v:VOTE},x={};EXTRA.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)x[k]=v}catch(e){}});if(Object.keys(x).length)d.x=x;return d};
 const link=()=>location.origin+location.pathname+"?code="+encodeURIComponent(enc(data()));
@@ -14,7 +14,7 @@ const parse=t=>{let v=String(t||"").trim();if(!v)return null;const m=v.match(/[?
   try{const d=dec(v);return d&&typeof d==="object"&&("j" in d||d.c||d.v)?d:null}catch(e){return null}};
 const n=(k,w)=>`${k} ${w}${k===1?"":"s"}`;
 const sum=d=>{const r=Object.values(d.v||{}).filter(Boolean).length,c=(d.c||[]).length;
-  return[d.j==null?"no join week yet":d.j===0?"joined on day one":`joined in Week ${d.j}`,c?n(c,"catch-up album")+" ticked":"",r?n(r,"rating"):""].filter(Boolean).join(" · ")};
+  return[d.j==null?"no join week yet":d.j===0?"joined on day one":`joined in Week ${d.j}`,c?n(c,"Back Catalog album")+" ticked":"",r?n(r,"rating"):""].filter(Boolean).join(" · ")};
 const mine=()=>join!=null||caught.size>0||Object.keys(VOTE).length>0;
 const xm=$("xmsg"),box=$("rstIn"),ci=$("code"),cf=$("rcf");
 // messages go under the buttons, or into a toast when the panel is closed (the backup nudge)

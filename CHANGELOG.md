@@ -2,6 +2,17 @@
 
 Changes to how the Album Club Crate site works. Weekly album updates, corrections to past weeks and Show & Tell rotation changes are data, not features, so they aren't listed here. The site's own Release notes show only the two most recent versions in a few short lines each. Older, longer notes are in this file's git history.
 
+## v3.7 · Dec 25, 2026
+
+- **Less intimidating for new members** (a friend balked at "34 weeks to catch up on"):
+  - Welcome card leads with "No catching up needed"; the main button is **Start with this week** (sets the join week to this week and an `ac.fresh` flag, which backups carry). "I joined earlier" is the second option.
+  - Fresh starters (join week = this week or last) get softer copy: no "N to go", no hollow squares on the grid, stats default to the club view, Back Catalog folded behind a **Browse the Back Catalog** button, gentler cheers. Picking an earlier week returns the old catch-up view.
+  - "Catch-up list" renamed **Back Catalog** everywhere (welcome, FAQ, swipe, toasts, backup summary).
+  - New `app/starter.js`: **New Here? Start With These** under This Week's Albums (club's top 5 rated albums with 3+ ratings, with year, length and score). Shows only for visitors with no join week or fresh starters, until they've rated 5 albums or tap Hide.
+  - This Week's cards show running time from LEN.
+  - Link preview (preview.png v e2 and og text): "The Crate", "Jump in anytime. No catching up needed", 2 albums a week / ~50 minutes each / 0 homework.
+  - Welcome button darkened to #b44c24 for contrast; new tests for the whole flow.
+
 ## v3.6 · Dec 23, 2026
 
 - **Album vs artist:** every artist name gets a lighter "by " in front (CSS `::before` on `.ar`, `#ndA`, `.llist .a`, `.rct span`, `.wma span`), so search, sharing and the notes observer still see the bare name. This Week's card artist dropped to weight 500 so the serif title leads. Also fixed take names in album notes falling just under contrast on the tan card.
