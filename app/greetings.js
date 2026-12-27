@@ -21,7 +21,7 @@ const ord=["first","second","third","fourth","fifth","sixth","seventh","eighth"]
 const G={
 christmas:()=>{if(H.night&&d.getDate()<24){const dt=d.getDate();return[men(H.night,"#eeb03b"),`<b>Happy Hanukkah!</b> ${H.end?"Last day of the festival of lights.":`Tonight is the ${ord[H.night-1]} night.`} ${25-dt} days till Christmas.`]}return XM()},
 hanukkah:()=>[men(H.night),`<b>Happy Hanukkah!</b> ${H.end?"Last day of the festival of lights.":`Tonight is the ${ord[H.night-1]} night.`} Chag sameach from the Crate.`],
-newyear:()=>{const m=d.getMonth(),dt=d.getDate();if(m===11&&dt===31)return["\u{1F942}",`<b>Happy New Year\u2019s Eve!</b> One more spin before ${Y+1}?`];if(m===0)return["\u{1F942}",`<b>Happy New Year!</b> Here\u2019s to another year of albums in ${Y}.`];return["\u{1F942}",`<b>New Year\u2019s week on the Crate.</b> Last spins of ${Y}, ${left(new Date(Y,11,31))} days to go.`]},
+newyear:()=>{const m=d.getMonth(),dt=d.getDate();if(m===11)return["\u{1F942}",`<b>${dt===31?"Happy New Year\u2019s Eve!":`Counting Down to ${Y+1}`}</b><span class="nyc" role="timer" aria-label="Time left until ${Y+1}"></span>`];if(m===0)return["\u{1F942}",`<b>Happy New Year!</b> Here\u2019s to another year of albums in ${Y}.`];return["\u{1F942}",`<b>New Year\u2019s week on the Crate.</b> Last spins of ${Y}, ${left(new Date(Y,11,31))} days to go.`]},
 stpat:()=>d.getDate()===17?["\u2618\uFE0F","<b>Happy St. Patrick\u2019s Day!</b> Something green on the turntable?"]:["\u2618\uFE0F",`<b>St. Paddy\u2019s week on the Crate.</b> ${until(new Date(Y,2,17),"St. Patrick\u2019s Day")}`],
 easter:()=>{const n=left(H.e);return n===0?["\u{1F423}","<b>Happy Easter</b> from Rocco and the Crate!"]:n<0?["\u{1F423}","<b>Hope you had a sweet Easter!</b>"]:["\u{1F423}",`<b>Easter is coming.</b> ${n===1?"It\u2019s tomorrow.":`Easter Sunday is ${MON[H.e.getMonth()]} ${H.e.getDate()}.`}`]},
 juneteenth:()=>d.getDate()===19?["\u2605","<b>Happy Juneteenth.</b> On June 19, 1865, the news of freedom reached Galveston, Texas."]:["\u2605",`<b>Juneteenth is ${DAY[new Date(Y,5,19).getDay()]}, June 19.</b> Marking the day in 1865 the news of freedom reached Galveston, Texas.`],
@@ -42,6 +42,17 @@ hb.innerHTML=`<span class="hbi">${ic}</span><p>${msg}</p>${both?`<span class="hs
 hb.querySelectorAll(".hsw button").forEach(b=>b.onclick=()=>{view=b.dataset.v;store.set("ac.holv",view);
 // in Hanukkah's blue days the choice also sets the page's colors, so redraw the whole page in the new look
 if(view==="xm"&&k==="hanukkah"||view==="hk"&&k==="christmas"&&H.hk&&H.night<=3)return location.reload();draw()})};draw();
+// New Year's countdown: ticks every second to local midnight on Jan 1, then confetti and a Happy New Year strip.
+// The clock follows the page's date (so ?holiday=YYYY-12-31 previews that day); ?nyt=20 starts it 20 seconds from midnight to test the turn.
+(()=>{const c=document.querySelector("#holbar .nyc");if(!c)return;const q=new URLSearchParams(location.search),goal=new Date(Y+1,0,1).getTime(),
+ off=q.has("nyt")?goal-(+q.get("nyt")||10)*1e3-Date.now():H.now.getTime()-Date.now(),p=n=>String(n).padStart(2,"0");let tm=0;
+ const unit=(n,l,s)=>`<span class="nycU"><b>${n}</b><small>${l}</small><i class="sr">${s} </i></span>`;
+ const tick=()=>{const ms=goal-(Date.now()+off);if(ms<=0){clearInterval(tm);const hb=$("holbar");hb.classList.remove("nyLast");hb.querySelector(".hbi").textContent="\u{1F389}";hb.querySelector("p").innerHTML=`<b>Happy New Year!</b> Welcome to ${Y+1}. Here\u2019s to another year of albums.`;
+   typeof confetti==="function"&&confetti(160);typeof toast==="function"&&toast(`\u{1F389} Happy ${Y+1}! Thanks for spinning with us.`,"party");return}
+  const t=Math.ceil(ms/1e3),dd=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),sec=t%60;
+  c.innerHTML=(dd?unit(dd,"d",dd===1?"day":"days"):"")+(dd||h?unit(dd?p(h):h,"h","hours"):"")+unit(p(m),"m","minutes")+unit(p(sec),"s","seconds");
+  $("holbar").classList.toggle("nyLast",t<=10)};
+ tick();const sync=()=>{tick();tm=setInterval(tick,1e3)};setTimeout(sync,1000-((Date.now()+off)%1000))})();
 // the slim "The Crate" bar that shows once you scroll gets the same theme
 const IC={christmas:["\u{1F384}","\u2744\uFE0F"],hanukkah:["\u{1F54E}","\u2728"],newyear:["\u{1F942}","\u2728"],stpat:["\u2618\uFE0F","\u2618\uFE0F"],easter:["\u{1F423}","\u{1F337}"],juneteenth:["\u2605","\u2605"],july4:["\u{1F386}","\u{1F387}"],halloween:["\u{1F383}","\u{1F987}"],thanksgiving:["\u{1F983}","\u{1F342}"]}[k];
 const ch=$("chd")?.querySelector(".cht");if(ch)ch.innerHTML=`<span class="chi" aria-hidden="true">${IC[0]}</span>The Crate<span class="chi" aria-hidden="true">${IC[1]}</span>`})();

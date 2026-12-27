@@ -4,6 +4,8 @@ Changes to how the Album Club Crate site works. Weekly album updates, correction
 
 ## v3.7 · Dec 25, 2026
 
+- **New Year's countdown** (Dec 27): the holiday strip shows a live d/h/m/s clock (role="timer", per-second, synced to the second) to local midnight on Jan 1, pulses in the last 10 seconds (not with reduced motion), then switches to "Happy New Year!" with confetti and a toast. `?nyt=20` tests the turn 20 seconds out.
+
 - **Less intimidating for new members** (a friend balked at "34 weeks to catch up on"):
   - Welcome card leads with "No catching up needed"; the main button is **Start with this week** (sets the join week to this week and an `ac.fresh` flag, which backups carry). "I joined earlier" is the second option.
   - Fresh starters (join week = this week or last) get softer copy: no "N to go", no hollow squares on the grid, stats default to the club view, Back Catalog folded behind a **Browse the Back Catalog** button, gentler cheers. Picking an earlier week returns the old catch-up view.

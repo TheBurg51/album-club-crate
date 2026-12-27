@@ -743,3 +743,11 @@ img[src*="img/rocco-"]{filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))!important}
 .starter .stL{margin:0}
 .stL .tpr{grid-template-columns:48px minmax(0,1fr) 72px}
 .msGo .xb{min-height:44px;padding:10px 18px;font-size:15px;border-radius:999px}
+/* New Year's countdown clock in the holiday strip */
+.holbar .nyc{display:flex;gap:6px;margin-top:6px;font-variant-numeric:tabular-nums}
+.nycU{display:inline-flex;align-items:baseline;gap:2px;padding:4px 8px;border-radius:8px;background:rgba(255,248,236,.14);border:1px solid rgba(244,210,122,.35)}
+.nycU b{font-family:Fraunces,serif;font-size:22px;line-height:1;font-weight:700;color:#f4d27a}
+.nycU small{font-size:12px;opacity:.85}
+.nyLast .nycU{animation:nyPulse 1s ease-in-out infinite}
+@keyframes nyPulse{50%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.nyLast .nycU{animation:none}}
