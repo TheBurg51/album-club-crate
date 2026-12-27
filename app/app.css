@@ -751,3 +751,7 @@ img[src*="img/rocco-"]{filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))!important}
 .nyLast .nycU{animation:nyPulse 1s ease-in-out infinite}
 @keyframes nyPulse{50%{transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.nyLast .nycU{animation:none}}
+.svy.svDone{border-style:dashed;padding:10px 14px}
+.svy.svDone .svt{margin:0;flex:1 1 220px}
+.svy.svDone .xb{font-size:14px}
+.svy .xb{min-height:44px;display:inline-flex;align-items:center}
