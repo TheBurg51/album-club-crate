@@ -49,5 +49,7 @@
 "Temecula, California": {"ll": [[33.49, -117.15]], "c": "United States", "r": ["California"]},
 "Eau Claire, Wisconsin": {"ll": [[44.81, -91.5]], "c": "United States", "r": ["Wisconsin"]},
 "Sacramento, California": {"ll": [[38.58, -121.49]], "c": "United States", "r": ["California"]},
-"Pasadena, California": {"ll": [[34.15, -118.14]], "c": "United States", "r": ["California"]}
+"Pasadena, California": {"ll": [[34.15, -118.14]], "c": "United States", "r": ["California"]},
+"Perth, Australia": {"ll": [[-31.95, 115.86]], "c": "Australia", "r": ["Western Australia"]},
+"La Crescenta, California": {"ll": [[34.23, -118.24]], "c": "United States", "r": ["California"]}
 }
