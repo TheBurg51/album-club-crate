@@ -95,10 +95,34 @@ B.forEach(b=>b.onclick=()=>set(b.dataset.v));new MutationObserver(()=>{if(!wl.hi
 safe("whole list",()=>{const q=$("leftQ"),hd=$("leftH2"),ol=$("leftL"),heard=typeof byR!=="undefined"?byR:new Map(),now=typeof nR!=="undefined"?nR:new Map();
 const fold=t=>String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[\u2018\u2019']/g,"'");let ALL=[];hd.checked=!!store.get("ac.lhide",false);
 const mt=(x,v,ws)=>{const wm=v.match(/^(?:wk|week)\s*(\d+)$/);return wm?x.w==+wm[1]:v==="this week"?x.now:ws.every(w=>/^#\d+$/.test(w)?x.r===+w.slice(1):x.s.includes(w))};
-const draw=()=>{const v=fold(q.value.trim()).replace(/\s+/g," "),ws=v.split(" ").filter(Boolean),hide=hd.checked,hit=ALL.filter(x=>!(hide&&x.h)&&mt(x,v,ws));
-ol.innerHTML=hit.length?hit.map(x=>`<li${x.h?' class="hd"':""}><span class="rk">#${x.r}</span><span class="t">${esc(x.t)}${x.now?'<span class="tw2">This week</span>':""}<span class="a">${esc(x.a)}</span></span><span class="y">${x.h?`<span class="ck">\u2713 ${x.w?"Wk "+x.w:"Warm-up"}</span>`:""}${x.y}</span></li>`).join(""):`<li class="lmsg">${hide&&ws.length&&ALL.some(x=>x.h&&mt(x,v,ws))?"We\u2019ve already heard that one. Turn off \u201cHide ones we\u2019ve heard\u201d to see it.":"Nothing on the list matches that."}</li>`;
+const draw=()=>{const v=fold(q.value.trim()).replace(/\s+/g," "),ws=v.split(" ").filter(Boolean),hide=hd.checked,hideMe=$("leftMe")&&$("leftMe").checked,hit=ALL.filter(x=>!(hide&&x.h)&&!(hideMe&&window.crateOwn&&crateOwn.heard(x.r))&&mt(x,v,ws));
+const O=window.crateOwn;ol.innerHTML=hit.length?hit.map(x=>{const me=O&&O.heard(x.r);return`<li${x.h?' class="hd"':""}${me?' data-me="1"':""}><span class="rk">#${x.r}</span><span class="t">${esc(x.t)}${x.now?'<span class="tw2">This week</span>':""}<span class="a">${esc(x.a)}</span></span><span class="y">${x.h?`<span class="ck">\u2713 ${x.w?"Wk "+x.w:"Warm-up"}</span>`:""}${x.y}</span>${O?`<button type="button" class="ownT" data-r="${x.r}" aria-pressed="${!!me}" aria-label="I\u2019ve heard ${esc(x.t)}"><i aria-hidden="true">${me?"\u2713":""}</i></button>`:""}</li>`}).join(""):`<li class="lmsg">${hide&&ws.length&&ALL.some(x=>x.h&&mt(x,v,ws))?"We\u2019ve already heard that one. Turn off \u201cHide ones we\u2019ve heard\u201d to see it.":"Nothing on the list matches that."}</li>`;
 $("leftC").textContent=ws.length&&hit.length?`${hit.length} match${hit.length===1?"":"es"}`:"";ol.scrollTop=0};
 // list.json is only fetched (and the 500 rows only built) the first time someone opens All 500.
 let asked=0;window.loadAll=()=>{if(asked)return;asked=1;ol.innerHTML='<li class="lmsg">Loading the list\u2026</li>';fetch("list.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{ALL=d.map(([r,t,a,y])=>{const x=heard.get(r),h=!!x;return{r,t,a,y,h,w:x&&x.w,now:!h&&now.has(r),s:fold(`${t} ${a} ${y}${h?" heard":""}`)}});
-const nh=ALL.filter(x=>x.h).length;$("leftN").textContent=`${nh} heard \u00b7 ${500-nh} to go`;draw()}).catch(()=>{asked=0;ol.innerHTML='<li class="lmsg">Couldn\u2019t load the list. Check your connection and tap All 500 again.</li>'})};
-let tm;q.oninput=()=>{clearTimeout(tm);tm=setTimeout(draw,90)};hd.onchange=()=>{store.set("ac.lhide",hd.checked);draw()}});
+count();draw()}).catch(()=>{asked=0;ol.innerHTML='<li class="lmsg">Couldn\u2019t load the list. Check your connection and tap All 500 again.</li>'})};
+let tm;q.oninput=()=>{clearTimeout(tm);tm=setTimeout(draw,90)};hd.onchange=()=>{store.set("ac.lhide",hd.checked);draw()};
+// club count, plus your own count once you've joined or ticked anything
+function count(){const nh=ALL.filter(x=>x.h).length,O=window.crateOwn,me=O?O.mine():0;$("leftN").textContent=`${nh} heard by the club${me||join!==null?` \u00b7 ${me} by you`:` \u00b7 ${500-nh} to go`}`;$("ownMine")&&($("ownMine").textContent=me?`You\u2019ve heard ${me} of the 500 so far.`:"")}
+const me=$("leftMe");if(me){me.checked=!!store.get("ac.lhideme",false);me.onchange=()=>{store.set("ac.lhideme",me.checked);draw()}}
+// tick one row: "I've heard this" (works for albums the club hasn't played yet too)
+ol.addEventListener("click",e=>{const b=e.target.closest(".ownT");if(!b||!window.crateOwn)return;const r=+b.dataset.r,on=b.getAttribute("aria-pressed")!=="true",first=join===null;
+ crateOwn.set([r],on);count();const li=b.closest("li");b.setAttribute("aria-pressed",on);b.firstChild.textContent=on?"\u2713":"";on?li.dataset.me="1":delete li.dataset.me;
+ if(first)toast("You\u2019re in! 🎉 Keep ticking what you\u2019ve heard. Your Crate starts with this week\u2019s albums.","party");
+ if($("leftMe").checked&&on)setTimeout(draw,600)});
+// bulk: a range of ranks, or a pasted list matched against the 500
+const norm=t=>fold(t).replace(/&/g," and ").replace(/[^a-z0-9 ]+/g," ").replace(/\bthe\b/g," ").replace(/\s+/g," ").trim();let undo=null;
+const out=$("owOut"),done=(rs,msg)=>{const before=crateOwn.ranks();undo=before;crateOwn.set(rs,true);count();draw();out.innerHTML=`<p>${msg} <button type="button" class="wlink" id="owUndo">Undo</button></p>`;$("owUndo").onclick=()=>{const now=crateOwn.ranks().filter(r=>!undo.includes(r));crateOwn.set(now,false);count();draw();out.innerHTML="<p>Undone.</p>"}};
+$("owRng")&&($("owRng").onclick=()=>{let a=+$("owA").value,b=+$("owB").value;if(!a||!b||a<1||b<1||a>500||b>500){out.innerHTML="<p>Enter two ranks between 1 and 500.</p>";return}if(a>b)[a,b]=[b,a];
+ const rs=[];for(let r=a;r<=b;r++)rs.push(r);done(rs,`Marked #${a} through #${b} as heard (${rs.length} albums).`)});
+const match=line=>{let l=line.trim().replace(/^[-*\u2022]\s*/,"");if(!l)return null;const rk=l.match(/^#\s*(\d{1,3})\b/)||l.match(/^(\d{1,3})$/);if(rk&&+rk[1]>=1&&+rk[1]<=500)return ALL.find(x=>x.r===+rk[1]);
+ l=l.replace(/^\d{1,3}[.)]\s+/,"");const f=norm(l);if(!f)return null;let best=[],bs=0;
+ for(const x of ALL){const t=norm(x.t),a=norm(x.a);let sc=0;if(t&&f.includes(t)&&a&&f.includes(a))sc=4;else if(f===t)sc=3;else if(t.length>=5&&f.includes(t))sc=2;else if(f.length>=5&&t.includes(f))sc=1;
+  if(sc>bs){bs=sc;best=[x]}else if(sc&&sc===bs)best.push(x)}
+ return best.length===1?best[0]:best.length>1?{amb:best}:null};
+$("owGo")&&($("owGo").onclick=()=>{if(!ALL.length)return;const lines=$("owP").value.split(/\n|;/).map(t=>t.trim()).filter(Boolean);if(!lines.length){out.innerHTML="<p>Paste at least one album first.</p>";return}
+ const hit=new Map(),miss=[];lines.forEach(l=>{const m=match(l);m&&m.r?hit.set(m.r,m):miss.push(m&&m.amb?`${l} (could be ${m.amb.slice(0,2).map(x=>x.t+" by "+x.a).join(" or ")}; add the artist)`:l)});
+ const list=[...hit.values()].sort((a,b)=>a.r-b.r);
+ out.innerHTML=`<p><b>Found ${list.length} of ${lines.length}.</b>${list.length?"":" Try one album per line, like “Abbey Road – The Beatles” or “#14”."}</p>${list.length?`<ul class="owList">${list.map(x=>`<li>#${x.r} ${esc(x.t)} <span>by ${esc(x.a)}</span></li>`).join("")}</ul><button type="button" class="xb" id="owOk">Mark these ${list.length} as heard</button>`:""}${miss.length?`<p class="owMiss">Couldn’t match: ${miss.map(esc).join(" · ")}. Tick those in the list below instead.</p>`:""}`;
+ const ok=$("owOk");ok&&(ok.onclick=()=>done(list.map(x=>x.r),`Marked ${list.length} albums as heard.`))});
+window.crateAllRedraw=()=>{if(ALL.length){count();draw()}}});

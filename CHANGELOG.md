@@ -4,6 +4,8 @@ Changes to how the Album Club Crate site works. Weekly album updates, correction
 
 ## v3.7 · Dec 25, 2026
 
+- **Heard on your own** (Dec 29, for members who did part of the 500 solo): All 500 rows get a 44px ✓ toggle; "Heard Some on Your Own?" panel marks a run of ranks or matches a pasted list (title + artist, exact title, or #rank; ambiguous and unmatched lines are listed), with Undo. Stored as ranks in `ac.own` (backed up); `ac.ownA` records which club albums were applied once, so a later untick in the Back Catalog sticks. Ticking before joining starts them this week. Counts: "N heard by the club · M by you", plus a Your Crate line for solo listens the club hasn't played. New "Hide ones I've heard" filter. Tests 6c.
+
 - **New Year's countdown** (Dec 27): the holiday strip shows a live d/h/m/s clock (role="timer", per-second, synced to the second) to local midnight on Jan 1, pulses in the last 10 seconds (not with reduced motion), then switches to "Happy New Year!" with confetti and a toast. `?nyt=20` tests the turn 20 seconds out.
 
 - **Less intimidating for new members** (a friend balked at "34 weeks to catch up on"):

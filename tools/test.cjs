@@ -285,6 +285,28 @@ async function open(b, { setup = '', query = '', route } = {}) {
       await ctx.close();
     }
 
+    // 6c. heard on your own: tick a row, a run of ranks, a pasted list; the club counts it later; axe on the panel
+    {
+      const { ctx, pg, errors } = await open(b, {});
+      await pg.evaluate(() => localStorage.setItem('ac.welcomed', '1')); await pg.reload(); await pg.waitForTimeout(1200);
+      await pg.click('#s-log .lgsw button[data-v="all"]'); await pg.waitForSelector('#leftL .ownT', { timeout: 5000 });
+      await pg.click('#ownB summary'); await pg.fill('#owA', '490'); await pg.fill('#owB', '500'); await pg.click('#owRng'); await pg.waitForTimeout(300);
+      await pg.fill('#owP', 'Abbey Road – The Beatles\n#14\nNot A Real Album'); await pg.click('#owGo'); await pg.waitForTimeout(200);
+      ok(/Found 2 of 3/.test(await pg.$eval('#owOut', e => e.innerText)), 'own: pasted list matches title + artist and #rank, flags the miss');
+      await pg.click('#owOk'); await pg.waitForTimeout(300);
+      const s = await pg.evaluate(() => ({ join: store.get('ac.join'), own: store.get('ac.own').length, mine: crateOwn.mine(), n: $('leftN').textContent }));
+      ok(s.join !== null && s.own === 13 && s.mine === 13 && /13 by you/.test(s.n), 'own: range + list marked 13 albums and the counts agree', JSON.stringify(s));
+      const club = await pg.evaluate(() => { const x = A.find(y => y.r > 0 && y.w < store.get('ac.join')); crateOwn.set([x.r], true); return [x.t, caught.has(x.t), crateOwn.heard(x.r)]; });
+      ok(club[1] && club[2], 'own: ticking a club album you missed counts it as heard', JSON.stringify(club));
+      const un = await pg.evaluate(() => { const x = A.find(y => y.r > 0 && y.w < store.get('ac.join')); crateOwn.set([x.r], false); return caught.has(x.t) || crateOwn.heard(x.r); });
+      ok(!un, 'own: unticking it takes it back out');
+      await pg.click('#leftL .ownT[aria-pressed="false"]'); await pg.waitForTimeout(200);
+      ok(await pg.evaluate(() => store.get('ac.own').length === 14), 'own: tapping a row circle marks it');
+      if (AXE) { await pg.addScriptTag({ content: AXE }); const v = await pg.evaluate(async () => (await axe.run(document.getElementById('s-left'), { resultTypes: ['violations'] })).violations.map(x => `${x.id} (${x.nodes.length})`)); ok(!v.length, 'own: All 500 with the new tools has no axe violations', v.join(', ')); }
+      ok(!errors.length, 'own: no script errors', errors.join(' | '));
+      await ctx.close();
+    }
+
     // 7. accessibility (axe), light and dark
     if (!AXE) console.log('– accessibility check skipped (axe-core not found: npm i -g axe-core)');
     else for (const scheme of ['light', 'dark']) {

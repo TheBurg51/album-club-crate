@@ -5,7 +5,7 @@
 // Opening a backup link (?code=…) asks first. On iPhone, Safari and the home-screen app keep separate progress,
 // so a link opened in Safari also offers to hand it on to the home-screen app.
 (()=>{
-const EXTRA=["ac.name","ac.svc","ac.theme","ac.holv","ac.fresh"];
+const EXTRA=["ac.name","ac.svc","ac.theme","ac.holv","ac.fresh","ac.own","ac.ownA"];
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))),dec=s=>JSON.parse(decodeURIComponent(escape(atob(s))));
 const data=()=>{const d={j:join,c:[...caught],s:[...skip],v:VOTE},x={};EXTRA.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)x[k]=v}catch(e){}});if(Object.keys(x).length)d.x=x;return d};
 const link=()=>location.origin+location.pathname+"?code="+encodeURIComponent(enc(data()));

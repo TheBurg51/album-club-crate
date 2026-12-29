@@ -11,7 +11,7 @@ const TM='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r=
 const vOf=t=>t in VOTE?VOTE[t]:null;
 function vt(x){const v=vOf(x.t),t=x.t.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");return`<span class="vt" data-t="${t}"><button type="button" data-v="-1" aria-pressed="${v===-1}" title="Not for me" aria-label="Not for me: ${t}">${TH}</button><button type="button" data-v="0" aria-pressed="${v===0}" title="It was fine" aria-label="It was fine: ${t}">${TM}</button><button type="button" data-v="1" aria-pressed="${v===1}" title="Liked it" aria-label="Liked ${t}">${TH}</button><button type="button" data-v="2" aria-pressed="${v===2}" title="Favorite" aria-label="Favorite: ${t}">${TS}</button></span>`}
 const $=id=>document.getElementById(id);
-const NOTES=[{v:"3.7",d:"Dec 25, 2026",items:["New here? Tap Start with this week and jump right in. No catching up needed.","The catch-up list is now your Back Catalog. If you started this week, it stays tucked away until you want it.","New Here? Start With These shows the club’s five favorites so far.","This Week’s cards show how long each album runs.","New Year’s week has a live countdown to midnight, down to the second."]},{v:"3.6",d:"Dec 23, 2026",items:["Artist names now start with “by,” so the album and the artist are easy to tell apart everywhere: album cards, the Log, your Crate, Swipe and album notes."]}
+const NOTES=[{v:"3.7",d:"Dec 25, 2026",items:["New here? Tap Start with this week and jump right in. No catching up needed.","The catch-up list is now your Back Catalog. If you started this week, it stays tucked away until you want it.","New Here? Start With These shows the club’s five favorites so far.","This Week’s cards show how long each album runs.","New Year’s week has a live countdown to midnight, down to the second.","Heard some of the list on your own? Tick them in All 500, mark a run of ranks or paste your list. They count when the club gets there."]},{v:"3.6",d:"Dec 23, 2026",items:["Artist names now start with “by,” so the album and the artist are easy to tell apart everywhere: album cards, the Log, your Crate, Swipe and album notes."]}
 ];
 // escapes quotes too: esc() also fills attributes (data-k, titles), and an artist like Missy "Misdemeanor" Elliott cut them short
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"),Q=s=>document.querySelectorAll(s),H=(i,h)=>$(i).innerHTML=h,LF=a=>new Intl.ListFormat("en").format(a),MY={month:"long",year:"numeric"},N=A.length;
@@ -69,8 +69,13 @@ let freshStart=store.get("ac.fresh",false),bcOpen=false,join=store.get("ac.join"
 // heard it after all: an album you unticked since joining and then ticked off goes back to plain "heard"
 const unskip=()=>caught.forEach(t=>{if(skip.has(t)){skip.delete(t);caught.delete(t)}});unskip();
 if(join!==null)sel.value=join;
+// Heard on your own: list albums (by rank) someone heard outside the club, e.g. a newcomer who's been working through the 500 solo.
+// ac.own holds the ranks. When the club plays one (now or later), it counts as heard for them once (ac.ownA remembers which were applied,
+// so unticking it in the Back Catalog afterwards sticks).
+let own=new Set(store.get("ac.own",[])),ownA=new Set(store.get("ac.ownA",[]));
+const applyOwn=()=>{if(join===null)return;A.forEach(x=>{if(x.r>0&&own.has(x.r)&&!ownA.has(x.r)){ownA.add(x.r);x.w<join?caught.add(x.t):skip.delete(x.t)}});store.set("ac.ownA",[...ownA])};applyOwn();
 // Back Catalog (was the catch-up list): everything from before you joined, plus club albums since then that you unticked (skip)
-const missedAll=()=>join===null?[]:A.filter(x=>x.w<join||skip.has(x.t)),save=()=>{unskip();store.set("ac.join",join);store.set("ac.fresh",freshStart);store.set("ac.caught",[...caught]);store.set("ac.skip",[...skip])},redo=()=>{buildList();paint()};
+const missedAll=()=>join===null?[]:A.filter(x=>x.w<join||skip.has(x.t)),save=()=>{unskip();store.set("ac.join",join);store.set("ac.fresh",freshStart);store.set("ac.caught",[...caught]);store.set("ac.skip",[...skip])},redo=()=>{buildList();paint();window.crateAllRedraw&&crateAllRedraw()};
 // stats: personal numbers for someone catching up (club albums from their join week on, plus the ones they've ticked off)
 let sv=store.get("ac.sv",null);const svNow=()=>sv??(freshStart?"club":"me");
 function renderStats(){const left=new Set(missedAll().filter(x=>!caught.has(x.t))),me=left.size>0&&svNow()!=="club",S=me?A.filter(x=>!left.has(x)):A,SL=S.filter(x=>!x.off),SR=SL.filter(x=>x.r),t10=SR.filter(x=>x.r<=10).length;
@@ -135,9 +140,21 @@ if(done%10===0){toast(`<b>${done} albums</b> caught up. That's a whole crate's w
 const [h,rk]=pick([[`${T} is in the crate. ${left} to go!`],[`Needle drop! ${T} \u2713. ${left} left.`],[`You're on a roll. ${done} down, ${left} to go.`],[`Another one for the crate: ${T}.`],[`${T}, checked. Now you can weigh in with the group.`],[`Spin, listen, tick. ${left} more and you're caught up.`],[`Look at you go! ${done} caught up so far.`],
 [`Rocco napped through ${T}. You didn't. ${left} to go.`,"sleep"],[`Rocco's keeping an eye on your progress: ${done} down, ${left} to go.`,"peek"],[`Rocco gives ${T} a nod from the couch. ${left} left.`,"sit"],[`Rocco is side-eyeing the ${left} albums still on your list.`,"side"]]);
 toast(h,rk||pick(["sit","peek","sit","peek","sleep"]));confetti(24)}
+window.crateOwn={
+ // has this person heard list album #r (club album they've ticked, or one marked heard on their own)?
+ heard(r){const x=A.find(y=>y.r===r);return x?join!==null&&(x.w<join?caught.has(x.t):!skip.has(x.t)):own.has(r)},
+ club(r){return A.some(y=>y.r===r)},
+ mine(){let n=0;for(let r=1;r<=500;r++)if(this.heard(r))n++;return n},
+ solo(){return [...own].filter(r=>!A.some(y=>y.r===r)).length},
+ ranks(){return [...own]},
+ set(rs,on){if(join===null){sel.value=String(NW);join=NW;freshStart=true}
+  rs.forEach(r=>{const x=A.find(y=>y.r===r);if(on){own.add(r);ownA.delete(r)}else{own.delete(r);ownA.delete(r);if(x)x.w<join?caught.delete(x.t):skip.add(x.t)}});
+  store.set("ac.own",[...own]);applyOwn();save();redo()}};
+// Your Crate summary: mention albums heard on your own that the club hasn't played yet
+new MutationObserver(()=>{const m=$("mineSum"),n=window.crateOwn?crateOwn.solo():0;if(!m||m.querySelector(".ownN")||!n||join===null)return;m.insertAdjacentHTML("beforeend",` <span class="ownN">Plus ${n} more from the list you’ve heard on your own.</span>`)}).observe($("mineSum"),{childList:true});
 window.crateStartNow=()=>{sel.value=String(NW);sel.onchange();toast(`You’re in! 🎉 Start with this week’s two albums up top. No catching up needed.`,"party");confetti(40)};
 document.addEventListener("click",e=>{if(e.target.closest("[data-start]")){crateStartNow();setTimeout(()=>$("s-week").scrollIntoView({behavior:"smooth",block:"start"}),300)}if(e.target.closest("#bcOpen")){bcOpen=true;paint();$("cuH").scrollIntoView({block:"nearest"});$("spin").focus({preventScroll:true})}});
-sel.onchange=()=>{join=sel.value===""?null:+sel.value;freshStart=join!==null&&join>=NW-1;save();redo();H("spOut","");lastPick=null;$("spin").textContent="🎲 Pick one for me"};
+sel.onchange=()=>{join=sel.value===""?null:+sel.value;freshStart=join!==null&&join>=NW-1;ownA.clear();applyOwn();save();redo();H("spOut","");lastPick=null;$("spin").textContent="🎲 Pick one for me"};
 redo();
 try{$("xfer").open=localStorage.getItem("ac.xfer")==="1"}catch(e){}$("xfer").ontoggle=()=>store.set("ac.xfer",$("xfer").open?1:0);
 // Back up / restore: app/backup.js
