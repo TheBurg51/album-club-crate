@@ -2,6 +2,12 @@
 
 Changes to how the Album Club Crate site works. Weekly album updates, corrections to past weeks and Show & Tell rotation changes are data, not features, so they aren't listed here. The site's own Release notes show only the two most recent versions in a few short lines each. Older, longer notes are in this file's git history.
 
+## v3.8 · Dec 29, 2026
+
+- **Your Taste** (Stats, `app/genres.js`, section `#s-genres`): new `tags.json` gives every club album a genre (fixed list of 15), 1–3 sub-genres and 3+ traits from a fixed vocabulary in four groups (Lyrics, Production, Vocals, Feel). A member's ratings (⭐10 👍8 😐5 👎1) are averaged per tag and pulled toward their own average by one album; shows a one-line summary, genre bars, eras, sub-genres that hit, top traits per group, "Less Your Thing", and "Try Next" (unrated club albums predicted from tag scores). Tags open their albums inline. "The Club" view uses club scores (3+ ratings). Needs 5 ratings.
+- check.cjs now requires a valid tags.json entry for every album on the site (and none for upcoming ones). The Sunday task adds tags for each new week.
+- The old decade-only "Your taste" panel is retired (its `tasteRead()` still feeds Wrapped).
+
 ## v3.7 · Dec 25, 2026
 
 - **Heard on your own** (Dec 29, for members who did part of the 500 solo): All 500 rows get a 44px ✓ toggle; "Heard Some on Your Own?" panel marks a run of ranks or matches a pasted list (title + artist, exact title, or #rank; ambiguous and unmatched lines are listed), with Undo. Stored as ranks in `ac.own` (backed up); `ac.ownA` records which club albums were applied once, so a later untick in the Back Catalog sticks. Ticking before joining starts them this week. Counts: "N heard by the club · M by you", plus a Your Crate line for solo listens the club hasn't played. New "Hide ones I've heard" filter. Tests 6c.

@@ -46,8 +46,8 @@ const FAKEMAP = { cities: [{ c: 'Raleigh, NC', n: 7, lat: 35.78, lng: -78.64 }, 
 const MEMBER = 'localStorage.setItem("ac.welcomed","1");localStorage.setItem("ac.mehNews","true");localStorage.setItem("ac.join","20");localStorage.setItem("ac.vote",JSON.stringify({"DAMN.":2,"Curtis":1}))';
 let PORT;
 
-async function open(b, { setup = '', query = '', route } = {}) {
-  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+async function open(b, { setup = '', query = '', route, scheme = 'light' } = {}) {
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block', colorScheme: scheme });
   const pg = await ctx.newPage(), errors = [], reqs = [];
   pg.on('pageerror', e => errors.push(String(e).slice(0, 160)));
   pg.on('request', r => reqs.push(r.url()));
@@ -304,6 +304,23 @@ async function open(b, { setup = '', query = '', route } = {}) {
       ok(await pg.evaluate(() => store.get('ac.own').length === 14), 'own: tapping a row circle marks it');
       if (AXE) { await pg.addScriptTag({ content: AXE }); const v = await pg.evaluate(async () => (await axe.run(document.getElementById('s-left'), { resultTypes: ['violations'] })).violations.map(x => `${x.id} (${x.nodes.length})`)); ok(!v.length, 'own: All 500 with the new tools has no axe violations', v.join(', ')); }
       ok(!errors.length, 'own: no script errors', errors.join(' | '));
+      await ctx.close();
+    }
+
+    // 6d. Your Taste: needs 5 ratings, then genres / eras / sub-genres / traits / less your thing / try next; tags open their albums; club view; axe light + dark
+    for (const scheme of ['light', 'dark']) {
+      const { ctx, pg, errors } = await open(b, { scheme, route: [/script\.google\.com/, r => r.fulfill({ body: JSON.stringify(FAKECLUB), contentType: 'application/json' })] });
+      await pg.evaluate(() => { localStorage.setItem('ac.welcomed', '1'); localStorage.setItem('ac.vote', JSON.stringify({ 'Innervisions': 2, "Paul's Boutique": 2 })); });
+      await pg.reload(); await pg.waitForTimeout(800); await pg.$eval('#s-genres', e => e.scrollIntoView()); await pg.waitForTimeout(900);
+      if (scheme === 'light') ok(/Rate at least 5 albums/.test(await pg.$eval('#gtasteH', e => e.closest('section').innerText)), 'taste: under 5 ratings it asks for more');
+      await pg.evaluate(() => { localStorage.setItem('ac.vote', JSON.stringify({ 'Innervisions': 2, "Paul's Boutique": 2, 'Kid A': 2, 'Homework': 1, 'Marquee Moon': 2, 'DAMN.': 2, 'Dig Me Out': -1, 'Third': 0, 'Superunknown': 0, 'Dummy': 0, 'Curtis': 2 })); });
+      await pg.reload(); await pg.waitForTimeout(800); await pg.$eval('#s-genres', e => e.scrollIntoView()); await pg.waitForTimeout(1200);
+      const t = await pg.$eval('#s-genres', e => e.innerText);
+      ok(/You lean toward/.test(t) && /Genres/.test(t) && /What Grabs You/.test(t) && /Try Next/.test(t), `taste (${scheme}): profile renders with genres, traits and try-next`, t.slice(0, 160));
+      await pg.click('#s-genres .tchip'); await pg.waitForTimeout(300);
+      ok(await pg.$eval('#tasteD', e => e.querySelectorAll('.tn').length > 0 && e.previousElementSibling !== null), `taste (${scheme}): tapping a tag lists its albums right below it`);
+      if (AXE) { await pg.addScriptTag({ content: AXE }); const v = await pg.evaluate(async () => (await axe.run(document.getElementById('s-genres'), { resultTypes: ['violations'] })).violations.map(x => `${x.id} (${x.nodes.length})`)); ok(!v.length, `taste (${scheme}): no axe violations`, v.join(', ')); }
+      ok(!errors.length, `taste (${scheme}): no script errors`, errors.join(' | '));
       await ctx.close();
     }
 

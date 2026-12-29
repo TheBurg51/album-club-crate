@@ -94,6 +94,20 @@ if (D) {
       bad(`places.json needs "${e.o}" (from "${k(x)}") as {"ll": [[latitude, longitude]], "c": "Country", "r": ["State, province or nation (one per point)"]}`);
   });
   Object.keys(notes).forEach(key => { if (!seen.has(key)) bad(`notes.json has "${key}", which isn't on the site yet (upcoming albums must not be in public files)`); });
+  // tags.json (the Your Taste section): every album on the site has a genre, sub-genres and traits from the fixed list in app/genres.js
+  let tags = {};
+  try { tags = JSON.parse(rd('tags.json')); } catch (e) { bad(`tags.json isn't valid JSON: ${e.message}`); }
+  const GENRES = ['Hip-Hop', 'R&B & Soul', 'Funk', 'Rock', 'Alternative & Indie', 'Punk & Post-Punk', 'Electronic & Dance', 'Pop', 'Folk & Singer-Songwriter', 'Jazz', 'Country', 'Metal', 'Reggae', 'Latin', 'Classical'];
+  const TRAITS = (rd('app/genres.js').match(/const CAT=\[([\s\S]*?)\]\];/) || [, ''])[1].match(/"[^"]+"/g)?.map(t => t.slice(1, -1)).filter(t => !['Lyrics', 'Production', 'Vocals', 'Feel'].includes(t)) || [];
+  all.forEach(x => {
+    const e = tags[k(x)];
+    if (!e) return bad(`tags.json has no entry for "${k(x)}" (needs {"g": genre, "s": [sub-genres], "t": [traits]})`);
+    if (!GENRES.includes(e.g)) bad(`tags.json "${k(x)}" has genre "${e.g}"; use one of: ${GENRES.join(', ')}`);
+    if (!Array.isArray(e.s) || !e.s.length || !e.s.every(v => typeof v === 'string' && v)) bad(`tags.json "${k(x)}" needs 1 to 3 sub-genres in "s"`);
+    if (!Array.isArray(e.t) || e.t.length < 3) bad(`tags.json "${k(x)}" needs at least 3 traits in "t"`);
+    else e.t.forEach(t => { if (!TRAITS.includes(t)) bad(`tags.json "${k(x)}" has trait "${t}", which isn't in the list in app/genres.js`); });
+  });
+  Object.keys(tags).forEach(key => { if (!seen.has(key)) bad(`tags.json has "${key}", which isn't on the site yet (upcoming albums must not be in public files)`); });
   // saved covers and lengths
   const noId = new Set(all.filter(x => !x.am).map(x => x.t + '|' + x.a));
   Object.entries(PIN).forEach(([id, u]) => {

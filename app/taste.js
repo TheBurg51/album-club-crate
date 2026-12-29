@@ -11,7 +11,8 @@ if(G.lvl===4&&n<2)return;if(n<2)return;
 if(pos/n>=.75&&sc>=1)L.push({...G,n,pos,neg,fv,w:sc+n*.15+G.lvl*.35});else if(neg/n>=.67)D.push({...G,n,pos,neg,fv,w:-sc+n*.15+G.lvl*.35})});
 const pick=(arr,k)=>{arr.sort((a,b)=>b.w-a.w);const out=[],used=new Set();for(const G of arr){const sig=G.xs.map(x=>x.t).sort().join("|");if(used.has(sig))continue;if(out.some(o=>G.xs.every(x=>o.xs.includes(x))))continue;if(out.some(o=>o.lvl>G.lvl&&o.xs.some(x=>G.xs.includes(x))))continue;out.push(G);used.add(sig);if(out.length===k)break}return out};
 return{n:R.length,likes:pick(L,4),dis:pick(D,2),fav:R.filter(x=>VOTE[x.t]===2)}}
-function tasteBuild(){const sec=$("s-taste"),t=tasteRead();sec.hidden=!t.n;if(!t.n)return;
+// the little decade panel is retired: the Your Taste section (app/genres.js) covers it. tasteRead() still feeds Wrapped.
+function tasteBuild(){const sec=$("s-taste");sec.hidden=true;if(sec)return;const t=tasteRead();
 const chip=(G,good)=>`<li class="${good?"tsy":"tsn"}" title="${good?`${G.pos} of ${G.n} liked${G.fv?`, ${G.fv} favorite${G.fv>1?"s":""}`:""}`:`${G.neg} of ${G.n} not for you`}">${good?"♥":"✕"} ${esc(G.lab)}</li>`;
 const need=Math.max(0,6-t.n);$("tasteSub").textContent="";
 H("tasteBody",need?`<p class="tnone">Rate ${need} more album${need===1?"":"s"} to see your taste.</p>`:t.likes.length||t.dis.length?`<ul class="tlist">${t.likes.slice(0,3).map(G=>chip(G,true)).join("")}${t.dis.slice(0,1).map(G=>chip(G,false)).join("")}</ul>`:`<p class="tnone">A bit of everything so far.</p>`)}

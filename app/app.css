@@ -783,3 +783,36 @@ img[src*="img/rocco-"]{filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))!important}
 .lleg{margin:0 0 8px;font-size:13.5px;color:var(--mu);display:flex;flex-wrap:wrap;align-items:center;gap:4px}
 .lleg .ck{font-weight:700}
 .lcirc{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--ru);vertical-align:-2px}
+/* Your Taste (Dec 29, 2026), app/genres.js */
+.gtaste .head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.gtaste h3{font-family:Fraunces,serif;font-size:17px;margin:18px 0 8px}
+.tsw{display:inline-flex;border:1.5px solid var(--ru);border-radius:999px;padding:2px}
+.tsw button{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--in);cursor:pointer}
+.tsw button[aria-pressed=true]{background:var(--in);color:var(--pa)}
+.tsum{font-size:17px;line-height:1.45;margin:4px 0 0}
+.tsm{margin:6px 0 10px;line-height:1.45}
+.tbars{list-style:none;margin:0;padding:0}
+.tbar{display:grid;grid-template-columns:minmax(8em,11em) minmax(48px,1fr) auto;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.tbar .tgn{font-size:15px;font-weight:600}
+.tbar .tgb{height:10px;border-radius:999px;background:var(--em);overflow:hidden}
+.tbar .tgb i{display:block;height:100%;border-radius:inherit;background:var(--co)}
+.tbar .tgv{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.tbar small,.tchip small{font-weight:500;opacity:.8}
+.tbar[aria-expanded=true] .tgn{text-decoration:underline;text-underline-offset:3px}
+.tchips{display:flex;flex-wrap:wrap;gap:8px}
+.tchip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ru);background:var(--sh);color:var(--in);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.tchip.up{border-color:var(--co);background:color-mix(in srgb,var(--co) 12%,var(--sh))}
+.tchip.dn{border-style:dashed}
+.tchip[aria-expanded=true]{background:var(--in);color:var(--pa);border-color:var(--in)}
+.tcats{display:grid;gap:12px}
+.tcat .tcn{display:block;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:color-mix(in srgb,var(--co) 85%,var(--in));margin:0 0 6px}
+.tnext,.tdi ul{list-style:none;margin:0;padding:0}
+.tn{display:block;width:100%;text-align:left;min-height:44px;padding:8px 0;border:0;border-bottom:1px dashed var(--ru);background:none;color:inherit;font:inherit;cursor:pointer}
+.tn b{font-family:Fraunces,serif;font-size:16px}
+.tn .ar{display:block;font-size:14px}
+.tn small{display:block;color:var(--mu);font-size:13.5px;margin-top:2px}
+.tn .tr{display:inline-block;width:1.8em}
+.tdi{margin:10px 0 4px;padding:12px 14px;border-radius:12px;background:var(--em)}
+.tdi .tn{border-bottom-color:color-mix(in srgb,var(--ru) 70%,transparent)}
+.tfoot{font-size:13.5px;color:var(--mu);margin:16px 0 0}
+.gtaste .track{margin-top:6px}
