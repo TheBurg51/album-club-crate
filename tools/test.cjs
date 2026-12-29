@@ -316,9 +316,12 @@ async function open(b, { setup = '', query = '', route, scheme = 'light' } = {})
       await pg.evaluate(() => { localStorage.setItem('ac.vote', JSON.stringify({ 'Innervisions': 2, "Paul's Boutique": 2, 'Kid A': 2, 'Homework': 1, 'Marquee Moon': 2, 'DAMN.': 2, 'Dig Me Out': -1, 'Third': 0, 'Superunknown': 0, 'Dummy': 0, 'Curtis': 2 })); });
       await pg.reload(); await pg.waitForTimeout(800); await pg.$eval('#s-genres', e => e.scrollIntoView()); await pg.waitForTimeout(1200);
       const t = await pg.$eval('#s-genres', e => e.innerText);
-      ok(/You lean toward/.test(t) && /Genres/.test(t) && /What Grabs You/.test(t) && /Try Next/.test(t), `taste (${scheme}): profile renders with genres, traits and try-next`, t.slice(0, 160));
-      await pg.click('#s-genres .tchip'); await pg.waitForTimeout(300);
+      ok(/You lean toward/.test(t) && /Genres/.test(t) && /See the full breakdown/.test(t) && /Try Next/.test(t), `taste (${scheme}): profile renders with genres, traits and try-next`, t.slice(0, 160));
+      ok(await pg.$eval('#tasteMore', e => e.hidden), `taste (${scheme}): full breakdown starts folded`);
+      await pg.click('#tasteMoreB'); await pg.waitForTimeout(200);
+      await pg.click('#tasteMore .tchip'); await pg.waitForTimeout(300);
       ok(await pg.$eval('#tasteD', e => e.querySelectorAll('.tn').length > 0 && e.previousElementSibling !== null), `taste (${scheme}): tapping a tag lists its albums right below it`);
+      ok(await pg.evaluate(() => typeof crateTasteLine === 'function' && /\u00b7|&|[A-Z]/.test(crateTasteLine() || '')), `taste (${scheme}): Wrapped gets a one-line taste summary`);
       if (AXE) { await pg.addScriptTag({ content: AXE }); const v = await pg.evaluate(async () => (await axe.run(document.getElementById('s-genres'), { resultTypes: ['violations'] })).violations.map(x => `${x.id} (${x.nodes.length})`)); ok(!v.length, `taste (${scheme}): no axe violations`, v.join(', ')); }
       ok(!errors.length, `taste (${scheme}): no script errors`, errors.join(' | '));
       await ctx.close();

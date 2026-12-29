@@ -4,6 +4,9 @@ Changes to how the Album Club Crate site works. Weekly album updates, correction
 
 ## v3.8 · Dec 29, 2026
 
+- **Your Taste, shorter:** summary, Genres and Try Next stay up front; Eras, sub-genres, What Grabs You and Less Your Thing fold behind "See the full breakdown" (remembered per phone, `ac.tastex`). Try Next reasons name the group ("political lyrics", "synth-heavy production").
+- **Wrapped "Your taste"** now comes from the genre profile (`crateTasteLine()`, e.g. "Art Rock & Soul · political lyrics, synth-heavy production"); falls back to the old decade line under 5 ratings. tags.json is preloaded at idle so Wrapped has it.
+
 - **UI/UX review fixes:** accent orange #c4552a → #be5227 (white text on it was 4.49:1) plus `--onco` for text on orange (white in light, near-black in dark), applied to the 7 orange-fill buttons; Show & Tell Picks dates no longer read "by December 2026" (class `ar` → `ar stD`); desktop "25 of the 500" sticker moved below the Help/Share buttons; "No backup yet" line hidden while the backup card shows; survey "Not now" and "See the next 12 months" get 44px tap areas; Your Taste only lists sub-genres and traits at or above your average under "That Hit" / "What Grabs You", chips show the score (count in screen-reader text and the tag detail), bars say "N albums".
 
 - **Your Taste** (Stats, `app/genres.js`, section `#s-genres`): new `tags.json` gives every club album a genre (fixed list of 15), 1–3 sub-genres and 3+ traits from a fixed vocabulary in four groups (Lyrics, Production, Vocals, Feel). A member's ratings (⭐10 👍8 😐5 👎1) are averaged per tag and pulled toward their own average by one album; shows a one-line summary, genre bars, eras, sub-genres that hit, top traits per group, "Less Your Thing", and "Try Next" (unrated club albums predicted from tag scores). Tags open their albums inline. "The Club" view uses club scores (3+ ratings). Needs 5 ratings.
