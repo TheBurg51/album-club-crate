@@ -4,6 +4,8 @@ Changes to how the Album Club Crate site works. Weekly album updates, correction
 
 ## v3.8 · Dec 29, 2026
 
+- **New rotation names show up right away** (Dec 30): names added to the Rotation tab now appear in Find my turn and the other name pickers as soon as the sheet answers, on the first visit, instead of on the next one; the sheet is checked at most every 2 minutes (was 10). Test 6e.
+
 - **Your Taste, shorter:** summary, Genres and Try Next stay up front; Eras, sub-genres, What Grabs You and Less Your Thing fold behind "See the full breakdown" (remembered per phone, `ac.tastex`). Try Next reasons name the group ("political lyrics", "synth-heavy production").
 - **Wrapped "Your taste"** now comes from the genre profile (`crateTasteLine()`, e.g. "Art Rock & Soul · political lyrics, synth-heavy production"); falls back to the old decade line under 5 ratings. tags.json is preloaded at idle so Wrapped has it.
 

@@ -327,6 +327,16 @@ async function open(b, { setup = '', query = '', route, scheme = 'light' } = {})
       await ctx.close();
     }
 
+    // 6e. someone just added to the Rotation tab shows up in Find my turn on their first visit (no reload)
+    {
+      const rot = JSON.parse(html.match(/<script type="application\/json" id="rotData">([\s\S]*?)<\/script>/)[1]).rot;
+      const { ctx, pg, errors } = await open(b, { route: [/script\.google\.com/, r => r.fulfill({ contentType: 'application/json', body: /rot=1/.test(r.request().url()) ? JSON.stringify({ rot: [...rot, 'Newbie Z'] }) : JSON.stringify(FAKECLUB) })] });
+      await pg.waitForTimeout(1800);
+      ok(await pg.$$eval('#mySel option', o => o.some(x => x.textContent === 'Newbie Z')), 'rotation: a name just added to the sheet appears without a reload');
+      ok(!errors.length, 'rotation: no script errors', errors.join(' | '));
+      await ctx.close();
+    }
+
     // 7. accessibility (axe), light and dark
     if (!AXE) console.log('– accessibility check skipped (axe-core not found: npm i -g axe-core)');
     else for (const scheme of ['light', 'dark']) {

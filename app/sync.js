@@ -21,11 +21,14 @@ let clubP=null;window.clubData=()=>clubP||(clubP=(async()=>{const c=store.get("a
  if(!SHEET_URL||LITE)return c?c.d:null;try{const d=await(await fetch(SHEET_URL+"?club=1",{cache:"no-store"})).json();if(d&&d.albums){score10(d);store.set("ac.club",{t:Date.now(),d});return d}}catch(e){}return c?c.d:null})());
 // Rotation tab: Nathan adds people to the Show & Tell rotation in the sheet. This only reads that list (nothing is sent),
 // at most every 10 minutes, and keeps it for the next visit; core.js uses it in place of the built-in list.
+// New names (added at the end of the tab) show up in the name pickers right away, without a reload. Checked at most every 2 minutes,
+// so someone you just added sees their name within a couple of minutes of opening the Crate.
 safe("rotation from sheet",()=>{if(!SHEET_URL||LITE)return;
- const t=+localStorage.getItem("ac.rotAt")||0;if(Date.now()-t<6e5)return;
+ const t=+localStorage.getItem("ac.rotAt")||0;if(Date.now()-t<12e4)return;
  fetch(SHEET_URL+"?rot=1",{cache:"no-store"}).then(r=>r.json()).then(j=>{
   const r=Array.isArray(j&&j.rot)?j.rot.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.trim().slice(0,40)).slice(0,200):[];
   try{localStorage.setItem("ac.rotAt",String(Date.now()));if(r.length>1)localStorage.setItem("ac.rot",JSON.stringify({rot:[...new Set(r)]}))}catch(e){}
+  const add=r.map(n=>RNM[n]||n).filter(n=>!ROT.includes(n));if(add.length){add.forEach(n=>ROT.push(n));window.crateDrawTurn&&crateDrawTurn()}
  }).catch(()=>{});
 });
 safe("share progress",()=>{if(!SHEET_URL)return;

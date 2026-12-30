@@ -68,6 +68,7 @@ function addCal(t){const wk=sun(t.d),due=new Date(wk-7*DAY),end=new Date(+due+DA
  o.querySelector("#calI").onclick=e=>{e.preventDefault();const u="data:text/calendar;charset=utf-8,"+encodeURIComponent(ics);
   if(/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>0){location.href=u}else{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="show-and-tell-pick.ics";document.body.append(a);a.click();a.remove()}setTimeout(close,300)};
  o.querySelector(".calg").onclick=()=>setTimeout(close,300)}
+window.crateDrawTurn=()=>drawTurn();
 function drawTurn(){const box=$("myt");if(!box)return;$("mystb")?.remove();Q("#rot li.me").forEach(x=>x.classList.remove("me"));
  if(!me){box.innerHTML=`<label class="myl">Find my turn <select id="mySel"><option value="">Pick your name</option>${ROT.map(p=>`<option>${esc(p)}</option>`).join("")}</select></label>`;
   $("mySel").onchange=e=>{me=e.target.value||null;store.set("ac.me",me);drawTurn()};return}
