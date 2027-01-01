@@ -2,6 +2,11 @@
 
 Changes to how the Album Club Crate site works. Weekly album updates, corrections to past weeks and Show & Tell rotation changes are data, not features, so they aren't listed here. The site's own Release notes show only the two most recent versions in a few short lines each. Older, longer notes are in this file's git history.
 
+## Docs and readable code · Jan 1, 2027
+
+- **Code reformatted** with Prettier (width 110, double quotes, no trailing commas): `app/*.js` went from ~1,400 dense lines (some over 1,500 characters) to ~8,000 readable ones; `app/app.css` from one rule per line to standard blocks. No behavior change: all browser tests pass. check.cjs reads the trait list from genres.js with a pattern that works either way.
+- **New docs:** WEEKLY-UPDATE.md (the Sunday update by hand, every file with examples), HOW-IT-WORKS.md (how a visit flows, shared helpers and data, each script, every saved `ac.*` key). README gets a docs table, a page map, the newer files (`places.json`, `tags.json`, maps) and the current rotation behavior; CLUB-RULES links the new checklist.
+
 ## v3.8 · Dec 29, 2026
 
 - **New rotation names show up right away** (Dec 30): names added to the Rotation tab now appear in Find my turn and the other name pickers as soon as the sheet answers, on the first visit, instead of on the next one; the sheet is checked at most every 2 minutes (was 10). Test 6e.

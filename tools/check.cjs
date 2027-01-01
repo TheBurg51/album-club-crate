@@ -98,7 +98,7 @@ if (D) {
   let tags = {};
   try { tags = JSON.parse(rd('tags.json')); } catch (e) { bad(`tags.json isn't valid JSON: ${e.message}`); }
   const GENRES = ['Hip-Hop', 'R&B & Soul', 'Funk', 'Rock', 'Alternative & Indie', 'Punk & Post-Punk', 'Electronic & Dance', 'Pop', 'Folk & Singer-Songwriter', 'Jazz', 'Country', 'Metal', 'Reggae', 'Latin', 'Classical'];
-  const TRAITS = (rd('app/genres.js').match(/const CAT=\[([\s\S]*?)\]\];/) || [, ''])[1].match(/"[^"]+"/g)?.map(t => t.slice(1, -1)).filter(t => !['Lyrics', 'Production', 'Vocals', 'Feel'].includes(t)) || [];
+  const TRAITS = (rd('app/genres.js').match(/const CAT\s*=\s*\[([\s\S]*?)\]\s*,?\s*\]\s*;/) || [, ''])[1].match(/"[^"]+"/g)?.map(t => t.slice(1, -1)).filter(t => !['Lyrics', 'Production', 'Vocals', 'Feel'].includes(t)) || [];
   all.forEach(x => {
     const e = tags[k(x)];
     if (!e) return bad(`tags.json has no entry for "${k(x)}" (needs {"g": genre, "s": [sub-genres], "t": [traits]})`);

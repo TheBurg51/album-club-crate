@@ -72,5 +72,5 @@ Separate messages, so members can react to each one:
 
 - Never show an album before its week starts. Upcoming weeks go only in the Schedule tab and the encrypted `ahead.json`.
 - The page shows group progress only, never anyone's personal opinions.
-- A weekly update changes only `index.html` (album data and `rotData`), `notes.json` and `ahead.json`. Run `node tools/check.cjs` before pushing; it must print OK.
+- A weekly update changes only `index.html` (album data and `rotData`), `notes.json`, `places.json`, `tags.json` and `ahead.json`. Every step, with examples, is in [WEEKLY-UPDATE.md](WEEKLY-UPDATE.md). Run `node tools/check.cjs` before pushing; it must print OK.
 - Release notes cover changes to how the site works, never album, people or rotation updates.
