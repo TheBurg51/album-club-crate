@@ -7902,6 +7902,7 @@ img[src*="img/rocco-"] {
   font-weight: 500;
 }
 /* fresh starters: the Back Catalog stays folded until they ask for it (Dec 25, 2026) */
+.bcShut #spOpt,
 .bcShut #spOut,
 .bcShut #catch,
 .bcShut #catchMore,
@@ -8436,4 +8437,24 @@ details.nx12 summary {
 }
 .tmoreB[aria-expanded="true"] {
   margin-bottom: 4px;
+}
+
+/* Pick one for me: list-only or include Show & Tell and bonus albums */
+.spOpt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin: 2px 0 6px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.spOpt[hidden] {
+  display: none;
+}
+.spOpt input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--co);
+  flex: none;
 }

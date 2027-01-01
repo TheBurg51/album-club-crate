@@ -2,6 +2,10 @@
 
 Changes to how the Album Club Crate site works. Weekly album updates, corrections to past weeks and Show & Tell rotation changes are data, not features, so they aren't listed here. The site's own Release notes show only the two most recent versions in a few short lines each. Older, longer notes are in this file's git history.
 
+## Pick one for me options · Jan 1, 2027
+
+- **Pick one for me** (Back Catalog) gets an "Include Show & Tell and bonus albums" checkbox, on by default and remembered per phone (`ac.spall`). Off: only Rolling Stone list albums come up; if none are left, it says so. The checkbox only shows when the Back Catalog has both kinds. Test 6f.
+
 ## Docs and readable code · Jan 1, 2027
 
 - **Code reformatted** with Prettier (width 110, double quotes, no trailing commas): `app/*.js` went from ~1,400 dense lines (some over 1,500 characters) to ~8,000 readable ones; `app/app.css` from one rule per line to standard blocks. No behavior change: all browser tests pass. check.cjs reads the trait list from genres.js with a pattern that works either way.

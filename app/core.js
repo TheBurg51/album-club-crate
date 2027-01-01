@@ -40,7 +40,8 @@ const NOTES = [
       "New in Stats: Your Taste. Your ratings show which genres, eras and sub-genres you lean toward, plus what grabs you in the lyrics, production, vocals and feel.",
       "Tap any tag to see the albums behind it, and check Try Next for club albums you’re likely to love.",
       "Flip to The Club to see the whole group’s taste.",
-      "Your Wrapped now sums up your taste in one line."
+      "Your Wrapped now sums up your taste in one line.",
+      "Pick one for me can stick to Rolling Stone list albums, or include Show & Tell and bonus albums."
     ]
   },
   {
@@ -735,6 +736,10 @@ function paint() {
   $("catchBar").style.width = ((N - left.length) / N) * 100 + "%";
   $("mpH").textContent = N - left.length;
   $("mpL").textContent = ` of ${N} club albums heard`;
+  {
+    const l = missedAll().filter(x => !caught.has(x.t));
+    $("spOpt").hidden = !(l.some(x => x.off) && l.some(x => !x.off));
+  }
   $("cuH").innerHTML =
     `Back Catalog <span>${freshStart ? "Optional" : left.length ? left.length + " to go" : "all done"}</span>`;
   $("mineSum").innerHTML =
@@ -809,10 +814,27 @@ function buildList() {
   );
 }
 let lastPick = null;
+// Pick one for me: a random album from your Back Catalog. The checkbox under it (remembered per phone, ac.spall) chooses
+// whether off-list albums (Show & Tell picks, holiday bonuses, warm-up extras) can come up, or only Rolling Stone list albums.
+$("spAll").checked = store.get("ac.spall", true) !== false;
+$("spAll").onchange = () => {
+  store.set("ac.spall", $("spAll").checked);
+  lastPick = null;
+  H("spOut", "");
+  $("spin").textContent = "🎲 Pick one for me";
+};
 $("spin").onclick = () => {
-  const left = missedAll().filter(x => !caught.has(x.t)),
+  const all = missedAll().filter(x => !caught.has(x.t)),
+    left = $("spAll").checked ? all : all.filter(x => !x.off),
     pool = left.length > 1 ? left.filter(x => x !== lastPick) : left;
-  if (!pool.length) return;
+  if (!pool.length) {
+    if (all.length)
+      H(
+        "spOut",
+        `<p class="sub">No list albums left in your Back Catalog. Tick <b>Include Show &amp; Tell and bonus albums</b> to keep picking.</p>`
+      );
+    return;
+  }
   const x = (lastPick = pool[(Math.random() * pool.length) | 0]);
   H(
     "spOut",

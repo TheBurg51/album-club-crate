@@ -134,6 +134,7 @@ Everything personal is in the browser's `localStorage`, under keys that start wi
 | `ac.sv` | Stats view (You or Club) | |
 | `ac.tastev`, `ac.tastex` | Your Taste: You or Club view, and whether the full breakdown is open | |
 | `ac.lhide`, `ac.lhideme` | All 500 filters (hide ones we've heard / I've heard) | |
+| `ac.spall` | Pick one for me: include Show & Tell and bonus albums (on unless turned off) | |
 | `ac.stx` | Hid the New Here? card | |
 | `ac.sv2026` | Year-end survey card: hidden, opened or done | |
 | `ac.mysent`, `ac.mysnz` | Show & Tell pick sent, and the reminder snooze | |

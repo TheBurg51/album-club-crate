@@ -337,6 +337,25 @@ async function open(b, { setup = '', query = '', route, scheme = 'light' } = {})
       await ctx.close();
     }
 
+    // 6f. Pick one for me: list albums only, or include Show & Tell and bonus albums
+    {
+      const { ctx, pg, errors } = await open(b, {});
+      await pg.evaluate(() => { localStorage.setItem('ac.welcomed', '1'); localStorage.setItem('ac.join', '30'); localStorage.setItem('ac.mehNews', 'true'); localStorage.setItem('ac.a2x', String(9e15)); });
+      await pg.reload(); await pg.waitForTimeout(1000);
+      ok(await pg.$eval('#spOpt', e => !e.hidden), 'pick: the Show & Tell option shows when the Back Catalog has both kinds');
+      const spin = async () => { await pg.$eval('#spin', b => b.click()); await pg.waitForTimeout(30); await pg.keyboard.press('Escape'); return pg.$eval('#spOut .spc', e => e.querySelector('.ol,.tag,.hol,[class*="st"]') ? 'off' : 'list').catch(() => 'none'); };
+      await pg.$eval('#spAll', c => { c.checked = false; c.dispatchEvent(new Event('change')); });
+      const listOnly = await pg.evaluate(() => { const o = []; for (let i = 0; i < 40; i++) { document.getElementById('spin').click(); const t = document.querySelector('#spOut .spc .tt')?.textContent; o.push(A.find(x => x.t === t)?.off); } document.querySelectorAll('.wel').forEach(w => w.remove()); return o; });
+      ok(listOnly.length && listOnly.every(v => v === false), 'pick: unticked, every pick is a list album', JSON.stringify(listOnly.filter(Boolean).length));
+      await pg.$eval('#spAll', c => { c.checked = true; c.dispatchEvent(new Event('change')); });
+      const withAll = await pg.evaluate(() => { const o = []; for (let i = 0; i < 80; i++) { document.getElementById('spin').click(); const t = document.querySelector('#spOut .spc .tt')?.textContent; o.push(A.find(x => x.t === t)?.off); } document.querySelectorAll('.wel').forEach(w => w.remove()); return o; });
+      ok(withAll.some(v => v === true), 'pick: ticked, Show & Tell and bonus albums can come up');
+      ok(await pg.evaluate(() => store.get('ac.spall') === true), 'pick: the choice is remembered');
+      if (AXE) { await pg.addScriptTag({ content: AXE }); const v = await pg.evaluate(async () => (await axe.run(document.getElementById('spOpt'), { resultTypes: ['violations'] })).violations.map(x => x.id)); ok(!v.length, 'pick: option has no axe violations', v.join(', ')); }
+      ok(!errors.length, 'pick: no script errors', errors.join(' | '));
+      await ctx.close();
+    }
+
     // 7. accessibility (axe), light and dark
     if (!AXE) console.log('– accessibility check skipped (axe-core not found: npm i -g axe-core)');
     else for (const scheme of ['light', 'dark']) {
