@@ -7202,7 +7202,7 @@ img[src*="img/rocco-"] {
   transform: none;
 }
 /* Club Top Albums */
-.tops .topS {
+.topsec .topS {
   margin: -4px 0 14px;
   color: var(--mu);
 }
@@ -7280,8 +7280,8 @@ img[src*="img/rocco-"] {
   display: block;
   height: 6px;
   border-radius: 3px;
-  background: var(--ru);
-  justify-self: stretch;
+  background: var(--co);
+  justify-self: start;
   max-width: 100%;
 }
 .topF {

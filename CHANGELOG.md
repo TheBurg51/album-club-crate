@@ -2,6 +2,10 @@
 
 Changes to how the Album Club Crate site works. Weekly album updates, corrections to past weeks and Show & Tell rotation changes are data, not features, so they aren't listed here. The site's own Release notes show only the two most recent versions in a few short lines each. Older, longer notes are in this file's git history.
 
+## Club Top Albums fix · Jan 1, 2027
+
+- Club Top Albums (shows from Jan 1) was squeezed into a narrow side-by-side row: the section's class `tops` clashed with the header's Help/Share button group (`.tops`, absolutely positioned flex row). Renamed the section class to `topsec`, and the test now checks it's full width with the heading above the list. Its score bars were drawn in the faint divider color and looked empty; they're now filled with the accent color.
+
 ## Pick one for me options · Jan 1, 2027
 
 - **Pick one for me** (Back Catalog) gets an "Include Show & Tell and bonus albums" checkbox, on by default and remembered per phone (`ac.spall`). Off: only Rolling Stone list albums come up; if none are left, it says so. The checkbox only shows when the Back Catalog has both kinds. Test 6f.

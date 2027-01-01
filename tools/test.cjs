@@ -189,6 +189,7 @@ async function open(b, { setup = '', query = '', route, scheme = 'light' } = {})
       // Club Top Albums with ?top
       ({ ctx, pg, errors } = await open(b, { setup: MEMBER, query: '?top', route: sheetRoute }));
       ok(await pg.evaluate(() => !document.getElementById('s-top').hidden && document.querySelectorAll('#topL li').length === 5), 'Club Top Albums: ?top shows the ranked list');
+      ok(await pg.evaluate(() => { const S = document.getElementById('s-top'), cs = getComputedStyle(S), h = document.getElementById('topH').getBoundingClientRect(), l = document.getElementById('topL').getBoundingClientRect(); return cs.position !== 'absolute' && S.getBoundingClientRect().width > innerWidth * 0.8 && h.bottom <= l.top; }), 'Club Top Albums: laid out full width, heading above the list (no class clash with the header buttons)');
       ok(!errors.length, 'Club Top Albums: no script errors', errors.join(' | '));
       await ctx.close();
       // a week that is only bonus albums (Show & Tell pick not in yet)
